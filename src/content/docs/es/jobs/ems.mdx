@@ -1,40 +1,90 @@
 ---
 title: EMS / Paramédico
-description: Guía completa para convertirte en paramédico EMS en Capitalyx
+description: Guía del oficio de paramédico en Capitalyx (avisos, atención, racha, árbol de habilidades y ambulancias)
 ---
 
+import { Aside } from '@astrojs/starlight/components';
 import JobPricingTable from '../../../../components/JobPricingTable.astro';
+import JobPaySummary from '../../../../components/JobPaySummary.astro';
+import JobVehicles from '../../../../components/JobVehicles.astro';
+import JobValue from '../../../../components/JobValue.astro';
 import InteractiveMap from '../../../../components/InteractiveMap.astro';
 import { mapPoints } from '../../../../data/mapPoints';
 
+El paramédico entra de servicio en un hospital, recibe avisos, atiende a los pacientes en el lugar y los lleva al hospital. Las misiones encadenadas forman una **racha** que aumenta la paga.
+
 ## Dónde encontrar este trabajo
 
-El servicio EMS es accesible desde varios hospitales del mapa.
+Cinco hospitales (categoría «Hospitales» en el mapa): Mount Zonah, Pillbox Hill, Central Los Santos, Sandy Shores y Paleto Bay.
 
 <InteractiveMap
 	height="420px"
 	markers={[
-		{ ...mapPoints.emsSandyShores, label: 'Hospital de Sandy Shores' },
-		{ ...mapPoints.emsPaletoBay, label: 'Hospital de Paleto Bay' },
-		{ ...mapPoints.emsCentral, label: 'Hospital de Central Los Santos' },
-		{ ...mapPoints.emsPillboxHill, label: 'Hospital de Pillbox Hill' },
-		{ ...mapPoints.emsMountZonah, label: 'Hospital de Mount Zonah' },
+		{ ...mapPoints.emsSandyShores, label: 'Sandy Shores' },
+		{ ...mapPoints.emsPaletoBay, label: 'Paleto Bay' },
+		{ ...mapPoints.emsCentral, label: 'Central Los Santos' },
+		{ ...mapPoints.emsPillboxHill, label: 'Pillbox Hill' },
+		{ ...mapPoints.emsMountZonah, label: 'Mount Zonah' },
 	]}
 />
 
 ## Cómo empezar
 
-1. **Conseguir un vehículo EMS** — Ten un vehículo EMS en tu garaje o compra uno en el concesionario.
-2. **Ir a un hospital** — Conduce tu vehículo EMS hasta cualquier hospital de la ciudad.
-3. **Iniciar el servicio** — Inicia tu turno y espera unos segundos a que se te asigne un paciente.
-4. **Recoger al paciente** — Dirígete al lugar indicado para recoger y transportar al paciente.
+1. **Coger el oficio**: elige **EMS** en un Centro de Empleo.
+2. **Tener una ambulancia**: la Ambulance se vende en el concesionario (ver [Vehículos](#vehículos)).
+3. **Entrar de servicio**: en el marcador de servicio de un hospital, pulsa **[E]** (la misma tecla te saca del servicio).
+4. **Esperar un aviso**: los avisos solo llegan si estás al volante de una ambulancia.
 
-## Racha y ganancias
+## La misión
 
-Cuanto mayor sea tu racha, más dinero ganas. Si terminas un turno en un hospital, puedes ir a otro hospital y la racha continuará. Sin embargo, se rompe si cambias de trabajo o te desconectas.
+1. **Llegar al paciente**: sigue el GPS, baja de la ambulancia y pulsa **[E]** junto al paciente.
+2. **Atender**: quédate con él durante la atención (<JobValue job="ems" path="pricing.healMs" format="sec" /> s, menos con la Fuerza y el árbol).
+3. **Volver a subir** a la ambulancia: el paciente se levanta y sube atrás.
+4. **Llevar al paciente**: sigue el GPS y entra con la ambulancia en la zona verde del hospital. La misión se paga.
+
+El siguiente paciente llega tras <JobValue job="ems" path="pricing.dispatchDelayMinMs" format="sec" /> a <JobValue job="ems" path="pricing.dispatchDelayMaxMs" format="sec" /> s.
+
+## Racha
+
+Cada misión pagada sin salir del servicio suma 1 a la racha (<JobValue job="ems" path="pricing.maxStreak" /> como máximo). Cada punto añade <JobValue job="ems" path="pricing.streakFareBonusPerPoint" format="money" /> a la paga y <JobValue job="ems" path="pricing.streakXpPerPoint" /> XP.
+
+<Aside type="caution">
+La racha vuelve a cero cuando sales del servicio (también para cambiar de hospital), dejas el oficio o te desconectas.
+</Aside>
+
+## Paga
+
+<JobPaySummary job="ems" vehicle="none" />
+
+Cada misión paga:
+
+**(<JobValue job="ems" path="pricing.baseFare" format="money" /> + <JobValue job="ems" path="pricing.streakFareBonusPerPoint" format="money" /> × racha) × nivel × (1 + bono del árbol)**
+
+- **XP**: <JobValue job="ems" path="pricing.baseXp" /> XP + <JobValue job="ems" path="pricing.streakXpPerPoint" /> XP por punto de racha, aumentada por los bonos de XP del árbol.
+
+## Árbol de habilidades
+
+Un punto de habilidad por nivel de EMS. El árbol se abre desde un Centro de Empleo (botón «Árbol de habilidades»). Cada rama se desbloquea de arriba abajo. Reiniciar el árbol cuesta 500 $ por punto invertido.
+
+| Rama | Rango 1 | Rango 2 | Rango 3 | Rango 4 |
+|---|---|---|---|---|
+| **Ritmo** | Respuesta Rápida (niv. 5): −20 % de espera entre avisos | Manos Seguras (niv. 15): −30 % de duración de la atención | Regulación Prioritaria (niv. 30): −30 % de espera | Atención Exprés (niv. 45): −25 % de duración de la atención |
+| **Ganancias** | Tarifa Ajustada (niv. 5): +5 % de paga | Prima por Racha (niv. 15): +1 % por misión encadenada, hasta +10 % | Experiencia de Campo (niv. 30): +5 % de XP | Prima de Rendimiento (niv. 45): +10 % de paga |
+| **Flota** | Formación Continua (niv. 5): +5 % de XP | Ambulancia II (niv. 15): desbloquea la Ambulance (nouvelle génération) | Intervención Rápida (niv. 30): desbloquea el Comet EMS y el Stalker EMS | Camilla Motorizada (niv. 50): el paciente sube un 50 % más rápido |
+| **Regulación** | Triaje de Avisos (niv. 10): 2 avisos sorteados, se queda el más cercano al hospital | Tarifa de Guardia (niv. 20): +10 % de paga | Regulación Avanzada (niv. 35): 3 avisos sorteados | Informes Detallados (niv. 50): +10 % de XP |
+
+**Franquicia EMS** (nivel de prestigio, nivel 55, rango 3 en las cuatro ramas): +15 % de paga.
+
+Coste en puntos: 1 punto en los rangos 1 y 2, 2 puntos en el rango 3, 2 o 3 puntos en el rango 4, 4 puntos para el prestigio. Con todo el árbol y una racha de al menos 10, los bonos de paga del árbol llegan a +50 %. Las reducciones de tiempo tienen un tope de −80 %.
+
+## Vehículos
+
+Se venden en el concesionario. El nivel requerido es tu nivel de EMS. Los vehículos por encima de la Ambulance también necesitan la habilidad indicada para conducirlos. La ambulancia no cambia la paga.
+
+<JobVehicles job="ems" bonus={false} />
 
 ## Tarifas y recompensas
 
-Los datos siguientes provienen directamente de la configuración del servidor y se actualizan automáticamente.
+Los datos de abajo vienen directamente de la configuración del servidor y se actualizan automáticamente.
 
 <JobPricingTable job="ems" />

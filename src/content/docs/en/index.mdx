@@ -1,20 +1,20 @@
 ---
 title: Home
-description: Your complete guide to navigate and fully enjoy the Capitalyx experience
+description: "The wiki of the Capitalyx solo tycoon server: jobs, progression, businesses and commands."
 template: splash
 hero:
   title: |
     Welcome to the
     <span class="text-gradient">Capitalyx</span> wiki
-  tagline: Your complete guide to navigate and fully enjoy the Capitalyx experience
+  tagline: "The wiki of the Capitalyx solo tycoon server: jobs, progression, businesses and commands."
   actions:
-    - text: Explore the Wiki
+    - text: Beginner guide
       link: /en/guides/
       icon: right-arrow
       variant: primary
-    - text: View Rules
-      link: /en/rules/
-      icon: external
+    - text: Browse jobs
+      link: /en/jobs/
+      icon: right-arrow
       variant: secondary
 banner:
   content: |
@@ -22,66 +22,50 @@ banner:
     New to Capitalyx? Start with the <a href="/en/guides/">beginner guide</a>!
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-## What does this wiki contain?
+Capitalyx is a **solo tycoon** server for GTA V (FiveM). No roleplay: you pick a job, chain paid missions, level up and reinvest your earnings to earn faster.
+
+## The game at a glance
 
 <CardGrid>
-	<Card title="Complete Documentation" icon="book">
-		All the information needed to understand how the server works
+	<Card title="11 jobs" icon="list-format">
+		Bus, taxi, carrier, EMS, police (LSPD), helicopter pilot, train conductor, mechanic, waste manager, miner and trucker. Each mission pays according to its duration, your level and your vehicle.
 	</Card>
-	<Card title="Detailed Guides" icon="map">
-		Step-by-step tutorials to master all aspects of roleplay
+	<Card title="Levels up to 100" icon="rocket">
+		Every job has its own level, up to 100. The higher the level, the more each mission pays. Better job vehicles unlock with level.
 	</Card>
-	<Card title="Quick Reference" icon="magnifier">
-		Quickly find the information you are looking for
+	<Card title="Global progression" icon="star">
+		Three axes shared by all jobs: Player, Driving and Strength. Every level gained gives one point in the global tree.
 	</Card>
-	<Card title="Always Up-to-Date" icon="refresh">
-		Content regularly updated with the latest news
+	<Card title="Skill trees" icon="puzzle">
+		Police, EMS and trucker have their own skill tree, on top of the global tree.
+	</Card>
+	<Card title="Businesses and income" icon="analytics">
+		Real estate (rent that accrues even while you are offline), a gas station you run yourself, and a trucking company for experienced truckers.
+	</Card>
+	<Card title="Challenges, achievements, leaderboards" icon="approve-check-circle">
+		Daily and weekly challenges, permanent achievements and weekly leaderboards, all in the X menu.
 	</Card>
 </CardGrid>
 
-## Quick Navigation
+## Where to start?
 
 <CardGrid>
-	<Card title="Rules" icon="gavel">
-		All the server rules to follow
-
-		[View Rules →](/en/rules/)
-	</Card>
-	<Card title="Guides" icon="book-open">
-		Tutorials to get started
-
-		[View Guides →](/en/guides/)
-	</Card>
-	<Card title="Jobs" icon="briefcase">
-		Discover all available jobs
-
-		[Explore Jobs →](/en/jobs/)
-	</Card>
-	<Card title="Commands" icon="terminal">
-		List of useful commands
-
-		[View Commands →](/en/commands/)
-	</Card>
-	<Card title="FAQ" icon="question-mark">
-		Frequently asked questions
-
-		[View FAQ →](/en/faq/)
-	</Card>
-	<Card title="Discord" icon="discord">
-		Join the community
-
-		[Join →](https://discord.gg/capitalyx)
-	</Card>
+	<LinkCard title="Beginner guide" description="Tutorial, first job, first vehicle, menus." href="/en/guides/" />
+	<LinkCard title="Jobs" description="Every job, where to start it and up-to-date pay." href="/en/jobs/" />
+	<LinkCard title="Progression" description="Levels, global XP and skill trees." href="/en/guides/progression/" />
+	<LinkCard title="Money and businesses" description="Pay, real estate, gas station, trucking company." href="/en/guides/money/" />
+	<LinkCard title="Vehicles" description="Dealership, garage, fuel, upkeep." href="/en/guides/vehicles/" />
+	<LinkCard title="Interface" description="X menu, HUD, inventory and mission tracker." href="/en/guides/interface/" />
+	<LinkCard title="Trucker: recipes" description="Materials, factories and prices of the industrial chain." href="/en/guides/trucker-recipes/" />
 </CardGrid>
 
-## New to Capitalyx?
+## Reference
 
-Start by checking our beginner guide to learn the server basics and discover how to develop your business empire.
-
-1. **Read the Rules** - Familiarize yourself with the server rules
-2. **Choose Your Job** - Explore the different careers available
-3. **Join the Server** - Start your adventure on Capitalyx
-
-[Start the Adventure →](/en/guides/)
+<CardGrid>
+	<LinkCard title="Commands and keys" href="/en/commands/" />
+	<LinkCard title="Rules" href="/en/rules/" />
+	<LinkCard title="FAQ" href="/en/faq/" />
+	<LinkCard title="Discord" description="Announcements, help and tickets." href="https://discord.gg/NdWQ3XfFEn" />
+</CardGrid>

@@ -1,14 +1,18 @@
 ---
 import { getEntry } from 'astro:content';
+import { jobVehicles } from '../data/jobVehicles';
 
 interface Props {
 	job: string;
 	labels?: Record<string, string>;
 	/** Sections de la config à afficher (toutes par défaut), ex. ['pricing'] */
 	sections?: string[];
+	/** Paramètres à ne pas afficher (ex. ['minPursuitMs']) */
+	hide?: string[];
 }
 
-const { job, labels = {}, sections: onlySections } = Astro.props;
+const { job, labels = {}, sections: onlySections, hide = [] } = Astro.props;
+const hidden = new Set(hide);
 
 const entry = await getEntry('jobsData', job);
 
@@ -47,7 +51,6 @@ const PARAM_LABELS: Record<string, Record<Locale, string>> = {
 	pricing: { fr: 'Tarifs', en: 'Pricing', es: 'Tarifas', de: 'Preise' },
 	reward: { fr: 'Récompense', en: 'Reward', es: 'Recompensa', de: 'Belohnung' },
 	baseFare: { fr: 'Tarif de base', en: 'Base fare', es: 'Tarifa base', de: 'Grundtarif' },
-	fareLevelExponent: { fr: 'Exposant de niveau du tarif', en: 'Fare level exponent', es: 'Exponente de nivel de tarifa', de: 'Tarif-Levelexponent' },
 	fareVarianceMax: { fr: 'Variance max. du tarif', en: 'Max fare variance', es: 'Varianza máx. de tarifa', de: 'Max. Tarifabweichung' },
 	baseXp: { fr: 'XP de base', en: 'Base XP', es: 'XP base', de: 'Basis-XP' },
 	xpVarianceMax: { fr: "Variance max. d'XP", en: 'Max XP variance', es: 'Varianza máx. de XP', de: 'Max. XP-Abweichung' },
@@ -62,10 +65,7 @@ const PARAM_LABELS: Record<string, Record<Locale, string>> = {
 	streakFareBonusPerPoint: { fr: 'Bonus de tarif par point de série', en: 'Streak fare bonus per point', es: 'Bono de tarifa por punto de racha', de: 'Serienbonus pro Punkt' },
 	fareUnit: { fr: 'Unité de tarif', en: 'Fare unit', es: 'Unidad de tarifa', de: 'Tarifeinheit' },
 	fareVarianceRange: { fr: 'Plage de variance du tarif', en: 'Fare variance range', es: 'Rango de varianza de tarifa', de: 'Tarifabweichungsbereich' },
-	baseXpPerMultiplier: { fr: 'XP de base par multiplicateur', en: 'Base XP per multiplier', es: 'XP base por multiplicador', de: 'Basis-XP pro Multiplikator' },
 	xpVarianceRange: { fr: "Plage de variance d'XP", en: 'XP variance range', es: 'Rango de varianza de XP', de: 'XP-Abweichungsbereich' },
-	veteranLevelThreshold: { fr: 'Seuil de niveau vétéran', en: 'Veteran level threshold', es: 'Umbral de nivel veterano', de: 'Veteranen-Levelschwelle' },
-	veteranBonusMultiplier: { fr: 'Multiplicateur de bonus vétéran', en: 'Veteran bonus multiplier', es: 'Multiplicador de bono veterano', de: 'Veteranen-Bonusmultiplikator' },
 	routes: { fr: 'Trajets', en: 'Routes', es: 'Rutas', de: 'Strecken' },
 	randomBonus: { fr: 'Bonus aléatoire', en: 'Random bonus', es: 'Bono aleatorio', de: 'Zufallsbonus' },
 	fixedBonus: { fr: 'Bonus fixe', en: 'Fixed bonus', es: 'Bono fijo', de: 'Fixer Bonus' },
@@ -86,11 +86,157 @@ const PARAM_LABELS: Record<string, Record<Locale, string>> = {
 	dangerousFailBody: { fr: 'Carrosserie minimale (citerne dangereuse)', en: 'Minimum body health (hazardous tanker)', es: 'Carrocería mínima (cisterna peligrosa)', de: 'Mindest-Karosserie (Gefahrguttank)' },
 	parkingPerfectPct: { fr: 'Bonus stationnement parfait (%)', en: 'Perfect parking bonus (%)', es: 'Bono de aparcamiento perfecto (%)', de: 'Bonus perfektes Parken (%)' },
 	parkingGoodPct: { fr: 'Bonus bon stationnement (%)', en: 'Good parking bonus (%)', es: 'Bono de buen aparcamiento (%)', de: 'Bonus gutes Parken (%)' },
+	// Bus
+	farePerKm: { fr: 'Tarif par km de ligne', en: 'Rate per km of line', es: 'Tarifa por km de línea', de: 'Tarif pro km der Linie' },
+	farePerStop: { fr: 'Tarif par arrêt', en: 'Rate per stop', es: 'Tarifa por parada', de: 'Tarif pro Haltestelle' },
+	xpPerStop: { fr: 'XP par arrêt', en: 'XP per stop', es: 'XP por parada', de: 'XP pro Haltestelle' },
+	// Livreur
+	roadDistanceFactor: { fr: "Facteur route / vol d'oiseau", en: 'Road / straight-line factor', es: 'Factor carretera / línea recta', de: 'Faktor Straße / Luftlinie' },
+	maxDistance: { fr: "Distance max. comptée par livraison (m)", en: 'Max distance counted per delivery (m)', es: 'Distancia máx. contada por entrega (m)', de: 'Max. gezählte Distanz pro Lieferung (m)' },
+	maxMissionDistance: { fr: 'Distance max. comptée par tournée (m)', en: 'Max distance counted per route (m)', es: 'Distancia máx. contada por ruta (m)', de: 'Max. gezählte Distanz pro Tour (m)' },
+	maxTime: { fr: 'Temps max. compté par livraison (s)', en: 'Max time counted per delivery (s)', es: 'Tiempo máx. contado por entrega (s)', de: 'Max. gezählte Zeit pro Lieferung (s)' },
+	// EMS / police
+	maxStreak: { fr: 'Série maximale', en: 'Max streak', es: 'Racha máxima', de: 'Maximale Serie' },
+	streakXpPerPoint: { fr: "XP par point de série", en: 'XP per streak point', es: 'XP por punto de racha', de: 'XP pro Serienpunkt' },
+	dispatchDelayMinMs: { fr: 'Attente min. entre deux appels (ms)', en: 'Min wait between calls (ms)', es: 'Espera mín. entre llamadas (ms)', de: 'Min. Wartezeit zwischen Einsätzen (ms)' },
+	dispatchDelayMaxMs: { fr: 'Attente max. entre deux appels (ms)', en: 'Max wait between calls (ms)', es: 'Espera máx. entre llamadas (ms)', de: 'Max. Wartezeit zwischen Einsätzen (ms)' },
+	healMs: { fr: 'Durée des soins (ms)', en: 'Treatment time (ms)', es: 'Duración de los cuidados (ms)', de: 'Behandlungsdauer (ms)' },
+	getUpMs: { fr: 'Le patient se relève (ms)', en: 'Patient gets up (ms)', es: 'El paciente se levanta (ms)', de: 'Patient steht auf (ms)' },
+	boardTimeoutMs: { fr: "Montée max. dans l'ambulance (ms)", en: 'Max boarding time (ms)', es: 'Tiempo máx. de subida (ms)', de: 'Max. Einstiegszeit (ms)' },
+	arrestFare: { fr: 'Paie : interpellation', en: 'Pay: arrest', es: 'Paga: arresto', de: 'Lohn: Festnahme' },
+	pursuitFare: { fr: 'Paie : poursuite', en: 'Pay: pursuit', es: 'Paga: persecución', de: 'Lohn: Verfolgung' },
+	multiBaseFare: { fr: 'Paie de base : plusieurs suspects', en: 'Base pay: several suspects', es: 'Paga base: varios sospechosos', de: 'Grundlohn: mehrere Verdächtige' },
+	multiFarePerSuspect: { fr: 'Paie par suspect (plusieurs suspects)', en: 'Pay per suspect (several suspects)', es: 'Paga por sospechoso (varios)', de: 'Lohn pro Verdächtigem (mehrere)' },
+	stationFareMultipliers: { fr: 'Multiplicateur par commissariat', en: 'Multiplier per police station', es: 'Multiplicador por comisaría', de: 'Multiplikator pro Wache' },
+	MissionRow: { fr: 'Mission Row', en: 'Mission Row', es: 'Mission Row', de: 'Mission Row' },
+	SandyShores: { fr: 'Sandy Shores', en: 'Sandy Shores', es: 'Sandy Shores', de: 'Sandy Shores' },
+	PaletoBay: { fr: 'Paleto Bay', en: 'Paleto Bay', es: 'Paleto Bay', de: 'Paleto Bay' },
+	arrestXp: { fr: 'XP : interpellation', en: 'XP: arrest', es: 'XP: arresto', de: 'XP: Festnahme' },
+	pursuitXp: { fr: 'XP : poursuite', en: 'XP: pursuit', es: 'XP: persecución', de: 'XP: Verfolgung' },
+	multiBaseXp: { fr: 'XP de base : plusieurs suspects', en: 'Base XP: several suspects', es: 'XP base: varios sospechosos', de: 'Basis-XP: mehrere Verdächtige' },
+	multiXpPerSuspect: { fr: 'XP par suspect (plusieurs suspects)', en: 'XP per suspect (several suspects)', es: 'XP por sospechoso (varios)', de: 'XP pro Verdächtigem (mehrere)' },
+	pursuitLevel: { fr: 'Niveau des poursuites', en: 'Pursuit level', es: 'Nivel de persecuciones', de: 'Level für Verfolgungen' },
+	multiLevel: { fr: 'Niveau des appels à plusieurs suspects', en: 'Several-suspect call level', es: 'Nivel de llamadas con varios sospechosos', de: 'Level für Einsätze mit mehreren Verdächtigen' },
+	multiMaxSuspects: { fr: 'Suspects max. par appel', en: 'Max suspects per call', es: 'Sospechosos máx. por llamada', de: 'Max. Verdächtige pro Einsatz' },
+	callWeights: { fr: "Poids de tirage des appels", en: 'Call draw weights', es: 'Pesos de sorteo de llamadas', de: 'Ziehungsgewichte der Einsätze' },
+	arrest: { fr: 'Interpellation', en: 'Arrest', es: 'Arresto', de: 'Festnahme' },
+	pursuit: { fr: 'Poursuite', en: 'Pursuit', es: 'Persecución', de: 'Verfolgung' },
+	multi: { fr: 'Plusieurs suspects', en: 'Several suspects', es: 'Varios sospechosos', de: 'Mehrere Verdächtige' },
+	cuffMs: { fr: 'Durée du menottage (ms)', en: 'Cuffing time (ms)', es: 'Tiempo de esposado (ms)', de: 'Dauer des Fesselns (ms)' },
+	fleeChance: { fr: 'Risque de fuite (0-1)', en: 'Flee chance (0-1)', es: 'Probabilidad de huida (0-1)', de: 'Fluchtchance (0-1)' },
+	pressureMs: { fr: 'Pression pour faire se rendre un fuyard à pied (ms)', en: 'Pressure to make a runner on foot surrender (ms)', es: 'Presión para que un fugitivo a pie se rinda (ms)', de: 'Druck, bis ein Flüchtiger zu Fuß aufgibt (ms)' },
+	pursuitPressureMs: { fr: 'Pression pour faire se rendre un véhicule en fuite (ms)', en: 'Pressure to make a fleeing vehicle surrender (ms)', es: 'Presión para que un vehículo en fuga se rinda (ms)', de: 'Druck, bis ein flüchtendes Fahrzeug aufgibt (ms)' },
+	pursuitPressureDistance: { fr: 'Distance de pression (m)', en: 'Pressure distance (m)', es: 'Distancia de presión (m)', de: 'Druckdistanz (m)' },
+	pressureDecayPct: { fr: 'Baisse de la pression hors de portée (%)', en: 'Pressure decay out of range (%)', es: 'Caída de la presión fuera de alcance (%)', de: 'Druckabfall außer Reichweite (%)' },
+	pursuitSpeed: { fr: 'Vitesse du fuyard (m/s)', en: 'Fleeing driver speed (m/s)', es: 'Velocidad del fugitivo (m/s)', de: 'Geschwindigkeit des Flüchtigen (m/s)' },
+	pursuitEngineUpgrade: { fr: 'Véhicule du fuyard préparé', en: 'Fleeing vehicle upgraded', es: 'Vehículo del fugitivo mejorado', de: 'Fluchtfahrzeug getunt' },
+	pursuitPowerBoost: { fr: 'Puissance du véhicule du fuyard', en: 'Fleeing vehicle power', es: 'Potencia del vehículo del fugitivo', de: 'Leistung des Fluchtfahrzeugs' },
+	pursuitTopSpeedPct: { fr: 'Vitesse de pointe du fuyard (+%)', en: 'Fleeing vehicle top speed (+%)', es: 'Velocidad punta del fugitivo (+%)', de: 'Höchstgeschwindigkeit des Flüchtigen (+%)' },
+	// Mécanicien
+	min: { fr: 'min.', en: 'min', es: 'mín.', de: 'min.' },
+	max: { fr: 'max.', en: 'max', es: 'máx.', de: 'max.' },
+	resale: { fr: 'Revente du stock', en: 'Stock resale', es: 'Reventa del stock', de: 'Weiterverkauf des Bestands' },
+	baseValue: { fr: 'Valeur de revente à neuf', en: 'Resale value when new', es: 'Valor de reventa nuevo', de: 'Wiederverkaufswert neu' },
+	conditionMultiplierMin: { fr: 'Multiplicateur état détruit', en: 'Wrecked condition multiplier', es: 'Multiplicador estado destruido', de: 'Multiplikator Zustand zerstört' },
+	conditionMultiplierMax: { fr: 'Multiplicateur état parfait', en: 'Perfect condition multiplier', es: 'Multiplicador estado perfecto', de: 'Multiplikator Zustand perfekt' },
+	customizationBonusPerLevel: { fr: "Bonus par niveau d'amélioration", en: 'Bonus per upgrade level', es: 'Bono por nivel de mejora', de: 'Bonus pro Upgrade-Stufe' },
+	customizationBonusMax: { fr: "Bonus d'améliorations max.", en: 'Max upgrade bonus', es: 'Bono máx. de mejoras', de: 'Max. Upgrade-Bonus' },
+	repairBaseCost: { fr: 'Coût de réparation max.', en: 'Max repair cost', es: 'Coste máx. de reparación', de: 'Max. Reparaturkosten' },
+	maxStock: { fr: 'Véhicules max. en stock', en: 'Max vehicles in stock', es: 'Vehículos máx. en stock', de: 'Max. Fahrzeuge im Bestand' },
+	// Éboueur
+	payPerPoint: { fr: 'Paie par point de collecte', en: 'Pay per collection point', es: 'Paga por punto de recogida', de: 'Lohn pro Sammelpunkt' },
+	xpPerPoint: { fr: 'XP par point de collecte', en: 'XP per collection point', es: 'XP por punto de recogida', de: 'XP pro Sammelpunkt' },
+	fullRouteBonus: { fr: 'Bonus de tournée complète', en: 'Full route bonus', es: 'Bono de ruta completa', de: 'Bonus volle Tour' },
+	fullRouteBonusThreshold: { fr: 'Points requis pour le bonus', en: 'Points needed for the bonus', es: 'Puntos necesarios para el bono', de: 'Benötigte Punkte für den Bonus' },
+	maxPointsPerService: { fr: 'Points max. par tournée', en: 'Max points per route', es: 'Puntos máx. por ruta', de: 'Max. Punkte pro Tour' },
+	// Mineur
+	ingotPrices: { fr: 'Prix par lingot', en: 'Price per ingot', es: 'Precio por lingote', de: 'Preis pro Barren' },
+	iron: { fr: 'Fer', en: 'Iron', es: 'Hierro', de: 'Eisen' },
+	copper: { fr: 'Cuivre', en: 'Copper', es: 'Cobre', de: 'Kupfer' },
+	gold: { fr: 'Or', en: 'Gold', es: 'Oro', de: 'Gold' },
+	xpPerIngot: { fr: 'XP par lingot vendu', en: 'XP per ingot sold', es: 'XP por lingote vendido', de: 'XP pro verkauftem Barren' },
+	veinsPerRun: { fr: 'Filons par campagne', en: 'Veins per run', es: 'Vetas por campaña', de: 'Adern pro Abbau-Tour' },
+	hitsPerVein: { fr: 'Coups de pioche par filon', en: 'Swings per vein', es: 'Golpes por veta', de: 'Schläge pro Ader' },
+	orePerHit: { fr: 'Minerais par coup', en: 'Ore per swing', es: 'Mineral por golpe', de: 'Erz pro Schlag' },
+	hitDurationMs: { fr: "Durée d'un coup de pioche (ms)", en: 'Swing duration (ms)', es: 'Duración de un golpe (ms)', de: 'Dauer eines Schlags (ms)' },
+	oreUnlockLevels: { fr: 'Niveau de déblocage des minerais', en: 'Ore unlock level', es: 'Nivel de desbloqueo de minerales', de: 'Freischalt-Level der Erze' },
+	oreWeights: { fr: 'Poids de tirage des minerais', en: 'Ore draw weights', es: 'Pesos de sorteo de minerales', de: 'Ziehungsgewichte der Erze' },
+	smeltBatchMax: { fr: 'Minerais max. par fournée (four)', en: 'Max ore per batch (furnace)', es: 'Mineral máx. por hornada (horno)', de: 'Max. Erz pro Charge (Ofen)' },
+	manualSmeltMsPerOre: { fr: 'Fonte au four par minerai (ms)', en: 'Furnace smelting per ore (ms)', es: 'Fundición en horno por mineral (ms)', de: 'Ofenschmelze pro Erz (ms)' },
+	autoSmeltMsPerOre: { fr: 'Fonderie automatique par minerai (ms)', en: 'Automatic smelter per ore (ms)', es: 'Fundición automática por mineral (ms)', de: 'Automatische Schmelze pro Erz (ms)' },
+	autoYieldPct: { fr: 'Rendement de la fonderie automatique (%)', en: 'Automatic smelter yield (%)', es: 'Rendimiento de la fundición automática (%)', de: 'Ausbeute der automatischen Schmelze (%)' },
+	autoMaxQueued: { fr: 'Lingots max. en attente (automatique)', en: 'Max ingots queued (automatic)', es: 'Lingotes máx. en espera (automática)', de: 'Max. Barren in Warteschlange (automatisch)' },
+	minIngotsPerSale: { fr: 'Lingots min. par vente', en: 'Min ingots per sale', es: 'Lingotes mín. por venta', de: 'Min. Barren pro Verkauf' },
+	// Station-service
+	economy: { fr: 'Économie de la station', en: 'Station economy', es: 'Economía de la gasolinera', de: 'Wirtschaft der Tankstelle' },
+	purchasePrice: { fr: "Prix d'achat de la station", en: 'Station purchase price', es: 'Precio de compra de la gasolinera', de: 'Kaufpreis der Tankstelle' },
+	xpPerSaleDollar: { fr: "XP d'entreprise par $ vendu", en: 'Business XP per $ sold', es: 'XP de empresa por $ vendido', de: 'Firmen-XP pro verkauftem $' },
+	wholesalePrice: { fr: 'Prix du carburant au dépôt ($/L)', en: 'Fuel price at the depot ($/L)', es: 'Precio del combustible en el depósito ($/L)', de: 'Kraftstoffpreis im Depot ($/L)' },
+	referencePrice: { fr: 'Prix de référence ($/L)', en: 'Reference price ($/L)', es: 'Precio de referencia ($/L)', de: 'Referenzpreis ($/L)' },
+	minPrice: { fr: 'Prix de vente min. ($/L)', en: 'Min selling price ($/L)', es: 'Precio de venta mín. ($/L)', de: 'Min. Verkaufspreis ($/L)' },
+	maxPrice: { fr: 'Prix de vente max. ($/L)', en: 'Max selling price ($/L)', es: 'Precio de venta máx. ($/L)', de: 'Max. Verkaufspreis ($/L)' },
+	priceStep: { fr: 'Pas de réglage du prix', en: 'Price step', es: 'Paso de ajuste del precio', de: 'Preisschritt' },
+	priceElasticity: { fr: 'Sensibilité des clients au prix', en: 'Customer price sensitivity', es: 'Sensibilidad de los clientes al precio', de: 'Preisempfindlichkeit der Kunden' },
+	baseCustomerInterval: { fr: 'Délai entre clients au prix de référence (s)', en: 'Delay between customers at the reference price (s)', es: 'Intervalo entre clientes al precio de referencia (s)', de: 'Abstand zwischen Kunden zum Referenzpreis (s)' },
+	minCustomerInterval: { fr: 'Délai min. entre clients (s)', en: 'Min delay between customers (s)', es: 'Intervalo mín. entre clientes (s)', de: 'Min. Abstand zwischen Kunden (s)' },
+	maxCustomerInterval: { fr: 'Délai max. entre clients (s)', en: 'Max delay between customers (s)', es: 'Intervalo máx. entre clientes (s)', de: 'Max. Abstand zwischen Kunden (s)' },
+	minLiters: { fr: 'Litres min. par client', en: 'Min liters per customer', es: 'Litros mín. por cliente', de: 'Min. Liter pro Kunde' },
+	maxLiters: { fr: 'Litres max. par client', en: 'Max liters per customer', es: 'Litros máx. por cliente', de: 'Max. Liter pro Kunde' },
+	fillLitersPerSecond: { fr: 'Débit du pistolet (L/s)', en: 'Nozzle flow (L/s)', es: 'Caudal de la manguera (L/s)', de: 'Zapfpistolen-Durchfluss (L/s)' },
+	customerTimeout: { fr: 'Patience à la pompe (s)', en: 'Patience at the pump (s)', es: 'Paciencia en el surtidor (s)', de: 'Geduld an der Zapfsäule (s)' },
+	tipTiers: { fr: 'Pourboires', en: 'Tips', es: 'Propinas', de: 'Trinkgeld' },
+	minPatience: { fr: 'Patience restante min.', en: 'Min remaining patience', es: 'Paciencia restante mín.', de: 'Min. verbleibende Geduld' },
+	rate: { fr: 'Taux', en: 'Rate', es: 'Tasa', de: 'Satz' },
+	tankerCapacity: { fr: 'Camion-citerne (premier palier, L)', en: 'Tanker truck (first tier, L)', es: 'Camión cisterna (primer nivel, L)', de: 'Tankwagen (erste Stufe, L)' },
+	tankerCapacityMax: { fr: 'Camion-citerne (dernier palier, L)', en: 'Tanker truck (last tier, L)', es: 'Camión cisterna (último nivel, L)', de: 'Tankwagen (letzte Stufe, L)' },
+	capacityLevels: { fr: 'Capacité de la citerne', en: 'Tank capacity', es: 'Capacidad del depósito', de: 'Tankkapazität' },
+	capacity: { fr: 'Capacité', en: 'Capacity', es: 'Capacidad', de: 'Kapazität' },
+	cost: { fr: 'Coût', en: 'Cost', es: 'Coste', de: 'Kosten' },
+	pumpsLevels: { fr: 'Pompes', en: 'Pumps', es: 'Surtidores', de: 'Zapfsäulen' },
+	pumps: { fr: 'Pompes', en: 'Pumps', es: 'Surtidores', de: 'Zapfsäulen' },
+	trafficLevels: { fr: 'Affluence', en: 'Traffic', es: 'Afluencia', de: 'Kundenandrang' },
+	multiplier: { fr: 'Multiplicateur', en: 'Multiplier', es: 'Multiplicador', de: 'Multiplikator' },
+	patienceLevels: { fr: 'Patience des clients', en: 'Customer patience', es: 'Paciencia de los clientes', de: 'Kundengeduld' },
+	shelvesLevels: { fr: 'Rayons de la boutique', en: 'Shop shelves', es: 'Estantes de la tienda', de: 'Regale des Shops' },
+	products: { fr: 'Articles', en: 'Products', es: 'Productos', de: 'Produkte' },
+	maxItems: { fr: 'Panier max.', en: 'Max basket', es: 'Cesta máx.', de: 'Max. Warenkorb' },
+	shelfCapacity: { fr: 'Capacité du rayon', en: 'Shelf capacity', es: 'Capacidad de la estantería', de: 'Regalkapazität' },
+	storageLevels: { fr: 'Réserve de la boutique', en: 'Shop stockroom', es: 'Almacén de la tienda', de: 'Lager des Shops' },
+	shopProducts: { fr: 'Articles de la boutique', en: 'Shop products', es: 'Productos de la tienda', de: 'Produkte des Shops' },
+	key: { fr: 'Article', en: 'Product', es: 'Producto', de: 'Produkt' },
+	price: { fr: 'Prix', en: 'Price', es: 'Precio', de: 'Preis' },
+	wholesale: { fr: 'Prix de gros', en: 'Wholesale price', es: 'Precio al por mayor', de: 'Großhandelspreis' },
+	shopCustomerInterval: { fr: 'Délai entre clients de la boutique (s)', en: 'Delay between shop customers (s)', es: 'Intervalo entre clientes de la tienda (s)', de: 'Abstand zwischen Ladenkunden (s)' },
+	shopCustomerTimeout: { fr: 'Patience à la caisse (s)', en: 'Patience at the register (s)', es: 'Paciencia en la caja (s)', de: 'Geduld an der Kasse (s)' },
+	// Rames du tram (variations de train)
+	'28': { fr: 'Tram N°1', en: 'Tram #1', es: 'Tranvía N°1', de: 'Straßenbahn Nr. 1' },
+	'29': { fr: 'Tram N°2', en: 'Tram #2', es: 'Tranvía N°2', de: 'Straßenbahn Nr. 2' },
+	'30': { fr: 'Tram N°3', en: 'Tram #3', es: 'Tranvía N°3', de: 'Straßenbahn Nr. 3' },
+	'31': { fr: 'Tram N°4', en: 'Tram #4', es: 'Tranvía N°4', de: 'Straßenbahn Nr. 4' },
+};
+
+// Noms des véhicules affichés en jeu (catalogue du concessionnaire), pour les clés de modèles
+const VEHICLE_LABELS: Record<string, string> = Object.fromEntries(
+	Object.values(jobVehicles).flat().map((v) => [v.model, v.label]),
+);
+
+// Valeurs textuelles traduites (articles de la boutique de la station, noms du HUD en jeu)
+const VALUE_LABELS: Record<string, Record<Locale, string>> = {
+	water: { fr: 'Eau', en: 'Water', es: 'Agua', de: 'Wasser' },
+	soda: { fr: 'Soda', en: 'Soda', es: 'Refresco', de: 'Limo' },
+	chips: { fr: 'Chips', en: 'Chips', es: 'Patatas fritas', de: 'Chips' },
+	candy: { fr: 'Bonbons', en: 'Candy', es: 'Caramelos', de: 'Süßigkeiten' },
+	coffee: { fr: 'Café', en: 'Coffee', es: 'Café', de: 'Kaffee' },
+	sandwich: { fr: 'Sandwich', en: 'Sandwich', es: 'Sándwich', de: 'Sandwich' },
+	washkit: { fr: 'Kit de lavage', en: 'Car wash kit', es: 'Kit de lavado', de: 'Autowasch-Set' },
+	motoroil: { fr: 'Huile moteur', en: 'Motor oil', es: 'Aceite de motor', de: 'Motoröl' },
+	charger: { fr: 'Chargeur de téléphone', en: 'Phone charger', es: 'Cargador de móvil', de: 'Handy-Ladegerät' },
 };
 
 function humanize(key: string): string {
 	if (labels[key]) return labels[key];
 	if (PARAM_LABELS[key]) return PARAM_LABELS[key][locale];
+	if (VEHICLE_LABELS[key]) return VEHICLE_LABELS[key];
 	return key
 		.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
 		.replace(/^./, (c) => c.toUpperCase());
@@ -126,7 +272,7 @@ function prettyValue(value: unknown): string {
 	if (value === null || value === undefined) return '—';
 	if (typeof value === 'number') return formatNumber(value);
 	if (typeof value === 'boolean') return value ? i18n.yes : i18n.no;
-	if (typeof value === 'string') return value;
+	if (typeof value === 'string') return VALUE_LABELS[value]?.[locale] ?? value;
 
 	if (isMinMax(value)) {
 		return `${prettyValue(value.min)} – ${prettyValue(value.max)}`;
@@ -186,7 +332,7 @@ function buildSections(config: Record<string, { value: unknown; source?: string 
 
 		sections.push({
 			key: sectionKey,
-			rows: entries.map(([k, v]) => ({ key: k, cell: buildCell(v) })),
+			rows: entries.filter(([k]) => !hidden.has(k)).map(([k, v]) => ({ key: k, cell: buildCell(v) })),
 			source: section.source,
 		});
 	}

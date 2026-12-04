@@ -86,6 +86,42 @@ export default defineConfig({
 							link: '/guides/',
 						},
 						{
+							label: 'Progression',
+							translations: {
+								en: 'Progression',
+								es: 'Progresión',
+								de: 'Fortschritt',
+							},
+							link: '/guides/progression/',
+						},
+						{
+							label: 'Argent',
+							translations: {
+								en: 'Money',
+								es: 'Dinero',
+								de: 'Geld',
+							},
+							link: '/guides/money/',
+						},
+						{
+							label: 'Véhicules',
+							translations: {
+								en: 'Vehicles',
+								es: 'Vehículos',
+								de: 'Fahrzeuge',
+							},
+							link: '/guides/vehicles/',
+						},
+						{
+							label: 'Interface',
+							translations: {
+								en: 'Interface',
+								es: 'Interfaz',
+								de: 'Benutzeroberfläche',
+							},
+							link: '/guides/interface/',
+						},
+						{
 							label: 'Routier : recettes',
 							translations: {
 								en: 'Trucker: recipes',

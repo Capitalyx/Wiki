@@ -1,40 +1,90 @@
 ---
-title: EMS / Sanitäter
-description: Vollständiger Guide, um EMS-Sanitäter auf Capitalyx zu werden
+title: Rettungsdienst (EMS)
+description: Guide zum Beruf Rettungsdienst auf Capitalyx (Einsätze, Behandlung, Serie, Fähigkeitenbaum und Rettungswagen)
 ---
 
+import { Aside } from '@astrojs/starlight/components';
 import JobPricingTable from '../../../../components/JobPricingTable.astro';
+import JobPaySummary from '../../../../components/JobPaySummary.astro';
+import JobVehicles from '../../../../components/JobVehicles.astro';
+import JobValue from '../../../../components/JobValue.astro';
 import InteractiveMap from '../../../../components/InteractiveMap.astro';
 import { mapPoints } from '../../../../data/mapPoints';
 
+Der Rettungsdienst tritt in einem Krankenhaus den Dienst an, erhält Einsätze, versorgt Patienten vor Ort und bringt sie ins Krankenhaus. Aneinandergereihte Einsätze bilden eine **Serie**, die den Lohn erhöht.
+
 ## Wo man diesen Beruf findet
 
-Der EMS-Dienst ist von mehreren Krankenhäusern auf der Karte aus erreichbar.
+Fünf Krankenhäuser (Kategorie „Krankenhäuser“ auf der Karte): Mount Zonah, Pillbox Hill, Central Los Santos, Sandy Shores und Paleto Bay.
 
 <InteractiveMap
 	height="420px"
 	markers={[
-		{ ...mapPoints.emsSandyShores, label: 'Krankenhaus Sandy Shores' },
-		{ ...mapPoints.emsPaletoBay, label: 'Krankenhaus Paleto Bay' },
-		{ ...mapPoints.emsCentral, label: 'Krankenhaus Central Los Santos' },
-		{ ...mapPoints.emsPillboxHill, label: 'Krankenhaus Pillbox Hill' },
-		{ ...mapPoints.emsMountZonah, label: 'Krankenhaus Mount Zonah' },
+		{ ...mapPoints.emsSandyShores, label: 'Sandy Shores' },
+		{ ...mapPoints.emsPaletoBay, label: 'Paleto Bay' },
+		{ ...mapPoints.emsCentral, label: 'Central Los Santos' },
+		{ ...mapPoints.emsPillboxHill, label: 'Pillbox Hill' },
+		{ ...mapPoints.emsMountZonah, label: 'Mount Zonah' },
 	]}
 />
 
-## Wie man startet
+## So fängst du an
 
-1. **EMS-Fahrzeug besorgen** — Habe ein EMS-Fahrzeug in deiner Garage oder kaufe eines beim Händler.
-2. **Zum Krankenhaus fahren** — Fahre dein EMS-Fahrzeug zu einem beliebigen Krankenhaus der Stadt.
-3. **Schicht beginnen** — Starte deine Schicht und warte einige Sekunden, bis dir ein Patient zugewiesen wird.
-4. **Patient abholen** — Begib dich zum angegebenen Ort, um den Patienten abzuholen und zu transportieren.
+1. **Beruf annehmen**: wähle **Rettungsdienst** in einem Jobcenter.
+2. **Einen Rettungswagen haben**: die Ambulance gibt es im Autohaus (siehe [Fahrzeuge](#fahrzeuge)).
+3. **Dienst antreten**: drücke am Dienstmarker eines Krankenhauses **[E]** (dieselbe Taste beendet den Dienst).
+4. **Auf einen Einsatz warten**: Einsätze kommen nur, wenn du am Steuer eines Rettungswagens sitzt.
 
-## Serie und Verdienst
+## Der Einsatz
 
-Je größer deine Serie, desto mehr Geld verdienst du. Wenn du eine Schicht in einem Krankenhaus beendest, kannst du zu einem anderen Krankenhaus gehen und die Serie läuft weiter. Sie bricht jedoch ab, wenn du den Beruf wechselst oder die Verbindung trennst.
+1. **Zum Patienten fahren**: folge dem GPS, steig aus und drücke **[E]** neben dem Patienten.
+2. **Behandeln**: bleib während der Behandlung bei ihm (<JobValue job="ems" path="pricing.healMs" format="sec" /> s, weniger mit Stärke und dem Baum).
+3. **Wieder einsteigen**: der Patient steht auf und steigt hinten ein.
+4. **Patienten zurückbringen**: folge dem GPS und fahr mit dem Rettungswagen in die grüne Zone des Krankenhauses. Der Einsatz wird bezahlt.
+
+Der nächste Patient kommt nach <JobValue job="ems" path="pricing.dispatchDelayMinMs" format="sec" /> bis <JobValue job="ems" path="pricing.dispatchDelayMaxMs" format="sec" /> s.
+
+## Serie
+
+Jeder bezahlte Einsatz ohne Dienstende erhöht die Serie um 1 (höchstens <JobValue job="ems" path="pricing.maxStreak" />). Jeder Punkt bringt <JobValue job="ems" path="pricing.streakFareBonusPerPoint" format="money" /> mehr Lohn und <JobValue job="ems" path="pricing.streakXpPerPoint" /> XP.
+
+<Aside type="caution">
+Die Serie beginnt wieder bei null, wenn du den Dienst beendest (auch um das Krankenhaus zu wechseln), den Beruf verlässt oder die Verbindung trennst.
+</Aside>
+
+## Lohn
+
+<JobPaySummary job="ems" vehicle="none" />
+
+Jeder Einsatz bringt:
+
+**(<JobValue job="ems" path="pricing.baseFare" format="money" /> + <JobValue job="ems" path="pricing.streakFareBonusPerPoint" format="money" /> × Serie) × Level × (1 + Baumbonus)**
+
+- **XP**: <JobValue job="ems" path="pricing.baseXp" /> XP + <JobValue job="ems" path="pricing.streakXpPerPoint" /> XP pro Serienpunkt, erhöht durch die XP-Boni des Baums.
+
+## Fähigkeitenbaum
+
+Ein Fähigkeitspunkt pro Rettungsdienst-Level. Der Baum öffnet sich in einem Jobcenter (Schaltfläche „Skillbaum“). Jeder Zweig wird von oben nach unten freigeschaltet. Den Baum zurückzusetzen kostet 500 $ pro investiertem Punkt.
+
+| Zweig | Rang 1 | Rang 2 | Rang 3 | Rang 4 |
+|---|---|---|---|---|
+| **Tempo** | Schnelle Reaktion (Lvl 5): −20 % Wartezeit zwischen Einsätzen | Sichere Hände (Lvl 15): −30 % Behandlungszeit | Vorrangige Disposition (Lvl 30): −30 % Wartezeit | Express-Versorgung (Lvl 45): −25 % Behandlungszeit |
+| **Verdienst** | Angepasster Tarif (Lvl 5): +5 % Lohn | Serienbonus (Lvl 15): +1 % pro Einsatz in Folge, bis +10 % | Praxiserfahrung (Lvl 30): +5 % XP | Leistungsprämie (Lvl 45): +10 % Lohn |
+| **Fuhrpark** | Fortbildung (Lvl 5): +5 % XP | Ambulanz II (Lvl 15): schaltet die Ambulance (nouvelle génération) frei | Schnelleinsatz (Lvl 30): schaltet Comet EMS und Stalker EMS frei | Motorisierte Trage (Lvl 50): Patient steigt 50 % schneller ein |
+| **Leitstelle** | Einsatz-Triage (Lvl 10): 2 Einsätze gezogen, der dem Krankenhaus nächste bleibt | Bereitschaftstarif (Lvl 20): +10 % Lohn | Erweiterte Leitstelle (Lvl 35): 3 Einsätze gezogen | Detaillierte Berichte (Lvl 50): +10 % XP |
+
+**EMS-Franchise** (Prestigestufe, Level 55, Rang 3 in allen vier Zweigen): +15 % Lohn.
+
+Kosten in Punkten: 1 Punkt auf Rang 1 und 2, 2 Punkte auf Rang 3, 2 oder 3 Punkte auf Rang 4, 4 Punkte für die Prestigestufe. Mit vollem Baum und einer Serie von mindestens 10 erreichen die Lohnboni des Baums +50 %. Zeitverkürzungen sind auf −80 % begrenzt.
+
+## Fahrzeuge
+
+Erhältlich im Autohaus. Das benötigte Level ist dein Rettungsdienst-Level. Fahrzeuge über der Ambulance brauchen zum Fahren zusätzlich die angegebene Fähigkeit. Der Rettungswagen ändert den Lohn nicht.
+
+<JobVehicles job="ems" bonus={false} />
 
 ## Tarife und Belohnungen
 
-Die untenstehenden Daten stammen direkt aus der Serverkonfiguration und werden automatisch aktualisiert.
+Die folgenden Daten stammen direkt aus der Serverkonfiguration und werden automatisch aktualisiert.
 
 <JobPricingTable job="ems" />

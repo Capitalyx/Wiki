@@ -1,6 +1,6 @@
 ---
 // Icônes Lucide pour la grille des métiers (voir @lucide/astro).
-import { Ambulance, Bus, CarTaxiFront, Container, Helicopter, Recycle, TrainFront, Truck, Wrench } from '@lucide/astro';
+import { Ambulance, Bus, CarTaxiFront, Container, Fuel, Helicopter, Pickaxe, Recycle, Siren, TrainFront, Truck, Wrench } from '@lucide/astro';
 
 interface Props {
 	name:
@@ -12,7 +12,10 @@ interface Props {
 		| 'trainconductor'
 		| 'mechanic'
 		| 'wastemanager'
-		| 'trucker';
+		| 'trucker'
+		| 'miner'
+		| 'police'
+		| 'gasstation';
 	class?: string;
 }
 
@@ -28,6 +31,9 @@ const icons = {
 	mechanic: Wrench,
 	wastemanager: Recycle,
 	trucker: Container,
+	miner: Pickaxe,
+	police: Siren,
+	gasstation: Fuel,
 };
 
 const IconComponent = icons[name];

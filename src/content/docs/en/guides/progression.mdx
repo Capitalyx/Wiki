@@ -1,0 +1,148 @@
+---
+title: Progression
+description: Job levels, global XP (Player, Driving, Strength), skill trees, challenges, achievements and leaderboards
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+On Capitalyx, everything you do counts: each mission levels up your job, your global XP, your challenges and your achievements. This page explains how each progression works and what it gives you.
+
+## Job levels
+
+Each job has its own level, from **1 to 100**. All jobs use the same XP curve. Your level and XP are kept when you switch jobs at the **Job Center**.
+
+| Level | Total XP required |
+|-------|-------------------|
+| 2 | 20 |
+| 10 | 837 |
+| 25 | 4,440 |
+| 50 | 14,940 |
+| 75 | 30,110 |
+| 100 | 49,386 |
+
+It takes about 30 hours of play in a job to reach level 100.
+
+**Level pay bonus**: every level above the first adds **+3%** to that job's pay, i.e. **×3.97** at level 100. Levels also unlock the job's vehicles at the dealership and, depending on the job, new mission types (see each [job](/en/jobs/) page).
+
+Your **total level** is the sum of all your job levels. It is used by leaderboards, achievements and to buy real estate (see [Money](/en/guides/money/)).
+
+<Aside type="tip">
+The `/skills` menu shows the level and XP of all your jobs, your total level and your global progression.
+</Aside>
+
+## Global XP: Player, Driving, Strength
+
+On top of jobs, you level up three shared axes, each from **1 to 100** on the same curve as jobs. They do not count in the total level.
+
+<CardGrid>
+	<Card title="Player" icon="star">
+		**25%** of the XP earned in jobs, plus **150 XP** per challenge or achievement completed.
+
+		Every 10 levels: **+1%** pay in every job (+10% at level 100).
+	</Card>
+	<Card title="Driving" icon="rocket">
+		**16 XP per km** driven at the wheel of a car, motorbike or quad.
+
+		Every 10 levels: **−3%** on fuel, upkeep and repairs (−30% at level 100).
+	</Card>
+	<Card title="Strength" icon="puzzle">
+		Actions done by hand (see the table below).
+
+		Every 10 levels: **+2 kg** in your pockets and manual actions **3%** faster (+20 kg and −30% at level 100).
+	</Card>
+</CardGrid>
+
+| Manual action | Strength XP |
+|---------------|-------------|
+| Empty a collection point (garbage collector) | 10 |
+| Load a parcel at the dock (delivery driver, counted on delivery) | 3 |
+| Drop off a parcel by hand (delivery driver) | 10 |
+| Refuel a customer with the nozzle (gas station) | 6 |
+| Unload the tanker at the station | 25 |
+| Heal and lift a patient (EMS) | 8 |
+| Cuff a suspect (police) | 8 |
+| Pickaxe hit on a vein (miner) | 6 |
+| Smelt one ore by hand at the furnace (miner) | 1 per ore |
+
+Your **global level** is the sum of the three axes (3 to 300). Each level gained on any axis gives **1 point** in the global tree.
+
+## Skill trees
+
+### Job trees
+
+Some jobs have a skill tree (for example [EMS](/en/jobs/ems/), police and [trucker](/en/jobs/trucker/)). You get **1 point per job level**. Each node needs a minimum level and points; a branch unlocks from top to bottom. Effects depend on the job: pay, XP, waiting times, unlocked vehicles…
+
+Open the tree at the **Job Center**, **Skill tree** button. A reset gives back every point spent and costs **$500 per point** refunded.
+
+### Global tree
+
+Open the global tree from the **Profile** tab of the menu (`X` key), **Global tree** button. Its bonuses apply to every job. Reset: **$2,000 per point** refunded.
+
+| Branch | Tier 1 (global lvl 10, 2 pts) | Tier 2 (lvl 40, 3 pts) | Tier 3 (lvl 80, 4 pts) | Tier 4 (lvl 130, 5 pts) |
+|--------|------|------|------|------|
+| **Savings** | Smart Refuel: −10% fuel | Regular Service: −15% upkeep | Handyman: −25% repairs | Loyal Customer: −30% taxi |
+| **Income** | Challenge Hunter: +15% challenge money | Collector: +15% achievement money | Good Negotiator: +2% pay | Premium Contracts: +3% pay |
+| **Logistics** | Reinforced Bag: +5 kg carried | Steady Hands: manual actions 10% faster | Workhorse: +10 kg carried | Pro Pace: manual actions 10% faster |
+| **Progression** | Fast Learner: +5% job XP | Road Regular: +15% Driving XP | Training: +15% Strength XP | All-round Expert: +5% job XP |
+
+**Prestige tier — Jack of All Trades** (global level 180, 8 points, needs tier 3 of all four branches): +3% pay and +20% Player XP.
+
+<Aside>
+Discounts (Driving tiers + tree) are capped at **60%**, manual action speed-up at **50%**. The **Active bonuses** strip of the tree and of the profile shows the values really applied, caps included.
+</Aside>
+
+## Challenges
+
+**Challenges** tab of the menu (`X` key). They complete by themselves as you play: the reward is paid as soon as the goal is reached.
+
+- **Daily challenges**: 3 challenges, renewed every day at midnight (server time).
+- **Weekly challenges**: 2 challenges, renewed on Monday at midnight.
+
+Challenges are the same for every player during a given period.
+
+| Challenge | Daily: goal | Daily: reward | Weekly: goal | Weekly: reward |
+|-----------|-------------|---------------|--------------|----------------|
+| Paid missions (any job) | 10 | $15,000 + 150 AFK pts | 75 | $100,000 + 1,000 AFK pts |
+| Missions in a randomly drawn job | 5 | $12,000 + 150 AFK pts | 30 | $75,000 + 800 AFK pts |
+| Money earned farming | $75,000 | $20,000 + 250 AFK pts | $500,000 | $150,000 + 1,200 AFK pts |
+| Job levels gained | 3 | $10,000 + 150 AFK pts | 10 | $75,000 + 800 AFK pts |
+
+<Aside type="note">
+A mission does not count the same in every job: each payout is weighted by the length of the mission. A full bus line counts as several missions, a tram station or a parcel as a fraction.
+</Aside>
+
+## Achievements
+
+**Achievements** tab of the menu. These are permanent tiers; each tier unlocked pays money and AFK points.
+
+| Family | Tiers |
+|--------|-------|
+| **Missions completed** (paid missions) | 1, 10, 100, 500, 1,000, 5,000 |
+| **Money earned** farming | $100,000, $1M, $10M, $100M |
+| **Expert** (best level in one job) | 10, 25, 50, 100 |
+| **Total level** | 25, 100, 250 |
+| **Versatile** (jobs at level 10 or more) | 2, 4, 6 |
+| **Challenges completed** | 1, 10, 50, 200 |
+| **Collector** (vehicles bought) | 1, 5, 15 |
+
+Rewards range from $2,000 + 50 AFK points (first tier) to $1,000,000 + 3,000 AFK points (last tiers of missions and money earned). The amount of each tier is shown in the tab.
+
+## Leaderboards
+
+**Leaderboards** tab of the menu: the top 10 of each board and your own rank. Updated every 5 minutes.
+
+- **Weekly earnings**: money earned since Monday.
+- **Fortune**: money owned.
+- **Total level**: sum of job levels.
+- **By job**: level in each job.
+
+## Profile and statistics
+
+The **Profile** tab of the menu (`X` key) shows your three axes (level, XP, bonus), your global level, your points to spend and the **Global tree** button. The **Show my bonuses and stats** button displays:
+
+- your **active bonuses** (pay, XP, discounts, carry weight, action speed, rewards);
+- your **statistics**: playtime, km driven (by vehicle type), missions, total earnings;
+- your **records**: biggest mission, longest session, peak money;
+- the **last 7 days** (earnings and playtime per day);
+- a **by job** table (missions, time on duty, earnings, $/h, best mission);
+- **counters** (parcels delivered, garbage collected, patients healed, challenges completed…).

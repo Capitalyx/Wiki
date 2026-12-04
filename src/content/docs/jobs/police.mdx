@@ -1,0 +1,103 @@
+---
+title: Police (LSPD)
+description: Guide du métier de policier sur Capitalyx (appels, interpellations, poursuites, arbre de compétences et voitures de patrouille)
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import JobPricingTable from '../../../components/JobPricingTable.astro';
+import JobPaySummary from '../../../components/JobPaySummary.astro';
+import JobVehicles from '../../../components/JobVehicles.astro';
+import JobValue from '../../../components/JobValue.astro';
+import InteractiveMap from '../../../components/InteractiveMap.astro';
+import { mapPoints } from '../../../data/mapPoints';
+
+Le policier du LSPD prend son service dans un commissariat, répond aux appels du central, interpelle les suspects et les ramène au poste. Les appels enchaînés forment une **série** qui augmente la paie.
+
+## Où chercher ce métier
+
+Trois commissariats (catégorie « Commissariats » sur la carte) : **Mission Row**, **Sandy Shores** et **Paleto Bay**.
+
+<InteractiveMap
+	height="420px"
+	markers={[
+		{ ...mapPoints.policeMissionRow, label: 'Mission Row' },
+		{ ...mapPoints.policeSandyShores, label: 'Sandy Shores' },
+		{ ...mapPoints.policePaletoBay, label: 'Paleto Bay' },
+	]}
+/>
+
+## Comment commencer
+
+1. **Prendre le métier** : choisissez **Police (LSPD)** dans un Pôle Emploi.
+2. **Avoir une voiture de patrouille** : la Police Cruiser (Stanier) s'achète au concessionnaire (voir [Véhicules](#véhicules)).
+3. **Prendre son service** : au marqueur de service d'un commissariat, appuyez sur **[E]** (la même touche quitte le service).
+4. **Attendre un appel** : les appels n'arrivent que si vous êtes au volant d'une voiture de patrouille.
+
+## Les appels
+
+Le central tire un type d'appel parmi ceux débloqués par votre niveau :
+
+| Appel | Niveau | Déroulé |
+|---|---|---|
+| Individu suspect signalé | 1 | Un suspect à pied. Approchez-vous : il lève les mains ou prend la fuite. |
+| Véhicule en fuite | <JobValue job="police" path="pricing.pursuitLevel" /> | Un suspect en voiture. Restez collé à lui pour le forcer à se rendre, ou immobilisez son véhicule. |
+| Rixe entre plusieurs individus | <JobValue job="police" path="pricing.multiLevel" /> | 2 à <JobValue job="police" path="pricing.multiMaxSuspects" /> suspects à interpeller. |
+
+Pour chaque appel :
+
+1. **Rendez-vous sur les lieux** (GPS).
+2. **Interpellez** : descendez de voiture et appuyez sur **[E]** à côté du suspect pour le menotter.
+3. **Remontez dans votre voiture** : les suspects menottés vous suivent et montent à l'arrière.
+4. **Ramenez-les au commissariat** : entrez en voiture de patrouille dans la zone verte, **tous les suspects à bord**. L'appel est payé.
+
+<Aside type="note" title="Fuyards">
+Un fuyard à pied se rend si vous restez près de lui assez longtemps (jauge « Pression »). En poursuite, la pression monte tant que vous restez à moins de <JobValue job="police" path="pricing.pursuitPressureDistance" /> m du véhicule et redescend quand vous le perdez. Un suspect perdu annule l'appel.
+</Aside>
+
+## Série
+
+Chaque appel payé sans quitter le service ajoute 1 à la série (<JobValue job="police" path="pricing.maxStreak" /> au maximum), soit <JobValue job="police" path="pricing.streakFareBonusPerPoint" format="money" /> de plus par point. La série repart de zéro quand vous quittez le service ou le métier, ou à la déconnexion.
+
+## Paie
+
+<JobPaySummary job="police" vehicle="none" />
+
+Chaque appel rapporte :
+
+**(tarif de l'appel + <JobValue job="police" path="pricing.streakFareBonusPerPoint" format="money" /> × série) × commissariat × niveau × (1 + bonus de l'arbre)**
+
+| Appel | Tarif | XP |
+|---|---|---|
+| Individu suspect signalé | <JobValue job="police" path="pricing.arrestFare" format="money" /> | <JobValue job="police" path="pricing.arrestXp" /> |
+| Véhicule en fuite | <JobValue job="police" path="pricing.pursuitFare" format="money" /> | <JobValue job="police" path="pricing.pursuitXp" /> |
+| Rixe entre plusieurs individus | <JobValue job="police" path="pricing.multiBaseFare" format="money" /> + <JobValue job="police" path="pricing.multiFarePerSuspect" format="money" /> par suspect | <JobValue job="police" path="pricing.multiBaseXp" /> + <JobValue job="police" path="pricing.multiXpPerSuspect" /> par suspect |
+
+- **Commissariat** : les appels de Sandy Shores (<JobValue job="police" path="pricing.stationFareMultipliers.SandyShores" format="mult" />) et Paleto Bay (<JobValue job="police" path="pricing.stationFareMultipliers.PaletoBay" format="mult" />) sont plus courts, donc payés un peu moins que ceux de Mission Row (<JobValue job="police" path="pricing.stationFareMultipliers.MissionRow" format="mult" />), pour le même gain horaire.
+- L'XP augmente avec les bonus d'XP de l'arbre.
+
+## Arbre de compétences
+
+Un point de compétence par niveau de police. L'arbre s'ouvre depuis un Pôle Emploi (bouton « Arbre de compétences »). Chaque branche se débloque de haut en bas. Réinitialiser l'arbre coûte 500 $ par point investi.
+
+| Branche | Rang 1 | Rang 2 | Rang 3 | Rang 4 |
+|---|---|---|---|---|
+| **Cadence** | Central Réactif (niv. 5) : −20 % d'attente entre appels | Menottage Éclair (niv. 15) : −30 % de temps de menottage | Priorité Radio (niv. 30) : −30 % d'attente | Traque Serrée (niv. 45) : un fuyard se rend 25 % plus vite |
+| **Rendement** | Prime d'Intervention (niv. 5) : +5 % de paie | Prime de Série (niv. 15) : +1 % par appel enchaîné, jusqu'à +10 % | Heures Supplémentaires (niv. 30) : +5 % d'XP | Prime de Mérite (niv. 45) : +10 % de paie |
+| **Flotte** | Formation Continue (niv. 5) : +5 % d'XP | Interceptor (niv. 15) : débloque la Police Interceptor (Buffalo) | Unités Spéciales (niv. 30) : débloque la Police Cruiser (Interceptor) et le Véhicule banalisé | SUV Fédéral (niv. 50) : débloque le SUV fédéral |
+| **Négociation** | Sommations (niv. 10) : −40 % de risque de fuite d'un suspect à pied | Procédure Propre (niv. 20) : +10 % de paie | Négociateur (niv. 35) : un fuyard se rend encore 25 % plus vite | Rapports Détaillés (niv. 50) : +10 % d'XP |
+
+**Commandant** (palier de prestige, niveau 55, rang 3 des quatre branches) : +15 % de paie.
+
+Coût en points : 1 point aux rangs 1 et 2, 2 points au rang 3, 2 ou 3 points au rang 4, 4 points pour le prestige. Avec tout l'arbre et une série d'au moins 10, les bonus de paie de l'arbre atteignent +50 %. Les réductions de temps sont plafonnées à −80 %.
+
+## Véhicules
+
+Vendus au concessionnaire. Le niveau requis est celui du métier de police. Les véhicules au-delà de la Police Cruiser (Stanier) demandent aussi la compétence indiquée pour être conduits. La voiture ne change pas la paie.
+
+<JobVehicles job="police" bonus={false} />
+
+## Tarifs et récompenses
+
+Les données ci-dessous proviennent directement de la configuration du serveur et se mettent à jour automatiquement.
+
+<JobPricingTable job="police" hide={['minPursuitMs']} />

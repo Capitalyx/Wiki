@@ -1,0 +1,53 @@
+---
+// Affiche en ligne une valeur de la configuration d'un métier (wiki-data), pour que les chiffres
+// cités dans le texte suivent la config du serveur. Ex. :
+//   <JobValue job="taxi" path="pricing.nightShift.minLevel" />
+//   <JobValue job="ems" path="pricing.baseFare" format="money" />
+import { getEntry } from 'astro:content';
+import { formatMoney, formatMultiplier, formatNumber, toLocale, type Locale } from './jobData';
+
+interface Props {
+	job: string;
+	/** Chemin pointé : section.clé.sous-clé (indices de tableau acceptés : 'pricing.routes.0.fixedBonus') */
+	path: string;
+	/**
+	 * number : nombre ; money : montant en $ ; mult : ×1,25 ; pct : 0.15 → 15 ;
+	 * sec : millisecondes → secondes ; percentOf1 : 1.25 → +25
+	 */
+	format?: 'number' | 'money' | 'mult' | 'pct' | 'sec' | 'percentOf1';
+	/** Facteur appliqué avant mise en forme (ex. 100 pour un ratio) */
+	scale?: number;
+}
+
+const { job, path, format = 'number', scale = 1 } = Astro.props;
+const locale: Locale = toLocale(Astro.currentLocale);
+
+const entry = await getEntry('jobsData', job);
+if (!entry) {
+	throw new Error(`Aucune donnée wiki-data pour le métier "${job}".`);
+}
+
+const [section, ...rest] = path.split('.');
+let value: unknown = entry.data.config[section]?.value;
+for (const part of rest) {
+	if (value === null || typeof value !== 'object') {
+		value = undefined;
+		break;
+	}
+	value = (value as Record<string, unknown>)[part];
+}
+if (typeof value !== 'number') {
+	throw new Error(`JobValue : "${path}" introuvable ou non numérique dans wiki-data/${job}.json`);
+}
+
+const n = value * scale;
+const text =
+	format === 'money' ? formatMoney(n, locale)
+	: format === 'mult' ? formatMultiplier(n, locale)
+	: format === 'pct' ? formatNumber(n * 100, locale, 1)
+	: format === 'sec' ? formatNumber(n / 1000, locale, 1)
+	: format === 'percentOf1' ? formatNumber((n - 1) * 100, locale, 1)
+	: formatNumber(n, locale);
+---
+
+{text}

@@ -1,0 +1,97 @@
+---
+title: Dinero
+description: Ganar dinero (trabajos, inmuebles, gasolinera, empresa de transporte) y lo que cuesta dinero
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+## Ganar dinero
+
+### Los trabajos
+
+Los [trabajos](/es/jobs/) son la principal fuente de ingresos. Cada trabajo paga unos **35 000 $ por hora en el nivel 1** con el vehículo de gama de entrada. Después se multiplican varias bonificaciones:
+
+- **Nivel del trabajo**: +3 % por nivel, ×3,97 en el nivel 100 (ver [Progresión](/es/guides/progression/)).
+- **Vehículo propio**: de ×1,0 a ×1,5 según el modelo, solo si es tu vehículo, sacado de tu garaje (ver [Vehículos](/es/guides/vehicles/)).
+- **Eje Jugador** y **árbol global**: hasta +10 % (eje) y +8 % (árbol).
+- **Bonificaciones de la tienda de fidelidad** y **bonificación de descanso** (ver más abajo).
+
+### Primas y eventos
+
+<CardGrid>
+	<Card title="Tutorial" icon="open-book">
+		Los pasos del tutorial (`/tuto`) pagan unos 10 000 $ en total.
+	</Card>
+	<Card title="Desafíos y logros" icon="approve-check">
+		Dinero y puntos AFK por cada desafío completado y cada nivel de logro. Detalles en [Progresión](/es/guides/progression/).
+	</Card>
+	<Card title="Rush" icon="rocket">
+		Varias veces al día, un trabajo sorteado paga **+50 %** durante 30 a 45 minutos. El aviso aparece arriba de la pantalla.
+	</Card>
+	<Card title="Objetivo común" icon="star">
+		Todo el servidor debe alcanzar un objetivo (XP o dinero ganado) en un tiempo limitado. Si se alcanza, cada participante recibe **30 000 $ + 400 puntos AFK**.
+	</Card>
+</CardGrid>
+
+También aparecen eventos en el mapa: **Cargamento perdido** (4 000 a 8 000 $, el primero que llegue se lo queda) y **Furgón blindado** (3 500 a 7 000 $).
+
+### Inmuebles
+
+Pestaña **Inmuebles** del menú (tecla `X`). Compras propiedades que producen un alquiler **incluso sin conexión**. El alquiler se acumula en la caja de la propiedad hasta un tope; hay que ir **al lugar** para comprar, mejorar o cobrar (el botón GPS de la pestaña te guía).
+
+| Propiedad | Zona | Precio | Alquiler base | Nivel total requerido |
+|-----------|------|--------|---------------|-----------------------|
+| Estudio | Vespucci | 30 000 $ | 150 $/h | ninguno |
+| Casa | Mirror Park | 100 000 $ | 350 $/h | 20 |
+| Trasteros de garaje | La Mesa | 200 000 $ | 550 $/h | 60 |
+| Comercio | Sandy Shores | 350 000 $ | 800 $/h | 120 |
+| Villa | Vinewood Hills | 700 000 $ | 1 300 $/h | 200 |
+
+Dos mejoras por propiedad:
+
+- **Alquiler**: +20 % del alquiler base por nivel (3 niveles, hasta ×1,6). Coste: 40 %, 60 % y luego 80 % del precio de la propiedad.
+- **Caja fuerte**: la caja guarda 12 h de alquiler, luego 18 h, luego 24 h. Coste: 25 % y luego 50 % del precio de la propiedad.
+
+<Aside type="caution">
+Cuando la caja está llena, el alquiler deja de acumularse. Cobra antes de llegar al tope.
+</Aside>
+
+### Gasolinera
+
+Puedes comprar una gasolinera (**250 000 $**) y llevarla tú mismo: llenar el camión cisterna en el depósito de combustible (4 $ el litro), vaciarlo en la cisterna de la gasolinera, abrir el servicio y repostar a los clientes con la manguera. Tú fijas el precio de venta (de 6 a 24 $ el litro, referencia 12 $): más barato, los clientes vienen más a menudo; más caro, cada repostaje deja más. La gasolinera también tiene una tienda: compras los artículos a precio de mayorista en el almacén, los traes en la furgoneta, los guardas en la reserva, llenas los estantes y luego escaneas la cesta de los clientes en la caja y devuelves el cambio (cambio exacto y servicio rápido = propina).
+
+Las ventas van a la caja de la gasolinera, que se cobra en el lugar. No hay ventas pasivas: hay que estar de servicio. Cada venta da XP de empresa y sube el **nivel de la gasolinera** (+2,2 % sobre las ventas por nivel, hasta el nivel 100). Las mejoras (capacidad de la cisterna, surtidores, afluencia, paciencia, estantes, reserva) se pagan desde el menú de la gasolinera.
+
+### Empresa de transporte
+
+Desde el **nivel 20 de [camionero](/es/jobs/trucker/)** puedes fundar una empresa de transporte (250 000 $), comprar un garaje por hub (2 plazas de conductor cada uno) y contratar conductores PNJ. Llenan la caja de la empresa **incluso sin conexión**, hasta 12 h de ingresos (18 h y luego 24 h con la mejora de la oficina). Los conductores suben de nivel con sus horas de trabajo. Se cobra en la oficina de un hub donde la empresa tenga un garaje. Detalles en la página [Camionero](/es/jobs/trucker/); recetas y precios de la cadena industrial en [Camionero: recetas](/es/guides/trucker-recipes/).
+
+## Gastos
+
+| Gasto | Coste | Descuentos posibles |
+|-------|-------|---------------------|
+| **Mantenimiento de vehículos** | 1 % del precio de catálogo de cada vehículo que tienes, **una vez al día**. Tu vehículo más barato es gratis. | Conducción, árbol global |
+| **Combustible** (bomba de combustible) | 2 $ por % de depósito, es decir 200 $ el depósito lleno | Conducción, árbol global |
+| **Reparación** (taller de reparación) | 1 000 $ | Conducción, árbol global, tienda de fidelidad |
+| **Taxi PNJ** (`/taxi`) | 100 $ + 50 $ por km (en línea recta), mínimo 150 $, pagado al salir | árbol global |
+| **Restablecer un árbol** | 500 $ por punto (trabajo), 2 000 $ por punto (árbol global) | — |
+| **Vehículos, inmuebles, mejoras** | precio indicado | — |
+
+El mantenimiento se cobra en tu primera conexión del día, o a medianoche si estás conectado. Solo se cuenta una vez, aunque hayas estado varios días fuera. Si te falta dinero, solo se cobra lo que tienes: nunca hay deuda.
+
+## Zona de descanso y tienda de fidelidad
+
+La **Zona de Descanso** (icono en el mapa) permite ganar **puntos de fidelidad** (también llamados puntos AFK) quedándote en la zona.
+
+- **10 puntos por minuto** durante la primera hora del día, luego el 75 %, 50 % y 25 % de ese ritmo en las horas siguientes.
+- **4 horas** como máximo al día, es decir 1 440 puntos como mucho.
+- **Bonificación de descanso**: tras al menos 10 minutos en la zona, al salir recibes **+15 % de XP y +10 % de paga durante 30 minutos**.
+
+Los desafíos, los logros y el objetivo común también dan puntos. Se gastan en la **Tienda de Fidelidad**, en la zona (tecla `E`):
+
+| Artículo | Precio | Efecto |
+|----------|--------|--------|
+| Boost XP Trabajo | 500 pts | +20 % de XP en todos los trabajos durante 1 h |
+| Multiplicador Salario | 400 pts | +10 % de dinero en todos los trabajos durante 30 min |
+| Reparacion Gratuita | 300 pts | la próxima reparación en el taller es gratis |
+| Descuento Compras | 800 pts | −10 % en las reparaciones durante 2 h |

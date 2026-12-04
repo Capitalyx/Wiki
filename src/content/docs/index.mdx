@@ -1,20 +1,20 @@
 ---
 title: Accueil
-description: Votre guide complet pour naviguer et profiter pleinement de l'expérience Capitalyx
+description: "Le wiki du serveur tycoon solo Capitalyx : métiers, progression, affaires et commandes."
 template: splash
 hero:
   title: |
     Bienvenue sur le wiki
     <span class="text-gradient">Capitalyx</span>
-  tagline: Votre guide complet pour naviguer et profiter pleinement de l'expérience Capitalyx
+  tagline: "Le wiki du serveur tycoon solo Capitalyx : métiers, progression, affaires et commandes."
   actions:
-    - text: Explorer le Wiki
+    - text: Guide débutant
       link: /guides/
       icon: right-arrow
       variant: primary
-    - text: Voir le règlement
-      link: /rules/
-      icon: external
+    - text: Voir les métiers
+      link: /jobs/
+      icon: right-arrow
       variant: secondary
 banner:
   content: |
@@ -22,66 +22,50 @@ banner:
     Nouveau sur Capitalyx ? Commencez par le <a href="/guides/">guide débutant</a> !
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-## Que contient ce wiki ?
+Capitalyx est un serveur **tycoon solo** sur GTA V (FiveM). Pas de roleplay : vous choisissez un métier, vous enchaînez les missions payées, vous montez en niveau et vous réinvestissez vos gains pour gagner plus vite.
+
+## Le jeu en bref
 
 <CardGrid>
-	<Card title="Documentation Complète" icon="book">
-		Toutes les informations nécessaires pour comprendre le fonctionnement du serveur
+	<Card title="11 métiers" icon="list-format">
+		Bus, taxi, livreur, EMS, police (LSPD), pilote d'hélicoptère, conducteur de train, mécanicien, éboueur, mineur et routier. Chaque mission est payée selon son temps, son niveau et votre véhicule.
 	</Card>
-	<Card title="Guides Détaillés" icon="map">
-		Tutoriels pas à pas pour maîtriser tous les aspects du roleplay
+	<Card title="Niveaux jusqu'à 100" icon="rocket">
+		Chaque métier a son propre niveau, jusqu'à 100. Plus le niveau est haut, plus chaque mission rapporte. Les meilleurs véhicules de métier se débloquent avec le niveau.
 	</Card>
-	<Card title="Référence Rapide" icon="magnifier">
-		Trouvez rapidement les informations que vous cherchez
+	<Card title="Progression globale" icon="star">
+		Trois axes communs à tous les métiers : Joueur, Conduite et Force. Chaque niveau gagné donne un point dans l'arbre global.
 	</Card>
-	<Card title="Toujours à Jour" icon="refresh">
-		Contenu régulièrement mis à jour avec les dernières nouveautés
+	<Card title="Arbres de compétences" icon="puzzle">
+		La police, l'EMS et le routier ont leur propre arbre de compétences, en plus de l'arbre global.
+	</Card>
+	<Card title="Affaires et revenus" icon="analytics">
+		Immobilier (loyer qui tombe même hors ligne), station-service à faire tourner vous-même, société de transport pour les routiers confirmés.
+	</Card>
+	<Card title="Défis, succès, classements" icon="approve-check-circle">
+		Défis du jour et de la semaine, succès permanents et classements de la semaine, dans le menu X.
 	</Card>
 </CardGrid>
 
-## Accès Rapide
+## Par où commencer ?
 
 <CardGrid>
-	<Card title="Règlement" icon="gavel">
-		Toutes les règles du serveur à respecter
-
-		[Consulter le règlement →](/rules/)
-	</Card>
-	<Card title="Guides" icon="book-open">
-		Tutoriels pour bien commencer
-
-		[Voir les guides →](/guides/)
-	</Card>
-	<Card title="Métiers" icon="briefcase">
-		Découvrir tous les métiers disponibles
-
-		[Explorer les métiers →](/jobs/)
-	</Card>
-	<Card title="Commandes" icon="terminal">
-		Liste des commandes utiles
-
-		[Voir les commandes →](/commands/)
-	</Card>
-	<Card title="FAQ" icon="question-mark">
-		Questions fréquemment posées
-
-		[Consulter la FAQ →](/faq/)
-	</Card>
-	<Card title="Discord" icon="discord">
-		Rejoindre la communauté
-
-		[Rejoindre →](https://discord.gg/capitalyx)
-	</Card>
+	<LinkCard title="Guide débutant" description="Tutoriel, premier métier, premier véhicule, menus." href="/guides/" />
+	<LinkCard title="Métiers" description="Tous les métiers, où les commencer et leurs tarifs à jour." href="/jobs/" />
+	<LinkCard title="Progression" description="Niveaux, XP globale et arbres de compétences." href="/guides/progression/" />
+	<LinkCard title="Argent et affaires" description="Paie, immobilier, station-service, société de transport." href="/guides/money/" />
+	<LinkCard title="Véhicules" description="Concessionnaire, garage, carburant, entretien." href="/guides/vehicles/" />
+	<LinkCard title="Interface" description="Menu X, HUD, inventaire et suivi de mission." href="/guides/interface/" />
+	<LinkCard title="Routier : recettes" description="Matières, usines et prix de la chaîne industrielle." href="/guides/trucker-recipes/" />
 </CardGrid>
 
-## Nouveau sur Capitalyx ?
+## Référence
 
-Commencez par consulter notre guide débutant pour apprendre les bases du serveur et découvrir comment développer votre empire commercial.
-
-1. **Lisez le règlement** - Familiarisez-vous avec les règles du serveur
-2. **Choisissez votre métier** - Explorez les différentes carrières disponibles
-3. **Rejoignez le serveur** - Commencez votre aventure sur Capitalyx
-
-[Commencer l'aventure →](/guides/)
+<CardGrid>
+	<LinkCard title="Commandes et touches" href="/commands/" />
+	<LinkCard title="Règlement" href="/rules/" />
+	<LinkCard title="FAQ" href="/faq/" />
+	<LinkCard title="Discord" description="Annonces, aide et tickets." href="https://discord.gg/NdWQ3XfFEn" />
+</CardGrid>

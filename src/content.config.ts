@@ -13,6 +13,9 @@ export const collections = {
 		loader: glob({
 			pattern: '*.json',
 			base: '/srv/fivem/datas/reports/wiki-data',
+			// Id = nom exact du fichier (sans .json) : le slug par défaut met en minuscules
+			// (gasStation.json deviendrait « gasstation »)
+			generateId: ({ entry }) => entry.replace(/\.json$/, ''),
 		}),
 		schema: z.object({
 			job: z.string(),

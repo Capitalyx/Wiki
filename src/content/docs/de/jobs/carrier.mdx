@@ -1,44 +1,82 @@
 ---
-title: Zusteller
-description: Vollständiger Guide, um Zusteller auf Capitalyx zu werden
+title: Lieferfahrer
+description: Guide zum Beruf Lieferfahrer auf Capitalyx (Pakettouren, Beladen von Hand, Lohn und Lkw)
 ---
 
+import { Aside } from '@astrojs/starlight/components';
 import JobPricingTable from '../../../../components/JobPricingTable.astro';
+import JobPaySummary from '../../../../components/JobPaySummary.astro';
+import JobVehicles from '../../../../components/JobVehicles.astro';
+import JobValue from '../../../../components/JobValue.astro';
 import InteractiveMap from '../../../../components/InteractiveMap.astro';
 import { mapPoints } from '../../../../data/mapPoints';
 
+Der Lieferfahrer startet mit seinem Lkw an einem Zentrum, belädt ihn selbst mit seinen Paketen und liefert sie dann von Hand aus, ein Paket pro Adresse. Jedes gelieferte Paket wird sofort bezahlt.
+
 ## Wo man diesen Beruf findet
 
-Der Zusteller-Job ist an zwei Depots verfügbar: in **Paleto Bay** und im **Terminal**, im Hafengebiet von Los Santos. Begib dich zu einem der beiden, um dein Abzeichen zu erhalten und dein erstes Lieferfahrzeug abzuholen.
+Zwei Zentren (Blip „Lieferzentrum“): das **Terminal** im Hafengebiet von Los Santos und **Paleto Bay**.
 
-**Depot Paleto Bay**
-
-<div class="job-gallery">
-
-![Depot Paleto Bay](/assets/img/jobs/carrier/PaletoPhoto.png)
-
-</div>
-
-<InteractiveMap markers={[{ ...mapPoints.carrierPaleto, label: 'Paleto Bay' }]} />
-
-**Depot Terminal**
+**Zentrum Terminal**
 
 <div class="job-gallery">
 
-![Depot Terminal](/assets/img/jobs/carrier/TerminalPhoto.png)
+![Zentrum Terminal](/assets/img/jobs/carrier/TerminalPhoto.png)
 
 </div>
 
 <InteractiveMap markers={[{ ...mapPoints.carrierTerminal, label: 'Terminal' }]} />
 
-## Wie man startet
+**Zentrum Paleto Bay**
 
-1. **Fahrzeug abholen** — Aktiviere den Garagenmarker, um dein Lieferfahrzeug erscheinen zu lassen.
-2. **Pakete abholen** — Folge dem Marker, um die Pakete in dein Fahrzeug zu laden.
-3. **Pakete liefern** — Liefere die Pakete an die angegebenen Adressen und kassiere deine Bezahlung.
+<div class="job-gallery">
+
+![Zentrum Paleto Bay](/assets/img/jobs/carrier/PaletoPhoto.png)
+
+</div>
+
+<InteractiveMap markers={[{ ...mapPoints.carrierPaleto, label: 'Paleto Bay' }]} />
+
+## So fängst du an
+
+1. **Beruf annehmen**: wähle **Lieferfahrer** in einem Jobcenter.
+2. **Einen Lieferwagen haben**: Rumpo, Speedo, Pounder oder Mule (siehe [Fahrzeuge](#fahrzeuge)).
+3. **Eine Tour starten**: am Steuer des Lkw, auf dem Startpunkt eines Zentrums, drücke **[E]**. Eine Tour hat 2 bis 6 Lieferungen.
+
+Die Missionsanzeige rechts auf dem Bildschirm zeigt jederzeit den aktuellen Schritt.
+
+## Die Tour
+
+1. **Beladen**: steig aus und geh zur **Laderampe** des Zentrums (GPS-Punkt). Nimm deine Pakete (**[E]**): sie landen in deinen Taschen. Leg sie dann in den **Kofferraum des Lkw** (Taste **B**). Das GPS zur ersten Adresse erscheint erst, wenn **alle** Pakete im Kofferraum sind.
+2. **Fahren**: folge dem GPS und parke den Lkw in der Lieferzone.
+3. **Ein Paket herausnehmen**: steig aus, öffne den Kofferraum (**B**), zieh **ein** Paket in deine Taschen, geh dann hinter den Lkw und drücke **[E]**, um es in die Hand zu nehmen.
+4. **Liefern**: trag das Paket zum Ablagepunkt und drücke **[E]**. Der Lkw muss an der Adresse geparkt bleiben. Das Paket wird aus deinen Taschen entfernt und die Lieferung bezahlt.
+5. Wiederhole das an der nächsten Adresse bis zur letzten.
+
+<Aside type="note">
+Ohne Paket bei dir gibt es keine Bezahlung. Übrige Pakete (Taschen und Kofferraum) werden am Ende oder beim Abbruch der Tour sowie beim Verbindungsabbruch entfernt.
+</Aside>
+
+## Lohn
+
+<JobPaySummary job="carrier" />
+
+Jedes gelieferte Paket bringt:
+
+**(<JobValue job="carrier" path="pricing.basePay" format="money" /> + <JobValue job="carrier" path="pricing.distanceMultiplier" format="money" /> pro km) × Lkw × Level**
+
+- **km**: Entfernung vom vorherigen Punkt (bei der ersten Lieferung vom Zentrum), geschätzt über die Straße.
+- **Tourende**: die letzte Lieferung bringt zusätzlich <JobValue job="carrier" path="pricing.endOfServiceBonusMultiplier" format="money" /> pro km der gesamten Tour (dieser Bonus bezahlt die Rückfahrt zum Zentrum).
+- **XP**: <JobValue job="carrier" path="pricing.xpBase" /> XP pro Paket, plus 10 XP pro km.
+
+## Fahrzeuge
+
+Erhältlich im Autohaus. Das benötigte Level ist dein Lieferfahrer-Level.
+
+<JobVehicles job="carrier" />
 
 ## Tarife und Belohnungen
 
-Die untenstehenden Daten stammen direkt aus der Serverkonfiguration und werden automatisch aktualisiert.
+Die folgenden Daten stammen direkt aus der Serverkonfiguration und werden automatisch aktualisiert.
 
 <JobPricingTable job="carrier" />

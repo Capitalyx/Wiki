@@ -1,0 +1,116 @@
+import { defineConfig, type DefaultTheme, type LocaleSpecificConfig } from 'vitepress';
+import type { Plugin } from 'vite';
+import { slug } from 'github-slugger';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
+import { LABELS, LOCALES, nav, sidebar, type LocaleKey } from './i18n';
+import tailwindConfig from './tailwind.config';
+import { WIKI_DATA_DIR } from './theme/data/paths';
+
+const DISCORD = 'https://discord.gg/NdWQ3XfFEn';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+/**
+ * Design system : si ses sources sont disponibles (lien vers le dépôt local), on importe les composants
+ * un par un (theme/designSystem.ts) au lieu du paquet compilé, qui embarque tiptap/ProseMirror.
+ */
+function designSystemAliases() {
+	const pkg = path.join(ROOT, 'node_modules/@capitalyx/design-system');
+	const src = path.join(fs.existsSync(pkg) ? fs.realpathSync(pkg) : pkg, 'src/components');
+	if (!fs.existsSync(path.join(src, 'CpxBadge.vue'))) return [];
+	return [
+		{ find: /^@capitalyx\/design-system$/, replacement: path.join(ROOT, '.vitepress/theme/designSystem.ts') },
+		{ find: /^@capitalyx-ds-src\//, replacement: `${src}/` },
+	];
+}
+
+/** `vitepress dev` : recharge les données (wikiData.data.ts) quand un fichier de wiki-data change. */
+function wikiDataReload(): Plugin {
+	return {
+		name: 'cpx-wiki-data-reload',
+		configureServer(server) {
+			server.watcher.add(WIKI_DATA_DIR);
+			server.watcher.on('all', (_event, file) => {
+				if (!file.startsWith(WIKI_DATA_DIR)) return;
+				for (const mod of server.moduleGraph.idToModuleMap.values()) {
+					if (mod.id && /wikiData\.data\.ts/.test(mod.id)) server.moduleGraph.invalidateModule(mod);
+				}
+				server.ws.send({ type: 'full-reload' });
+			});
+		},
+	};
+}
+
+function localeConfig(locale: LocaleKey): LocaleSpecificConfig<DefaultTheme.Config> & { label: string; lang: string } {
+	const l = LABELS[locale];
+	return {
+		label: l.label,
+		lang: l.lang,
+		themeConfig: {
+			...l.ui,
+			nav: nav(locale),
+			sidebar: sidebar(locale),
+		},
+	};
+}
+
+export default defineConfig({
+	title: 'Capitalyx Wiki',
+	description: 'Wiki officiel du serveur Capitalyx',
+	srcDir: 'docs',
+	outDir: 'dist',
+	cleanUrls: true,
+	lastUpdated: true,
+	appearance: 'force-dark',
+	// Une page docs/jobs/cab.md est publiée en /jobs/cab/ (dossier + index.html), comme sous Astro :
+	// les anciennes URL et les liens existants restent valides.
+	rewrites(id) {
+		return id.endsWith('index.md') ? id : id.replace(/\.md$/, '/index.md');
+	},
+	sitemap: { hostname: 'https://wiki.capitalyx.fr' },
+	head: [
+		['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+		['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+		['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+		['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap' }],
+		['meta', { name: 'theme-color', content: '#0f1115' }],
+	],
+	markdown: {
+		// Mêmes ancres que Starlight (github-slugger : accents conservés, ex. #véhicules)
+		anchor: { slugify: (s: string) => slug(s) },
+	},
+	locales: Object.fromEntries(LOCALES.map((l) => [l, localeConfig(l)])),
+	themeConfig: {
+		logo: { src: '/logo.png', alt: 'Capitalyx' },
+		siteTitle: 'Capitalyx Wiki',
+		socialLinks: [{ icon: 'discord', link: DISCORD, ariaLabel: 'Discord' }],
+		search: {
+			provider: 'local',
+			options: {
+				locales: Object.fromEntries(
+					LOCALES.map((l) => [l, { translations: LABELS[l].search }]),
+				) as Record<string, Partial<DefaultTheme.LocalSearchOptions>>,
+			},
+		},
+	},
+	vite: {
+		plugins: [wikiDataReload()],
+		css: {
+			postcss: { plugins: [tailwindcss(tailwindConfig), autoprefixer()] },
+		},
+		resolve: {
+			alias: designSystemAliases(),
+			// Le design system est un lien symbolique hors de node_modules : une seule instance de Vue
+			dedupe: ['vue'],
+		},
+		ssr: {
+			noExternal: ['@capitalyx/design-system'],
+		},
+		server: {
+			allowedHosts: ['capitalyx.yazouv.lan'],
+		},
+	},
+});

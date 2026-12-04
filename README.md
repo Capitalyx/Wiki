@@ -2,127 +2,171 @@
 
 # Capitalyx Wiki
 
-**Le wiki officiel du serveur Capitalyx**
+**Le wiki officiel du serveur Capitalyx** : https://wiki.capitalyx.fr
 
-[![Astro](https://img.shields.io/badge/Astro-7.3-BC52EE?logo=astro&logoColor=white)](https://astro.build)
-[![Starlight](https://img.shields.io/badge/Starlight-0.42-8B5CF6)](https://starlight.astro.build)
-
-[Français](#) • [English](#) • [Español](#) • [Deutsch](#)
+[![VitePress](https://img.shields.io/badge/VitePress-1.6-646CFF?logo=vitepress&logoColor=white)](https://vitepress.dev)
+[![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![Tailwind](https://img.shields.io/badge/Tailwind-3.4-38BDF8?logo=tailwindcss&logoColor=white)](https://v3.tailwindcss.com)
 
 </div>
 
 ---
 
-## Fonctionnalités
+Site statique en **4 langues** (français à la racine, `en/`, `es/`, `de/`), construit avec
+[VitePress](https://vitepress.dev) et habillé avec le **design system Capitalyx**
+(`@capitalyx/design-system` : composants Vue `Cpx*`, preset Tailwind 3, palette or/rouge, surfaces sombres,
+police Roboto), comme le panel et le HUD du jeu. Les tarifs, niveaux, arbres de compétences et véhicules sont
+**lus au build dans les données générées par le serveur de jeu** : ils suivent la configuration du serveur
+sans toucher au Markdown.
 
-- **Multilingue** — Disponible en Français, Anglais, Espagnol et Allemand
-- **Recherche avancée** — Recherche instantanée avec filtres par catégorie
-- **Responsive** — Design adapté mobile, tablette et desktop
-- **Design moderne** — Interface élégante avec thème sombre
-- **Performant** — Site statique ultra-rapide avec Astro & Starlight
-
-## Contenu
-
-```
-Wiki/
-├── Règlement    # Toutes les règles du serveur
-├── Guides       # Tutoriels pour bien débuter
-├── Métiers      # Liste des métiers disponibles, avec tarifs en direct
-├── Commandes    # Référence des commandes
-└── FAQ          # Questions fréquentes
-```
-
-## Installation
-
-```bash
-# Cloner le repository
-git clone https://github.com/Capitalyx/Wiki.git
-cd Wiki
-
-# Installer les dépendances
-bun install
-
-# Lancer le serveur de développement
-bun run dev
-```
-
-Le site sera disponible sur `http://localhost:4321`
-
-## Structure du projet
-
-Le wiki est entièrement construit avec [Starlight](https://starlight.astro.build/) : tout le contenu vit dans `src/content/docs/` en Markdown/MDX, il n'y a plus de pages `.astro` custom.
+## Structure
 
 ```
 Wiki/
-├── public/                        # Assets statiques (favicon, images, scripts)
-├── src/
-│   ├── assets/                    # Logo et images utilisées par la config Starlight
-│   ├── content/
-│   │   ├── docs/                  # Tout le contenu du wiki (fr à la racine, en/, es/, de/)
-│   │   │   └── jobs/*.mdx         # Pages métiers (texte + données dynamiques)
-│   │   └── content.config.ts      # Collections `docs` (Starlight) et `jobsData`
-│   ├── components/
-│   │   ├── JobCard.astro          # Carte d'aperçu d'un métier (grille /jobs/)
-│   │   ├── JobIcon.astro          # Icônes Lucide associées à chaque métier
-│   │   ├── JobPricingTable.astro  # Rendu générique des données de métiers
-│   │   └── Carousel.astro         # Carrousel d'images réutilisable
-│   └── styles/custom.css          # Thème Starlight personnalisé
-├── astro.config.mjs
+├── docs/                              # Tout le contenu (srcDir de VitePress)
+│   ├── index.md                       # Accueil (layout: home, hero, bandeau)
+│   ├── rules.md  commands.md  faq.md
+│   ├── guides/                        # index.md (débutant), progression, money, vehicles, interface, trucker-recipes
+│   ├── jobs/                          # index.md (grille) + une page par métier (busdriver.md, cab.md…)
+│   ├── en/  es/  de/                  # Miroir exact (même arborescence, mêmes noms de fichiers)
+│   └── public/                        # Fichiers statiques : favicon.png, logo.png, assets/img/…
+├── .vitepress/
+│   ├── config.mts                     # Site : langues, URL, recherche locale, Vite (Tailwind/PostCSS)
+│   ├── i18n.ts                        # Libellés traduits : barre latérale, navigation, interface, recherche
+│   ├── tailwind.config.ts             # Tailwind 3.4 + preset du design system (sans preflight)
+│   └── theme/
+│       ├── index.ts                   # Thème par défaut étendu + composants globaux utilisables dans le Markdown
+│       ├── Layout.vue                 # Layout par défaut + bandeau d'accueil + lightbox
+│       ├── style/main.css             # Variables du thème aux couleurs Capitalyx, tableaux, cartes, encadrés…
+│       ├── components/                # Composants Vue (voir plus bas)
+│       ├── composables/useWiki.ts     # Langue courante, accès aux données
+│       ├── lib/                       # types.ts, format.ts (nombres, $), labels.ts (libellés des paramètres)
+│       └── data/
+│           ├── wikiData.data.ts       # Chargeur : reports/wiki-data/*.json
+│           ├── hudLocales.data.ts     # Chargeur : noms affichés en jeu (fichiers de langue du HUD)
+│           ├── paths.ts               # Emplacements des données (surchargés par variables d'environnement)
+│           ├── mapPoints.ts           # Points des cartes interactives (en % de l'image)
+│           └── jobVehicles.ts         # Repli si vehicles.json manque
+├── scripts/link-design-system.mjs     # postinstall : lien vers le design system local
 └── package.json
 ```
 
-## Scripts disponibles
+### URL
 
-| Commande | Description |
-|----------|-------------|
-| `bun run dev` | Lance le serveur de développement |
-| `bun run build` | Compile le site pour la production |
-| `bun run preview` | Prévisualise le build de production |
-| `bun run check` | Vérifie les types (`astro check`) |
+Une page `docs/jobs/cab.md` est publiée en `/jobs/cab/` (`dist/jobs/cab/index.html`) grâce aux `rewrites`
+de `config.mts` : mêmes URL qu'avant la migration depuis Astro/Starlight. Les ancres des titres sont calculées
+comme sous Starlight (github-slugger, accents conservés : `#véhicules`).
 
-## Données dynamiques des métiers
+La barre latérale est définie dans `.vitepress/i18n.ts`. Les métiers y sont listés automatiquement :
+chaque fichier de `docs/<langue>/jobs/` (hors `index.md`), dans l'ordre des noms de fichiers, avec le `title`
+de la page.
 
-Les pages `src/content/docs/jobs/*.mdx` affichent des tarifs/récompenses **lus directement, au moment du build**, depuis les fichiers générés automatiquement par le serveur FiveM :
+## Composants utilisables dans le Markdown
+
+Déclarés globalement dans `.vitepress/theme/index.ts`. Dans un `.md`, laisser une ligne vide après la
+balise ouvrante et avant la balise fermante pour que le contenu soit lu comme du Markdown, et ne pas
+l'indenter.
+
+| Composant | Rôle |
+|-----------|------|
+| `<Aside type="note\|tip\|caution\|danger" title="…">` | Encadré (titre par défaut traduit) |
+| `<CardGrid>` / `<Card title="…" icon="…">` / `<LinkCard title description href>` / `<Steps>` | Mise en page (accueil, guides) |
+| `<JobCard icon title description href>` | Carte de la grille des métiers (`icon` = `bus`, `taxi`, `police`… voir `JobIcon.vue`) |
+| `<JobValue job="ems" path="pricing.baseFare" format="money" />` | Une valeur de wiki-data dans le texte. `format` : `number`, `money`, `mult`, `pct`, `sec`, `percentOf1`, `reduction`, `minutes`, `hours`. `job="skilltrees"` lit `skilltrees.json` (`path="police.resetCostPerPoint"`) |
+| `<JobPricingTable job="taxi" :hide="['…']" :sections="['pricing']" />` | Toute la configuration d'un métier, en tableaux |
+| `<JobPaySummary job="bus" vehicle="owned\|none\|level" />` | Règles de paie communes |
+| `<JobVehicles job="police" :bonus="false" />` | Véhicules du concessionnaire (vehicles.json) + bonus de paie + compétence requise |
+| `<SkillTreeTable tree="police\|ems\|trucker\|player" />` | Arbre de compétences (skilltrees.json + noms et effets du HUD) |
+| `<GasStationTables table="upgrades\|products" />` | Améliorations et boutique de la station-service |
+| `<TruckerRecipes />` | Guide des recettes du routier (filtre par hub, recherche) |
+| `<InteractiveMap :markers="[{ point: 'cab', label: '…' }]" height="420px" />` | Carte Leaflet (chargée côté navigateur seulement). `?mapDebug=1` dans l'URL affiche les coordonnées d'un clic |
+| `<Carousel :slides="[{ src, alt, caption }]" />` | Carrousel d'images |
+
+Les images du contenu s'ouvrent en grand au clic (lightbox du Layout).
+
+## Données du jeu
+
+Générées sur le serveur par `node /srv/fivem/datas/tools/wiki-sync/generate.js` dans :
 
 ```
 /srv/fivem/datas/reports/wiki-data/*.json
 ```
 
-Ces fichiers **ne sont pas dans ce repo** (ils vivent sur le serveur FiveM, en dehors de l'arbre git) et ne doivent jamais y être copiés. Ils sont chargés via la collection Astro `jobsData` (voir `src/content.config.ts`) et rendus par `src/components/JobPricingTable.astro`, qui affiche automatiquement toute nouvelle valeur sans qu'il soit nécessaire de modifier le Markdown. La grille d'aperçu `/jobs/` utilise quant à elle `JobCard.astro` et `JobIcon.astro` pour lister les métiers disponibles.
+- **Fichiers de configuration** (`bus.json`, `police.json`, `realEstate.json`, `playerXp.json`…) :
+  `{ job, generatedAt, liveAt, config: { <clé>: { value, source: 'db'|'code', file, dbUpdatedAt? } } }`.
+- **`skilltrees.json`** : `{ generatedAt, trees: { <arbre>: { resetCostPerPoint, caps?, nodes } } }`.
+- **`vehicles.json`** : `{ generatedAt, vehicles: [{ model, label, price, category, job, job_level }] }`.
 
-Prérequis : l'utilisateur qui build (`arkyan`) doit être dans le groupe `equipe` pour avoir accès en lecture à ce dossier.
+Ces fichiers **ne sont pas dans ce dépôt** et ne doivent jamais y être copiés. Le chargeur
+`.vitepress/theme/data/wikiData.data.ts` les lit au build. Tout ce qu'il renvoie est publié dans le
+JavaScript du site : il écarte donc `logs.json` (réservé au staff), les chemins de fichiers du serveur
+(`file`) et les champs d'anti-triche ou de position listés dans `EXCLUDED_FIELDS`. **Tout nouveau champ
+sensible doit y être ajouté.**
+
+Un fichier absent n'empêche pas le build : les composants affichent un message de repli et `<JobValue>`
+affiche « — » (avec un avertissement dans la console du build).
+
+Les noms affichés en jeu (produits, usines et hubs du routier, nœuds et effets des arbres) sont lus dans
+`/srv/fivem/datas/[CORE]/capitalyxHud/html/src/locales/<langue>/` (`hudLocales.data.ts`).
+
+Variables d'environnement facultatives : `CPX_WIKI_DATA_DIR`, `CPX_HUD_LOCALES_DIR`.
+
+Le chargeur n'utilise pas l'option `watch` de VitePress (avec un motif absolu hors du projet, le build ne
+se termine pas) : en `bun run dev`, le plugin `cpx-wiki-data-reload` de `config.mts` recharge la page quand un
+fichier de données change.
+
+Prérequis : l'utilisateur qui build (`arkyan`) doit être dans le groupe `equipe` (lecture de ces dossiers).
+
+## Installation
+
+```bash
+bun install          # installe les dépendances, puis relie le design system (postinstall)
+bun run dev          # serveur de développement (http://localhost:5173)
+bun run check        # vérification des types (vue-tsc)
+bun run build        # site statique dans dist/
+bun run preview      # aperçu du build
+```
+
+### Design system
+
+Le paquet `@capitalyx/design-system` est publié sur le registre npm privé de GitHub, **injoignable depuis le
+serveur**. Il est déclaré en `optionalDependencies` (`^1.0.0`) : si le registre ne répond pas, l'installation
+continue et `scripts/link-design-system.mjs` (postinstall) crée le lien
+
+```
+node_modules/@capitalyx/design-system -> /srv/fivem/datas/capitalyx-design-system
+```
+
+(même montage que le panel ; autre emplacement : variable `CPX_DESIGN_SYSTEM_DIR`). Le build utilise
+`dist/` du design system (composants compilés) et son preset Tailwind ; s'il est modifié, le reconstruire
+dans son propre dépôt (`npm run build`).
+
+Tailwind reste en **3.4.x** (preset du design system), via PostCSS, sans preflight (le thème de VitePress a
+sa propre remise à zéro).
 
 ## Déploiement
 
-Le site est buildé **localement, sur ce même serveur** (pas de CI externe). Un rebuild est déclenché automatiquement à chaque modification des fichiers `wiki-data` grâce à des units systemd utilisateur :
+Le site est buildé **sur ce serveur** (pas de CI externe).
 
-- `~/.config/systemd/user/wiki-rebuild.path` — surveille `/srv/fivem/datas/reports/wiki-data`
-- `~/.config/systemd/user/wiki-rebuild.service` — relance `bun run build`
+- Rebuild automatique de `dist/` quand les données changent : units systemd utilisateur
+  `~/.config/systemd/user/wiki-rebuild.path` (surveille `reports/wiki-data`) et `wiki-rebuild.service`
+  (`bun run build`). Le rebuild ne publie rien.
+- Publication manuelle :
 
 ```bash
-# Build manuel
-bun run build
-
-# Les fichiers sont générés dans ./dist/
+node /srv/fivem/datas/tools/wiki-sync/generate.js
+cd /home/arkyan/Wiki && bun run check && bun run build
+rm -rf /home/arkyan/wiki-release && cp -r /home/arkyan/Wiki/dist /home/arkyan/wiki-release
+sudo -n /usr/local/sbin/cpx-wiki-deploy   # sauvegarde + copie vers /var/www/wiki.capitalyx.fr
 ```
 
-Servir `dist/` publiquement (nginx, caddy...) est hors du périmètre de cette configuration et reste à mettre en place séparément.
-
-## Contribution
-
-Les contributions sont les bienvenues !
-
-1. Fork le projet
-2. Crée ta branche (`git checkout -b feature/ma-feature`)
-3. Commit tes changements (`git commit -m 'Ajout d'une feature'`)
-4. Push sur la branche (`git push origin feature/ma-feature`)
-5. Ouvre une Pull Request
+`cpx-wiki-deploy` est une copie root de `/home/arkyan/wiki-deploy.sh`, installée par
+`sudo bash /home/arkyan/infra-setup.sh`. Il refuse une release sans `index.html`, `404.html`, `assets/` et
+les accueils des 4 langues.
 
 ---
 
 <div align="center">
-
-**Créé avec passion par Arkyan**
 
 [Discord](https://discord.gg/NdWQ3XfFEn) • [Site Web](https://capitalyx.fr)
 

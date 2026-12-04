@@ -1,0 +1,110 @@
+---
+title: Money
+description: Earning money (jobs, real estate, gas station, trucking company) and what costs money
+---
+
+## Earning money
+
+### Jobs
+
+[Jobs](/en/jobs/) are the main source of income. Every job pays about **$35,000 per hour at level 1** with the entry-level vehicle. Then several bonuses multiply:
+
+- **Job level**: +3% per level, ×3.97 at level 100 (see [Progression](/en/guides/progression/)).
+- **Owned vehicle**: ×1.0 to ×1.5 depending on the model, only if it is your vehicle, taken out of your garage (see [Vehicles](/en/guides/vehicles/)).
+- **Player axis** and **global tree**: up to +10% (axis) and +8% (tree).
+- **Loyalty shop bonuses** and **rest bonus** (see below).
+
+### Rewards and events
+
+<CardGrid>
+
+<Card title="Tutorial" icon="open-book">
+
+The tutorial steps (`/tuto`) pay about $10,000 in total.
+
+</Card>
+
+<Card title="Challenges and achievements" icon="approve-check">
+
+Money and AFK points for each challenge completed and each achievement tier. Details in [Progression](/en/guides/progression/).
+
+</Card>
+
+<Card title="Rush" icon="rocket">
+
+Several times a day, a randomly drawn job pays **+<JobValue job="dynamicEvents" path="jobRush.bonusPct" />%** for <JobValue job="dynamicEvents" path="jobRush.durationMinMinutes" /> to <JobValue job="dynamicEvents" path="jobRush.durationMaxMinutes" /> minutes. The banner shows at the top of the screen.
+
+</Card>
+
+<Card title="Community goal" icon="star">
+
+The whole server must reach a goal (XP or money earned) within a time limit. If it is reached, every participant gets **<JobValue job="dynamicEvents" path="communityGoal.reward.money" format="money" /> + <JobValue job="dynamicEvents" path="communityGoal.reward.points" /> AFK points**.
+
+</Card>
+
+</CardGrid>
+
+Events also show up on the map: **Lost cargo** (<JobValue job="dynamicEvents" path="rewards.supply_drop.moneyMin" format="money" /> to <JobValue job="dynamicEvents" path="rewards.supply_drop.moneyMax" format="money" />, first come, first served) and **Armored truck** (<JobValue job="dynamicEvents" path="rewards.armored_truck_heist.moneyMin" format="money" /> to <JobValue job="dynamicEvents" path="rewards.armored_truck_heist.moneyMax" format="money" />).
+
+### Real estate
+
+**Real estate** tab of the menu (`X` key). You buy properties that produce rent **even while offline**. Rent builds up in the property's register up to a cap; you have to go **on site** to buy, upgrade or collect (the tab's GPS button guides you there).
+
+| Property | Area | Price | Base rent | Total level required |
+|----------|------|-------|-----------|----------------------|
+| Studio | Vespucci | <JobValue job="realEstate" path="config.properties.studio_vespucci.price" format="money" /> | <JobValue job="realEstate" path="config.properties.studio_vespucci.rentPerHour" format="money" />/h | none |
+| House | Mirror Park | <JobValue job="realEstate" path="config.properties.house_mirrorpark.price" format="money" /> | <JobValue job="realEstate" path="config.properties.house_mirrorpark.rentPerHour" format="money" />/h | <JobValue job="realEstate" path="config.properties.house_mirrorpark.requiredLevel" /> |
+| Garage units | La Mesa | <JobValue job="realEstate" path="config.properties.garage_lamesa.price" format="money" /> | <JobValue job="realEstate" path="config.properties.garage_lamesa.rentPerHour" format="money" />/h | <JobValue job="realEstate" path="config.properties.garage_lamesa.requiredLevel" /> |
+| Store | Sandy Shores | <JobValue job="realEstate" path="config.properties.shop_sandy.price" format="money" /> | <JobValue job="realEstate" path="config.properties.shop_sandy.rentPerHour" format="money" />/h | <JobValue job="realEstate" path="config.properties.shop_sandy.requiredLevel" /> |
+| Villa | Vinewood Hills | <JobValue job="realEstate" path="config.properties.villa_vinewood.price" format="money" /> | <JobValue job="realEstate" path="config.properties.villa_vinewood.rentPerHour" format="money" />/h | <JobValue job="realEstate" path="config.properties.villa_vinewood.requiredLevel" /> |
+
+Two upgrades per property:
+
+- **Rent**: +20% of base rent per level (3 levels, up to <JobValue job="realEstate" path="config.rentMultipliers.3" format="mult" />). Cost: <JobValue job="realEstate" path="config.rentUpgradeCostPct.0" />%, <JobValue job="realEstate" path="config.rentUpgradeCostPct.1" />% then <JobValue job="realEstate" path="config.rentUpgradeCostPct.2" />% of the property price.
+- **Safe**: the register holds <JobValue job="realEstate" path="config.safeCapHours.0" /> h of rent, then <JobValue job="realEstate" path="config.safeCapHours.1" /> h, then <JobValue job="realEstate" path="config.safeCapHours.2" /> h. Cost: <JobValue job="realEstate" path="config.safeUpgradeCostPct.0" />% then <JobValue job="realEstate" path="config.safeUpgradeCostPct.1" />% of the property price.
+
+<Aside type="caution">
+
+When the register is full, rent stops building up. Collect before reaching the cap.
+
+</Aside>
+
+### Gas station
+
+You can buy a gas station (**<JobValue job="gasStation" path="economy.purchasePrice" format="money" />**) and run it yourself: fill the tanker at the fuel depot (<JobValue job="gasStation" path="economy.wholesalePrice" format="money" /> per liter), empty it into the station tank, open the service and refuel customers with the nozzle. You set the selling price (<JobValue job="gasStation" path="economy.minPrice" format="money" /> to <JobValue job="gasStation" path="economy.maxPrice" format="money" /> per liter, reference <JobValue job="gasStation" path="economy.referencePrice" format="money" />): cheaper brings customers more often; more expensive makes each fill-up pay more. The station also has a shop: you buy goods at wholesale price at the warehouse, bring them back in the van, store them in the stockroom, stock the shelves, then scan customers' baskets at the register and give change (exact change and fast service = tip).
+
+Sales go into the station register, collected on site. There are no passive sales: you have to be on duty. Each sale gives business XP and raises the **station level** (+<JobValue job="gasStation" path="economy.levelBonusPerLevel" format="pct" />% on sales per level, up to level 100). Upgrades (tank capacity, pumps, traffic, patience, shelves, stockroom) are bought from the station menu.
+
+### Trucking company
+
+From **[trucker](/en/jobs/trucker/) level <JobValue job="truckerCompany" path="config.requiredLevel" />**, you can found a trucking company (<JobValue job="truckerCompany" path="config.companyPrice" format="money" />), buy one garage per hub (<JobValue job="truckerCompany" path="config.slotsPerGarage" /> driver slots each) and hire NPC drivers. They fill the company register **even while offline**, up to <JobValue job="truckerCompany" path="config.officeCapHours.0" /> h of income (<JobValue job="truckerCompany" path="config.officeCapHours.1" /> h then <JobValue job="truckerCompany" path="config.officeCapHours.2" /> h with the office upgrade). Drivers level up with their hours of work. You collect at the office of a hub where the company owns a garage. Details on the [Trucker](/en/jobs/trucker/) page; recipes and prices of the industrial chain in [Trucker: recipes](/en/guides/trucker-recipes/).
+
+## Expenses
+
+| Expense | Cost | Possible discounts |
+|---------|------|--------------------|
+| **Vehicle upkeep** | <JobValue job="upkeep" path="vehicles.dailyPct" />% of the catalog price of each owned vehicle, **once a day**. Your cheapest vehicle is free. | Driving, global tree |
+| **Fuel** (fuel pump) | $2 per % of tank, so $200 for a full tank | Driving, global tree |
+| **Repair** (repair shop) | $1,000 | Driving, global tree, loyalty shop |
+| **NPC taxi** (`/taxi`) | <JobValue job="taxiRide" path="fares.baseFare" format="money" /> + <JobValue job="taxiRide" path="fares.perKm" format="money" /> per km (straight line), minimum <JobValue job="taxiRide" path="fares.minFare" format="money" />, paid at departure | global tree |
+| **Tree reset** | <JobValue job="skilltrees" path="police.resetCostPerPoint" format="money" /> per point (job), <JobValue job="skilltrees" path="player.resetCostPerPoint" format="money" /> per point (global tree) | — |
+| **Vehicles, properties, upgrades** | listed price | — |
+
+Upkeep is charged at your first login of the day, or at midnight if you are online. It is only counted once, even after several days away. If you are short of money, only what you have is taken: never any debt.
+
+## Rest zone and loyalty shop
+
+The **Rest Zone** (icon on the map) lets you earn **loyalty points** (also called AFK points) by staying in the zone.
+
+- **<JobValue job="afk" path="config.pointsPerMinute" /> points per minute** during the first hour of the day, then <JobValue job="afk" path="config.diminishing.1" format="pct" />%, <JobValue job="afk" path="config.diminishing.2" format="pct" />% and <JobValue job="afk" path="config.diminishing.3" format="pct" />% of that rate in the following hours.
+- **<JobValue job="afk" path="config.dailyCap" format="hours" /> hours** maximum per day, so 1,440 points at most.
+- **Rest bonus**: after at least <JobValue job="afk" path="config.reposMinTime" format="minutes" /> minutes in the zone, when you leave you get **+<JobValue job="afk" path="config.reposXpMult" format="percentOf1" />% XP and +<JobValue job="afk" path="config.reposSalaryMult" format="percentOf1" />% pay for <JobValue job="afk" path="config.reposBonusDuration" format="minutes" /> minutes**.
+
+Challenges, achievements and the community goal also give points. Spend them at the **Loyalty Shop**, in the zone (`E` key):
+
+| Item | Price | Effect |
+|------|-------|--------|
+| Job XP Boost | <JobValue job="afk" path="shop.0.cost" /> pts | +<JobValue job="afk" path="shop.0.multiplier" format="percentOf1" />% XP on all jobs for <JobValue job="afk" path="shop.0.duration" format="hours" /> h |
+| Salary Multiplier | <JobValue job="afk" path="shop.1.cost" /> pts | +<JobValue job="afk" path="shop.1.multiplier" format="percentOf1" />% money on all jobs for <JobValue job="afk" path="shop.1.duration" format="minutes" /> min |
+| Free Repair | <JobValue job="afk" path="shop.2.cost" /> pts | your next repair at the repair shop is free |
+| Purchase Discount | <JobValue job="afk" path="shop.3.cost" /> pts | −<JobValue job="afk" path="shop.3.multiplier" format="reduction" />% on repairs for <JobValue job="afk" path="shop.3.duration" format="hours" /> h |

@@ -85,6 +85,15 @@ export default defineConfig({
 							},
 							link: '/guides/',
 						},
+						{
+							label: 'Routier : recettes',
+							translations: {
+								en: 'Trucker: recipes',
+								es: 'Camionero: recetas',
+								de: 'LKW-Fahrer: Rezepte',
+							},
+							link: '/guides/trucker-recipes/',
+						},
 					],
 				},
 				{

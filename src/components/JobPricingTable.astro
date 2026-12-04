@@ -4,9 +4,11 @@ import { getEntry } from 'astro:content';
 interface Props {
 	job: string;
 	labels?: Record<string, string>;
+	/** Sections de la config à afficher (toutes par défaut), ex. ['pricing'] */
+	sections?: string[];
 }
 
-const { job, labels = {} } = Astro.props;
+const { job, labels = {}, sections: onlySections } = Astro.props;
 
 const entry = await getEntry('jobsData', job);
 
@@ -74,6 +76,16 @@ const PARAM_LABELS: Record<string, Record<Locale, string>> = {
 	minLevel: { fr: 'Niveau minimum', en: 'Min level', es: 'Nivel mínimo', de: 'Mindestlevel' },
 	bonusMultiplier: { fr: 'Multiplicateur de bonus', en: 'Bonus multiplier', es: 'Multiplicador de bono', de: 'Bonusmultiplikator' },
 	vehicleBonusMultipliers: { fr: 'Multiplicateurs de bonus par véhicule', en: 'Vehicle bonus multipliers', es: 'Multiplicadores de bono por vehículo', de: 'Fahrzeug-Bonusmultiplikatoren' },
+	perKm: { fr: 'Tarif par km', en: 'Rate per km', es: 'Tarifa por km', de: 'Tarif pro km' },
+	roadFactor: { fr: "Facteur route / vol d'oiseau", en: 'Road / straight-line factor', es: 'Factor carretera / línea recta', de: 'Faktor Straße / Luftlinie' },
+	xpPerKm: { fr: 'XP par km', en: 'XP per km', es: 'XP por km', de: 'XP pro km' },
+	levelBonusPerLevel: { fr: 'Bonus par niveau', en: 'Bonus per level', es: 'Bono por nivel', de: 'Bonus pro Level' },
+	trailerCapacity: { fr: 'Lots par remorque', en: 'Lots per trailer', es: 'Lotes por remolque', de: 'Ladeeinheiten pro Anhänger' },
+	cargoLossMax: { fr: 'Part max. de lots perdus (carrosserie à 0)', en: 'Max share of lots lost (body at 0)', es: 'Parte máx. de lotes perdidos (carrocería a 0)', de: 'Max. Anteil verlorener Ladung (Karosserie bei 0)' },
+	fragileLossMult: { fr: 'Multiplicateur de perte (fragile)', en: 'Loss multiplier (fragile)', es: 'Multiplicador de pérdida (frágil)', de: 'Verlustmultiplikator (zerbrechlich)' },
+	dangerousFailBody: { fr: 'Carrosserie minimale (citerne dangereuse)', en: 'Minimum body health (hazardous tanker)', es: 'Carrocería mínima (cisterna peligrosa)', de: 'Mindest-Karosserie (Gefahrguttank)' },
+	parkingPerfectPct: { fr: 'Bonus stationnement parfait (%)', en: 'Perfect parking bonus (%)', es: 'Bono de aparcamiento perfecto (%)', de: 'Bonus perfektes Parken (%)' },
+	parkingGoodPct: { fr: 'Bonus bon stationnement (%)', en: 'Good parking bonus (%)', es: 'Bono de buen aparcamiento (%)', de: 'Bonus gutes Parken (%)' },
 };
 
 function humanize(key: string): string {
@@ -160,6 +172,7 @@ function buildSections(config: Record<string, { value: unknown; source?: string 
 	const sections: Section[] = [];
 
 	for (const [sectionKey, section] of Object.entries(config)) {
+		if (onlySections && !onlySections.includes(sectionKey)) continue;
 		const value = section.value;
 
 		// La valeur d'une section est presque toujours un objet plat de paramètres.

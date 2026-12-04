@@ -1,0 +1,671 @@
+---
+// Guide des recettes du routier : matières premières, produits par rang, entrepôts.
+// Données : collection `jobsData` (reports/wiki-data/trucker.json, scopes trucker:industry et
+// trucker:pricing). Libellés : fichiers de langue du HUD du jeu (capitalyxHud, trucker.json),
+// lus au build ; un id absent reste affiché tel quel.
+import fs from 'node:fs';
+import { getEntry } from 'astro:content';
+
+type Locale = 'fr' | 'en' | 'es' | 'de';
+const locale: Locale =
+	Astro.currentLocale === 'en' ? 'en' :
+	Astro.currentLocale === 'es' ? 'es' :
+	Astro.currentLocale === 'de' ? 'de' : 'fr';
+
+const entry = await getEntry('jobsData', 'trucker');
+if (!entry) {
+	throw new Error('Aucune donnée "trucker" dans /srv/fivem/datas/reports/wiki-data (lancez tools/wiki-sync/generate.js).');
+}
+
+interface Product {
+	tier: number;
+	class: string;
+	minLevel: number;
+	source?: string;
+	buyPrice?: number;
+	sellPrice: number;
+	refCost?: number;
+	buyers: string[];
+}
+interface Recipe {
+	factory: string;
+	hub: string;
+	inputs: Record<string, number>;
+	output: number;
+	feePerLot: number;
+	secondsPerLot: number;
+	minLevel: number;
+}
+interface TrailerClass {
+	trailers: string[];
+	fragile?: boolean;
+	dangerous?: boolean;
+}
+interface Industry {
+	storageBaseCapacity: number;
+	storageUpgrades: { capacity: number; price: number }[];
+	products: Record<string, Product>;
+	recipes: Record<string, Recipe>;
+	trailerClasses: Record<string, TrailerClass>;
+}
+
+const industry = entry.data.config.industry?.value as Industry;
+const pricing = (entry.data.config.pricing?.value ?? {}) as { trailerCapacity?: number };
+const trailerCapacity = pricing.trailerCapacity ?? 20;
+
+// Noms affichés en jeu (HUD)
+const HUD_LOCALES = '/srv/fivem/datas/[CORE]/capitalyxHud/html/src/locales';
+type HudTrucker = Partial<Record<'hubs' | 'products' | 'factories' | 'classes' | 'flags', Record<string, string>>>;
+function readHud(lang: Locale): HudTrucker {
+	try {
+		return JSON.parse(fs.readFileSync(`${HUD_LOCALES}/${lang}/trucker.json`, 'utf8'));
+	} catch {
+		return {};
+	}
+}
+const hud = readHud(locale);
+const hudFr = locale === 'fr' ? hud : readHud('fr');
+const label = (group: keyof HudTrucker, id: string) => hud[group]?.[id] ?? hudFr[group]?.[id] ?? id;
+
+const t = {
+	fr: {
+		loopTitle: 'La boucle',
+		steps: [
+			['Acheter', "Les matières premières s'achètent à leur hub source, à prix fixe, et vont dans votre entrepôt de ce hub."],
+			['Transporter', 'Chargez une remorque au bureau et livrez-la dans un autre hub. Le fret est payé à chaque livraison, selon la distance et le remplissage.'],
+			['Fabriquer', "À l'usine du hub de la recette : les entrées sont prises dans l'entrepôt du hub, frais et durée par lot. Le résultat va dans ce même entrepôt."],
+			['Vendre', "Chaque produit se vend à prix fixe aux hubs acheteurs, depuis l'entrepôt de ce hub. Les matières premières se revendent moins cher qu'à l'achat."],
+		],
+		trailer: (n: string) => `Une remorque pleine = ${n} lots (plus avec l'arbre de compétences). Tous les prix sont donnés par lot.`,
+		levelNote: "Le niveau requis est celui du métier de routier.",
+		filterHub: 'Filtrer par hub', allHubs: 'Tous les hubs', search: 'Rechercher un produit…', reset: 'Effacer', none: 'Aucun produit ne correspond.',
+		roleBuy: "S'achète ici", roleMake: 'Se fabrique ici', roleSell: 'Se vend ici',
+		rawTitle: 'Matières premières', rawText: 'À acheter à leur hub source, puis à transformer dans une usine (ou à revendre).',
+		colMaterial: 'Matière', colSource: 'Achat', colBuy: 'Prix / lot', colResale: 'Revente', colLevel: 'Niveau', colTrailer: 'Remorque', colUsedIn: 'Utilisée dans',
+		tiers: [
+			['Rang 1 · première transformation', 'Une matière première transformée en usine, près de sa source.'],
+			['Rang 2 · produits élaborés', 'Assemblés à partir de produits de rang 1, souvent dans un autre hub.'],
+			['Rang 3 · produits finis', 'Les chaînes les plus longues, et les marges les plus fortes.'],
+		],
+		level: 'Niveau', recipe: 'Recette', factory: 'Usine', fee: 'Frais / lot', time: 'Durée / lot', perTrailer: 'la remorque',
+		sale: 'Vente / lot', refCost: 'Coût de réf.', margin: 'Marge de base', soldAt: 'Se vend à', usedIn: 'Utilisé dans',
+		marginNote: "Coût de référence : prix d'achat des matières et frais de fabrication le long de la chaîne, sans le fret. La marge de base (vente − coût de référence) est multipliée en jeu par votre niveau de routier et l'arbre de compétences.",
+		storageTitle: 'Entrepôts',
+		storageText: (base: string, max: string) => `Un entrepôt par hub et par joueur : ${base} lots au départ, jusqu'à ${max} lots avec les agrandissements (achetés au bureau du hub). Un entrepôt plein bloque les achats jusqu'à une vente ou un chargement.`,
+		colUpgrade: 'Agrandissement', colCapacity: 'Capacité ajoutée', colTotal: 'Capacité totale', colPrice: 'Prix',
+		numLocale: 'fr-FR',
+	},
+	en: {
+		loopTitle: 'The loop',
+		steps: [
+			['Buy', 'Raw materials are bought at their source hub, at a fixed price, and go into your warehouse at that hub.'],
+			['Haul', 'Load a trailer at the office and deliver it to another hub. Freight is paid on every delivery, based on distance and how full the trailer is.'],
+			['Produce', "At the factory of the recipe's hub: inputs are taken from that hub's warehouse, with a fee and a duration per lot. The output goes into the same warehouse."],
+			['Sell', "Each product sells at a fixed price at its buyer hubs, from that hub's warehouse. Raw materials resell for less than they cost."],
+		],
+		trailer: (n: string) => `A full trailer = ${n} lots (more with the skill tree). All prices are per lot.`,
+		levelNote: 'The required level is your trucker job level.',
+		filterHub: 'Filter by hub', allHubs: 'All hubs', search: 'Search a product…', reset: 'Clear', none: 'No product matches.',
+		roleBuy: 'Bought here', roleMake: 'Made here', roleSell: 'Sold here',
+		rawTitle: 'Raw materials', rawText: 'Buy them at their source hub, then process them in a factory (or resell them).',
+		colMaterial: 'Material', colSource: 'Bought at', colBuy: 'Price / lot', colResale: 'Resale', colLevel: 'Level', colTrailer: 'Trailer', colUsedIn: 'Used in',
+		tiers: [
+			['Tier 1 · first processing', 'A raw material processed in a factory, near its source.'],
+			['Tier 2 · manufactured goods', 'Made from tier 1 products, often in another hub.'],
+			['Tier 3 · finished goods', 'The longest chains, and the highest margins.'],
+		],
+		level: 'Level', recipe: 'Recipe', factory: 'Factory', fee: 'Fee / lot', time: 'Time / lot', perTrailer: 'per trailer',
+		sale: 'Sale / lot', refCost: 'Ref. cost', margin: 'Base margin', soldAt: 'Sold at', usedIn: 'Used in',
+		marginNote: 'Reference cost: raw material prices and production fees along the chain, freight excluded. The base margin (sale − reference cost) is multiplied in game by your trucker level and the skill tree.',
+		storageTitle: 'Warehouses',
+		storageText: (base: string, max: string) => `One warehouse per hub and per player: ${base} lots to start, up to ${max} lots with expansions (bought at the hub office). A full warehouse blocks purchases until you sell or load.`,
+		colUpgrade: 'Expansion', colCapacity: 'Added capacity', colTotal: 'Total capacity', colPrice: 'Price',
+		numLocale: 'en-US',
+	},
+	es: {
+		loopTitle: 'El ciclo',
+		steps: [
+			['Comprar', 'Las materias primas se compran en su hub de origen, a precio fijo, y van a tu almacén de ese hub.'],
+			['Transportar', 'Carga un remolque en la oficina y entrégalo en otro hub. El flete se paga en cada entrega, según la distancia y el llenado.'],
+			['Fabricar', 'En la fábrica del hub de la receta: las entradas se toman del almacén del hub, con un coste y una duración por lote. El resultado va al mismo almacén.'],
+			['Vender', 'Cada producto se vende a precio fijo en sus hubs compradores, desde el almacén de ese hub. Las materias primas se revenden por menos de lo que cuestan.'],
+		],
+		trailer: (n: string) => `Un remolque lleno = ${n} lotes (más con el árbol de habilidades). Todos los precios son por lote.`,
+		levelNote: 'El nivel requerido es el del trabajo de camionero.',
+		filterHub: 'Filtrar por hub', allHubs: 'Todos los hubs', search: 'Buscar un producto…', reset: 'Borrar', none: 'Ningún producto coincide.',
+		roleBuy: 'Se compra aquí', roleMake: 'Se fabrica aquí', roleSell: 'Se vende aquí',
+		rawTitle: 'Materias primas', rawText: 'Cómpralas en su hub de origen y transfórmalas en una fábrica (o revéndelas).',
+		colMaterial: 'Materia', colSource: 'Compra', colBuy: 'Precio / lote', colResale: 'Reventa', colLevel: 'Nivel', colTrailer: 'Remolque', colUsedIn: 'Se usa en',
+		tiers: [
+			['Rango 1 · primera transformación', 'Una materia prima transformada en fábrica, cerca de su origen.'],
+			['Rango 2 · productos elaborados', 'Fabricados con productos de rango 1, a menudo en otro hub.'],
+			['Rango 3 · productos acabados', 'Las cadenas más largas y los márgenes más altos.'],
+		],
+		level: 'Nivel', recipe: 'Receta', factory: 'Fábrica', fee: 'Coste / lote', time: 'Duración / lote', perTrailer: 'el remolque',
+		sale: 'Venta / lote', refCost: 'Coste de ref.', margin: 'Margen base', soldAt: 'Se vende en', usedIn: 'Se usa en',
+		marginNote: 'Coste de referencia: precio de compra de las materias y costes de fabricación a lo largo de la cadena, sin el flete. El margen base (venta − coste de referencia) se multiplica en el juego por tu nivel de camionero y el árbol de habilidades.',
+		storageTitle: 'Almacenes',
+		storageText: (base: string, max: string) => `Un almacén por hub y por jugador: ${base} lotes al principio, hasta ${max} lotes con las ampliaciones (compradas en la oficina del hub). Un almacén lleno bloquea las compras hasta una venta o una carga.`,
+		colUpgrade: 'Ampliación', colCapacity: 'Capacidad añadida', colTotal: 'Capacidad total', colPrice: 'Precio',
+		numLocale: 'es-ES',
+	},
+	de: {
+		loopTitle: 'Der Kreislauf',
+		steps: [
+			['Kaufen', 'Rohstoffe werden an ihrem Herkunfts-Hub zum Festpreis gekauft und landen in deinem Lager dieses Hubs.'],
+			['Transportieren', 'Belade im Büro einen Anhänger und liefere ihn an einen anderen Hub. Die Fracht wird bei jeder Lieferung bezahlt, nach Entfernung und Füllstand.'],
+			['Produzieren', 'In der Fabrik des Rezept-Hubs: Die Zutaten kommen aus dem Lager des Hubs, mit Kosten und Dauer pro Ladeeinheit. Das Ergebnis landet im selben Lager.'],
+			['Verkaufen', 'Jedes Produkt wird zum Festpreis an seinen Abnehmer-Hubs verkauft, aus dem Lager dieses Hubs. Rohstoffe bringen beim Weiterverkauf weniger, als sie gekostet haben.'],
+		],
+		trailer: (n: string) => `Ein voller Anhänger = ${n} Ladeeinheiten (mehr mit dem Skilltree). Alle Preise gelten pro Ladeeinheit.`,
+		levelNote: 'Das benötigte Level ist dein LKW-Fahrer-Level.',
+		filterHub: 'Nach Hub filtern', allHubs: 'Alle Hubs', search: 'Produkt suchen…', reset: 'Zurücksetzen', none: 'Kein Produkt gefunden.',
+		roleBuy: 'Hier kaufen', roleMake: 'Hier herstellen', roleSell: 'Hier verkaufen',
+		rawTitle: 'Rohstoffe', rawText: 'Am Herkunfts-Hub kaufen, dann in einer Fabrik verarbeiten (oder weiterverkaufen).',
+		colMaterial: 'Rohstoff', colSource: 'Kauf', colBuy: 'Preis / Einheit', colResale: 'Weiterverkauf', colLevel: 'Level', colTrailer: 'Anhänger', colUsedIn: 'Verwendet in',
+		tiers: [
+			['Stufe 1 · erste Verarbeitung', 'Ein Rohstoff, in einer Fabrik nahe seiner Quelle verarbeitet.'],
+			['Stufe 2 · weiterverarbeitete Waren', 'Aus Produkten der Stufe 1 hergestellt, oft in einem anderen Hub.'],
+			['Stufe 3 · Fertigwaren', 'Die längsten Ketten und die höchsten Margen.'],
+		],
+		level: 'Level', recipe: 'Rezept', factory: 'Fabrik', fee: 'Kosten / Einheit', time: 'Dauer / Einheit', perTrailer: 'pro Anhänger',
+		sale: 'Verkauf / Einheit', refCost: 'Referenzkosten', margin: 'Grundmarge', soldAt: 'Verkauf in', usedIn: 'Verwendet in',
+		marginNote: 'Referenzkosten: Rohstoffpreise und Produktionskosten entlang der Kette, ohne Fracht. Die Grundmarge (Verkauf − Referenzkosten) wird im Spiel mit deinem LKW-Fahrer-Level und dem Skilltree multipliziert.',
+		storageTitle: 'Lager',
+		storageText: (base: string, max: string) => `Ein Lager pro Hub und Spieler: ${base} Ladeeinheiten zu Beginn, bis zu ${max} mit Erweiterungen (im Büro des Hubs gekauft). Ein volles Lager blockiert Käufe, bis du verkaufst oder belädst.`,
+		colUpgrade: 'Erweiterung', colCapacity: 'Zusätzliche Kapazität', colTotal: 'Gesamtkapazität', colPrice: 'Preis',
+		numLocale: 'de-DE',
+	},
+}[locale];
+
+const num = (n: number) => n.toLocaleString(t.numLocale);
+const money = (n: number) => `${num(n)} $`;
+const signed = (n: number) => `${n > 0 ? '+' : ''}${num(n)} $`;
+function duration(seconds: number): string {
+	const m = Math.floor(seconds / 60);
+	const s = Math.round(seconds % 60);
+	if (m === 0) return `${s} s`;
+	return s === 0 ? `${m} min` : `${m} min ${String(s).padStart(2, '0')} s`;
+}
+
+// Hubs dans l'ordre du jeu (CPX.Trucker.HubOrder), puis ceux qui n'y seraient pas
+const HUB_ORDER = ['port', 'terminal', 'airport', 'sandy', 'grapeseed', 'paleto', 'quarry'];
+const hubIds = new Set<string>(HUB_ORDER);
+for (const p of Object.values(industry.products)) {
+	if (p.source) hubIds.add(p.source);
+	p.buyers.forEach((b) => hubIds.add(b));
+}
+for (const r of Object.values(industry.recipes)) hubIds.add(r.hub);
+const hubs = [...hubIds].map((id) => ({ id, label: label('hubs', id) }));
+
+// « Utilisé dans » : recettes qui consomment chaque produit
+const usedIn: Record<string, string[]> = {};
+for (const [outId, recipe] of Object.entries(industry.recipes)) {
+	for (const inId of Object.keys(recipe.inputs)) (usedIn[inId] ??= []).push(outId);
+}
+
+const classFlags = (cls: string) => industry.trailerClasses[cls] ?? { trailers: [] };
+const productEntries = Object.entries(industry.products);
+const raw = productEntries.filter(([, p]) => p.tier === 0);
+const tiers = [1, 2, 3].map((tier, i) => ({
+	tier,
+	title: t.tiers[i][0],
+	text: t.tiers[i][1],
+	products: productEntries.filter(([id, p]) => p.tier === tier && industry.recipes[id]),
+}));
+
+// Hubs où le produit joue un rôle (pour le filtre) : achat, fabrication, vente
+function roles(id: string, p: Product): string {
+	const r: string[] = [];
+	if (p.source) r.push(`buy:${p.source}`);
+	const recipe = industry.recipes[id];
+	if (recipe) r.push(`make:${recipe.hub}`);
+	p.buyers.forEach((b) => r.push(`sell:${b}`));
+	return r.join(' ');
+}
+const searchText = (id: string) => `${label('products', id)} ${id}`.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const anchor = (id: string) => `produit-${id}`;
+
+const storageMax = industry.storageBaseCapacity + industry.storageUpgrades.reduce((s, u) => s + u.capacity, 0);
+let running = industry.storageBaseCapacity;
+const upgrades = industry.storageUpgrades.map((u, i) => {
+	running += u.capacity;
+	return { n: i + 1, capacity: u.capacity, total: running, price: u.price };
+});
+---
+
+<div class="tr-guide" data-role-labels={JSON.stringify({ buy: t.roleBuy, make: t.roleMake, sell: t.roleSell })}>
+	<h2 id="boucle">{t.loopTitle}</h2>
+	<ol class="tr-steps">
+		{t.steps.map(([title, text]) => (
+			<li><strong>{title}</strong><span>{text}</span></li>
+		))}
+	</ol>
+	<ul>
+		<li>{t.trailer(num(trailerCapacity))}</li>
+		<li>{t.levelNote}</li>
+	</ul>
+
+	<div class="tr-filters not-content" role="search">
+		<input type="search" class="tr-search" placeholder={t.search} aria-label={t.search} />
+		<select class="tr-hub" aria-label={t.filterHub}>
+			<option value="">{t.allHubs}</option>
+			{hubs.map((h) => <option value={h.id}>{h.label}</option>)}
+		</select>
+		<button type="button" class="tr-reset" hidden>{t.reset}</button>
+	</div>
+	<p class="tr-none" hidden>{t.none}</p>
+
+	<section class="tr-section">
+		<h2 id="matieres-premieres">{t.rawTitle}</h2>
+		<p>{t.rawText}</p>
+		<div class="tr-table-wrap">
+			<table class="tr-table">
+				<thead>
+					<tr>
+						<th>{t.colMaterial}</th><th>{t.colSource}</th><th class="num">{t.colBuy}</th><th>{t.colResale}</th>
+						<th class="num">{t.colLevel}</th><th>{t.colTrailer}</th><th>{t.colUsedIn}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{raw.map(([id, p]) => {
+						const cls = classFlags(p.class);
+						return (
+							<tr id={anchor(id)} class="tr-item" data-roles={roles(id, p)} data-search={searchText(id)}>
+								<td><strong>{label('products', id)}</strong><span class="tr-role-badges" /></td>
+								<td>{p.source ? label('hubs', p.source) : '—'}</td>
+								<td class="num">{p.buyPrice != null ? money(p.buyPrice) : '—'}</td>
+								<td>{money(p.sellPrice)}{p.buyers.length > 0 && <span class="tr-sub">{p.buyers.map((b) => label('hubs', b)).join(', ')}</span>}</td>
+								<td class="num">{p.minLevel}</td>
+								<td>
+									{label('classes', p.class)}
+									{cls.fragile && <span class="tr-badge warn">{label('flags', 'fragile')}</span>}
+									{cls.dangerous && <span class="tr-badge danger">{label('flags', 'dangerous')}</span>}
+								</td>
+								<td>
+									{(usedIn[id] ?? []).length > 0
+										? (usedIn[id] ?? []).map((u, i) => <>{i > 0 && ', '}<a href={`#${anchor(u)}`} class="tr-link">{label('products', u)}</a></>)
+										: '—'}
+								</td>
+							</tr>
+						);
+					})}
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	{tiers.map((group) => (
+		<section class="tr-section">
+			<h2 id={`rang-${group.tier}`}>{group.title}</h2>
+			<p>{group.text}</p>
+			<div class="tr-cards not-content">
+				{group.products.map(([id, p]) => {
+					const recipe = industry.recipes[id];
+					const cls = classFlags(p.class);
+					const margin = p.refCost != null ? p.sellPrice - p.refCost : null;
+					return (
+						<article id={anchor(id)} class="tr-card tr-item" data-roles={roles(id, p)} data-search={searchText(id)}>
+							<header>
+								<div class="tr-card-title">
+									<h3>{label('products', id)}</h3>
+									<span class="tr-level">{t.level} {Math.max(p.minLevel, recipe.minLevel)}</span>
+								</div>
+								<div class="tr-badges">
+									<span class="tr-badge">{label('classes', p.class)}</span>
+									{cls.fragile && <span class="tr-badge warn">{label('flags', 'fragile')}</span>}
+									{cls.dangerous && <span class="tr-badge danger">{label('flags', 'dangerous')}</span>}
+									<span class="tr-role-badges" />
+								</div>
+							</header>
+							<div class="tr-recipe">
+								<p class="tr-label">{t.recipe}</p>
+								<p class="tr-chain">
+									{Object.entries(recipe.inputs).map(([inId, qty], i) => (
+										<>{i > 0 && <span class="tr-plus">+</span>}<a href={`#${anchor(inId)}`} class="tr-chip tr-link">{num(qty)} × {label('products', inId)}</a></>
+									))}
+									<span class="tr-plus">→</span>
+									<span class="tr-chip out">{num(recipe.output)} × {label('products', id)}</span>
+								</p>
+								<dl class="tr-dl">
+									<div class="wide"><dt>{t.factory}</dt><dd>{label('factories', recipe.factory)} · {label('hubs', recipe.hub)}</dd></div>
+									<div><dt>{t.fee}</dt><dd>{money(recipe.feePerLot)}</dd></div>
+									<div><dt>{t.time}</dt><dd>{duration(recipe.secondsPerLot)}<span class="tr-sub">{duration(recipe.secondsPerLot * trailerCapacity)} {t.perTrailer}</span></dd></div>
+								</dl>
+							</div>
+							<dl class="tr-dl tr-sale">
+								<div><dt>{t.sale}</dt><dd><strong>{money(p.sellPrice)}</strong></dd></div>
+								<div><dt>{t.refCost}</dt><dd>{p.refCost != null ? money(p.refCost) : '—'}</dd></div>
+								<div><dt>{t.margin}</dt><dd class={margin != null && margin > 0 ? 'pos' : ''}>{margin != null ? signed(margin) : '—'}</dd></div>
+								<div class="full"><dt>{t.soldAt}</dt><dd>{p.buyers.length ? p.buyers.map((b) => label('hubs', b)).join(', ') : '—'}</dd></div>
+								{(usedIn[id] ?? []).length > 0 && (
+									<div class="full"><dt>{t.usedIn}</dt><dd>{(usedIn[id] ?? []).map((u, i) => <>{i > 0 && ', '}<a href={`#${anchor(u)}`} class="tr-link">{label('products', u)}</a></>)}</dd></div>
+								)}
+							</dl>
+						</article>
+					);
+				})}
+			</div>
+		</section>
+	))}
+
+	<p class="tr-note">{t.marginNote}</p>
+
+	<h2 id="entrepots">{t.storageTitle}</h2>
+	<p>{t.storageText(num(industry.storageBaseCapacity), num(storageMax))}</p>
+	{upgrades.length > 0 && (
+		<table class="tr-table">
+			<thead><tr><th>{t.colUpgrade}</th><th class="num">{t.colCapacity}</th><th class="num">{t.colTotal}</th><th class="num">{t.colPrice}</th></tr></thead>
+			<tbody>
+				{upgrades.map((u) => (
+					<tr><td>{u.n}</td><td class="num">+{num(u.capacity)}</td><td class="num">{num(u.total)}</td><td class="num">{money(u.price)}</td></tr>
+				))}
+			</tbody>
+		</table>
+	)}
+</div>
+
+<script>
+	// Filtre par hub et recherche (côté client, la liste est petite)
+	const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+	for (const root of document.querySelectorAll<HTMLElement>('.tr-guide')) {
+		const search = root.querySelector<HTMLInputElement>('.tr-search')!;
+		const hub = root.querySelector<HTMLSelectElement>('.tr-hub')!;
+		const reset = root.querySelector<HTMLButtonElement>('.tr-reset')!;
+		const none = root.querySelector<HTMLElement>('.tr-none')!;
+		const roleLabels = JSON.parse(root.dataset.roleLabels ?? '{}') as Record<string, string>;
+		const items = [...root.querySelectorAll<HTMLElement>('.tr-item')];
+
+		const apply = () => {
+			const query = normalize(search.value.trim());
+			const hubId = hub.value;
+			let shown = 0;
+			for (const item of items) {
+				const roles = (item.dataset.roles ?? '').split(' ').filter((r) => hubId && r.endsWith(`:${hubId}`)).map((r) => r.split(':')[0]);
+				const visible = (!query || (item.dataset.search ?? '').includes(query)) && (!hubId || roles.length > 0);
+				item.hidden = !visible;
+				if (visible) shown++;
+				const badges = item.querySelector<HTMLElement>('.tr-role-badges');
+				if (badges) {
+					badges.replaceChildren(...[...new Set(roles)].map((role) => {
+						const span = document.createElement('span');
+						// Classe de portée Astro recopiée : les styles scopés s'appliquent aux badges créés ici
+						const scope = [...badges.classList].filter((c) => c.startsWith('astro-'));
+						span.className = ['tr-badge', `role-${role}`, ...scope].join(' ');
+						span.textContent = roleLabels[role] ?? role;
+						return span;
+					}));
+				}
+			}
+			for (const section of root.querySelectorAll<HTMLElement>('.tr-section')) {
+				section.hidden = !section.querySelector('.tr-item:not([hidden])');
+			}
+			none.hidden = shown > 0;
+			reset.hidden = !query && !hubId;
+		};
+
+		search.addEventListener('input', apply);
+		hub.addEventListener('change', apply);
+		reset.addEventListener('click', () => {
+			search.value = '';
+			hub.value = '';
+			apply();
+		});
+		// Lien vers un produit masqué par les filtres : on les lève
+		root.addEventListener('click', (event) => {
+			const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a.tr-link');
+			const target = link && document.getElementById(link.hash.slice(1));
+			if (target?.hidden) {
+				search.value = '';
+				hub.value = '';
+				apply();
+			}
+		});
+	}
+</script>
+
+<style>
+	.tr-steps {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+		gap: 0.75rem;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
+	.tr-steps li {
+		counter-increment: step;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin: 0;
+		padding: 0.9rem 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+	}
+	.tr-steps li strong::before {
+		content: counter(step) '. ';
+		color: var(--cpx-gold-500, var(--sl-color-accent));
+	}
+	.tr-steps li span {
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+	}
+	.tr-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-block: 1.5rem 0.5rem;
+		padding: 0.6rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+	}
+	.tr-filters input,
+	.tr-filters select,
+	.tr-filters button {
+		font: inherit;
+		color: var(--sl-color-white);
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.35rem;
+		padding: 0.35rem 0.6rem;
+	}
+	.tr-filters input {
+		flex: 1 1 14rem;
+		min-width: 0;
+	}
+	.tr-filters button {
+		cursor: pointer;
+	}
+	.tr-filters button[hidden] {
+		display: none;
+	}
+	.tr-table-wrap {
+		overflow-x: auto;
+	}
+	.tr-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--sl-text-sm);
+	}
+	.tr-table th,
+	.tr-table td {
+		border: 1px solid var(--sl-color-gray-5);
+		padding: 0.4rem 0.6rem;
+		text-align: left;
+		vertical-align: top;
+	}
+	.tr-table th {
+		background: var(--sl-color-gray-6);
+	}
+	.tr-table .num {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+	.tr-sub {
+		display: block;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	.tr-badges,
+	.tr-role-badges {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+	}
+	.tr-role-badges:not(:empty) {
+		margin-left: 0.3rem;
+	}
+	.tr-badge {
+		display: inline-block;
+		margin-left: 0.25rem;
+		padding: 0 0.4rem;
+		border-radius: 0.3rem;
+		font-size: var(--sl-text-xs);
+		line-height: 1.6;
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-5);
+		color: var(--sl-color-gray-2);
+	}
+	.tr-badges .tr-badge {
+		margin-left: 0;
+	}
+	.tr-badge.warn {
+		color: #f5c56b;
+		border-color: #f5c56b55;
+	}
+	.tr-badge.danger {
+		color: #f58b8b;
+		border-color: #f58b8b55;
+	}
+	.tr-badge.role-buy {
+		color: #7cc4f5;
+		border-color: #7cc4f555;
+	}
+	.tr-badge.role-make {
+		color: var(--cpx-gold-400, #e8c66a);
+		border-color: #e8c66a55;
+	}
+	.tr-badge.role-sell {
+		color: #7fd99a;
+		border-color: #7fd99a55;
+	}
+	.tr-cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+		gap: 0.9rem;
+		margin-top: 1rem;
+	}
+	.tr-card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		font-size: var(--sl-text-sm);
+		scroll-margin-top: 5rem;
+	}
+	.tr-card[hidden],
+	.tr-item[hidden],
+	.tr-section[hidden] {
+		display: none;
+	}
+	.tr-card header {
+		padding: 0.8rem 1rem;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+	}
+	.tr-card-title {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.5rem;
+		margin-bottom: 0.4rem;
+	}
+	.tr-card h3 {
+		margin: 0;
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-white);
+	}
+	.tr-level {
+		flex-shrink: 0;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	.tr-recipe,
+	.tr-sale {
+		padding: 0.8rem 1rem;
+		margin: 0;
+	}
+	.tr-sale {
+		border-top: 1px solid var(--sl-color-gray-5);
+	}
+	.tr-label {
+		margin: 0 0 0.35rem;
+		font-size: var(--sl-text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--sl-color-gray-3);
+	}
+	.tr-chain {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem;
+		margin: 0;
+	}
+	.tr-chip {
+		padding: 0.05rem 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.35rem;
+		text-decoration: none;
+		color: var(--sl-color-white);
+	}
+	a.tr-chip:hover {
+		border-color: var(--cpx-gold-500, var(--sl-color-accent));
+	}
+	.tr-chip.out {
+		background: var(--sl-color-gray-6);
+		font-weight: 600;
+	}
+	.tr-plus {
+		color: var(--sl-color-gray-3);
+	}
+	.tr-dl {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0.5rem 0.8rem;
+		margin: 0.7rem 0 0;
+	}
+	.tr-recipe .tr-dl {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.tr-dl div {
+		margin: 0;
+	}
+	.tr-dl .wide,
+	.tr-dl .full {
+		grid-column: 1 / -1;
+	}
+	.tr-dl dt {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	.tr-dl dd {
+		margin: 0;
+		color: var(--sl-color-white);
+		font-variant-numeric: tabular-nums;
+	}
+	.tr-dl dd.pos {
+		color: #7fd99a;
+	}
+	.tr-table tr {
+		scroll-margin-top: 5rem;
+	}
+	.tr-note {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	.tr-none[hidden] {
+		display: none;
+	}
+</style>

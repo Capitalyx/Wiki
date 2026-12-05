@@ -27,7 +27,7 @@ Le bonus de fret ne s'applique qu'à un tracteur **à vous**, sorti de votre gar
 |---|---|
 | Port de Los Santos | — |
 | Terminal de Cypress Flats | — |
-| Fret de l'aéroport (LSIA) | — |
+| Zone industrielle d'Elysian Island | — |
 | Sandy Shores | Pétrole brut |
 | Fermes de Grapeseed | Céréales, Lait |
 | Scierie de Paleto Bay | Grumes |

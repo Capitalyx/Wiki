@@ -27,7 +27,7 @@ El bono de flete solo se aplica a un tractor **tuyo**, sacado de tu garaje. Cual
 |---|---|
 | Puerto de Los Santos | — |
 | Terminal de Cypress Flats | — |
-| Carga del aeropuerto (LSIA) | — |
+| Zona industrial de Elysian Island | — |
 | Sandy Shores | Petróleo crudo |
 | Granjas de Grapeseed | Cereales, Leche |
 | Aserradero de Paleto Bay | Troncos |

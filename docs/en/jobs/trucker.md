@@ -27,7 +27,7 @@ The freight bonus only applies to a tractor **you own**, taken out of your garag
 |---|---|
 | Port of Los Santos | — |
 | Cypress Flats terminal | — |
-| LSIA cargo | — |
+| Elysian Island industrial | — |
 | Sandy Shores | Crude oil |
 | Grapeseed farms | Grain, Milk |
 | Paleto Bay sawmill | Logs |

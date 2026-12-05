@@ -27,7 +27,7 @@ Der Frachtbonus gilt nur für eine **eigene** Zugmaschine, die aus deiner Garage
 |---|---|
 | Hafen von Los Santos | — |
 | Terminal Cypress Flats | — |
-| Flughafenfracht (LSIA) | — |
+| Industriegebiet Elysian Island | — |
 | Sandy Shores | Rohöl |
 | Farmen von Grapeseed | Getreide, Milch |
 | Sägewerk Paleto Bay | Baumstämme |

@@ -170,7 +170,7 @@ const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 const anchor = (id: string) => `produit-${id}`;
 
 // Hubs dans l'ordre du jeu (CPX.Trucker.HubOrder), puis ceux qui n'y seraient pas
-const HUB_ORDER = ['port', 'terminal', 'airport', 'sandy', 'grapeseed', 'paleto', 'quarry'];
+const HUB_ORDER = ['port', 'terminal', 'elysian', 'sandy', 'grapeseed', 'paleto', 'quarry'];
 const hubOptions = computed(() => {
 	const ids = new Set<string>(HUB_ORDER);
 	const ind = industry.value;

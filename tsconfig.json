@@ -11,7 +11,8 @@
     "noEmit": true,
     "types": ["node", "vitepress/client"],
     "paths": {
-      "@capitalyx-ds-src/*": ["./node_modules/@capitalyx/design-system/src/components/*"]
+      "@capitalyx-ds-src/*": ["./node_modules/@capitalyx/design-system/src/components/*"],
+      "@capitalyx-ds-season": ["./node_modules/@capitalyx/design-system/src/season/season.ts"]
     }
   },
   "include": [".vitepress/**/*.ts", ".vitepress/**/*.mts", ".vitepress/**/*.vue", "scripts/*.mjs"],

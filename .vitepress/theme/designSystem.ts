@@ -6,3 +6,7 @@ export { default as CpxBadge } from '@capitalyx-ds-src/CpxBadge.vue';
 export { default as CpxButton } from '@capitalyx-ds-src/CpxButton.vue';
 export { default as CpxInput } from '@capitalyx-ds-src/CpxInput.vue';
 export { default as CpxSelect } from '@capitalyx-ds-src/CpxSelect.vue';
+export { default as CpxSeasonEffects } from '@capitalyx-ds-src/CpxSeasonEffects.vue';
+export { default as CpxSeasonPicker } from '@capitalyx-ds-src/CpxSeasonPicker.vue';
+export { getSeasonForDate, seasonHeadScript, useSeason } from '@capitalyx-ds-season';
+export type { CpxSeason, CpxSeasonPreference } from '@capitalyx-ds-season';

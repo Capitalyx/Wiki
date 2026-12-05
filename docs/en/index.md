@@ -2,12 +2,9 @@
 title: Home
 description: "The wiki of the Capitalyx solo tycoon server: jobs, progression, businesses and commands."
 layout: home
-hero:
+cpxHero:
   name: Capitalyx
   text: "Welcome to the wiki"
-  image:
-    src: /logo.png
-    alt: Capitalyx
   tagline: "The wiki of the Capitalyx solo tycoon server: jobs, progression, businesses and commands."
   actions:
     - text: Beginner guide
@@ -70,13 +67,13 @@ Daily and weekly challenges, permanent achievements and weekly leaderboards, all
 
 <CardGrid>
 
-<LinkCard title="Beginner guide" description="Tutorial, first job, first vehicle, menus." href="/en/guides/" />
-<LinkCard title="Jobs" description="Every job, where to start it and up-to-date pay." href="/en/jobs/" />
-<LinkCard title="Progression" description="Levels, global XP and skill trees." href="/en/guides/progression/" />
-<LinkCard title="Money and businesses" description="Pay, real estate, gas station, trucking company." href="/en/guides/money/" />
-<LinkCard title="Vehicles" description="Dealership, garage, fuel, upkeep." href="/en/guides/vehicles/" />
-<LinkCard title="Interface" description="X menu, HUD, inventory and mission tracker." href="/en/guides/interface/" />
-<LinkCard title="Trucker: recipes" description="Materials, factories and prices of the industrial chain." href="/en/guides/trucker-recipes/" />
+<LinkCard icon="guide" title="Beginner guide" description="Tutorial, first job, first vehicle, menus." href="/en/guides/" />
+<LinkCard icon="jobs" title="Jobs" description="Every job, where to start it and up-to-date pay." href="/en/jobs/" />
+<LinkCard icon="progression" title="Progression" description="Levels, global XP and skill trees." href="/en/guides/progression/" />
+<LinkCard icon="money" title="Money and businesses" description="Pay, real estate, gas station, trucking company." href="/en/guides/money/" />
+<LinkCard icon="vehicles" title="Vehicles" description="Dealership, garage, fuel, upkeep." href="/en/guides/vehicles/" />
+<LinkCard icon="interface" title="Interface" description="X menu, HUD, inventory and mission tracker." href="/en/guides/interface/" />
+<LinkCard icon="factory" title="Trucker: recipes" description="Materials, factories and prices of the industrial chain." href="/en/guides/trucker-recipes/" />
 
 </CardGrid>
 
@@ -84,10 +81,10 @@ Daily and weekly challenges, permanent achievements and weekly leaderboards, all
 
 <CardGrid>
 
-<LinkCard title="Commands and keys" href="/en/commands/" />
-<LinkCard title="Rules" href="/en/rules/" />
-<LinkCard title="FAQ" href="/en/faq/" />
-<LinkCard title="Discord" description="Announcements, help and tickets." href="https://discord.gg/NdWQ3XfFEn" />
+<LinkCard icon="commands" title="Commands and keys" href="/en/commands/" />
+<LinkCard icon="rules" title="Rules" href="/en/rules/" />
+<LinkCard icon="faq" title="FAQ" href="/en/faq/" />
+<LinkCard icon="discord" title="Discord" description="Announcements, help and tickets." href="https://discord.gg/NdWQ3XfFEn" />
 
 </CardGrid>
 

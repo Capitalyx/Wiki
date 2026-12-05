@@ -20,7 +20,7 @@ const props = withDefaults(
 
 const locale = useLocale();
 
-const lines = computed(() => {
+const summary = computed(() => {
 	const config = getJobFile(props.job)?.config ?? {};
 	const l: Locale = locale.value;
 	const levelBonus = getLevelBonus(config) ?? 0.03;
@@ -75,12 +75,36 @@ const lines = computed(() => {
 	}[l];
 
 	const vehicleLine = props.vehicle === 'owned' ? text.owned : props.vehicle === 'level' ? text.levelVehicle : text.none;
-	return [text.target, text.level, vehicleLine, text.xp, text.global];
+
+	// Mêmes chiffres en tuiles « statistiques » au-dessus de la liste
+	const s = {
+		fr: { lvl1: 'Niveau 1', lvl100: 'Niveau 100', owned: 'Véhicule à vous', none: 'Arbre complet', level: 'Meilleure rame', xp: 'XP', rate: '≈ 35 000 $/h', xpRate: '≈ 1 650 XP/h', max: 'max' },
+		en: { lvl1: 'Level 1', lvl100: 'Level 100', owned: 'Your own vehicle', none: 'Full tree', level: 'Best train', xp: 'XP', rate: '≈ $35,000/h', xpRate: '≈ 1,650 XP/h', max: 'max' },
+		es: { lvl1: 'Nivel 1', lvl100: 'Nivel 100', owned: 'Vehículo propio', none: 'Árbol completo', level: 'Mejor tren', xp: 'XP', rate: '≈ 35.000 $/h', xpRate: '≈ 1.650 XP/h', max: 'máx.' },
+		de: { lvl1: 'Level 1', lvl100: 'Level 100', owned: 'Eigenes Fahrzeug', none: 'Voller Baum', level: 'Bester Zug', xp: 'XP', rate: '≈ 35.000 $/h', xpRate: '≈ 1.650 XP/h', max: 'max.' },
+	}[l];
+	const vehicleStat =
+		props.vehicle === 'none'
+			? { label: s.none, value: formatMultiplier(1.5, l), hint: s.max }
+			: { label: props.vehicle === 'level' ? s.level : s.owned, value: veh, hint: s.max };
+	const stats = [
+		{ label: s.lvl1, value: s.rate, hint: '' },
+		{ label: s.lvl100, value: lvl, hint: '' },
+		vehicleStat,
+		{ label: s.xp, value: s.xpRate, hint: '' },
+	];
+	return { stats, lines: [text.target, text.level, vehicleLine, text.xp, text.global] };
 });
 </script>
 
 <template>
+	<div class="cpx-stat-grid">
+		<div v-for="stat in summary.stats" :key="stat.label" class="cpx-stat">
+			<span class="cpx-stat-label">{{ stat.label }}</span>
+			<span class="cpx-stat-value">{{ stat.value }}<small v-if="stat.hint">{{ stat.hint }}</small></span>
+		</div>
+	</div>
 	<ul class="cpx-pay-summary">
-		<li v-for="(line, i) in lines" :key="i" v-html="line" />
+		<li v-for="(line, i) in summary.lines" :key="i" v-html="line" />
 	</ul>
 </template>

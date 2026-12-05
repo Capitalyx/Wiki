@@ -9,6 +9,8 @@ import autoprefixer from 'autoprefixer';
 import { LABELS, LOCALES, nav, sidebar, type LocaleKey } from './i18n';
 import tailwindConfig from './tailwind.config';
 import { WIKI_DATA_DIR } from './theme/data/paths';
+// Script du mode saison (pose <html data-season> avant le premier rendu), lu dans les sources du design system
+import { seasonHeadScript } from '../node_modules/@capitalyx/design-system/src/season/season';
 
 const DISCORD = 'https://discord.gg/NdWQ3XfFEn';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,13 +20,38 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
  * un par un (theme/designSystem.ts) au lieu du paquet compilé, qui embarque tiptap/ProseMirror.
  */
 function designSystemAliases() {
-	const pkg = path.join(ROOT, 'node_modules/@capitalyx/design-system');
-	const src = path.join(fs.existsSync(pkg) ? fs.realpathSync(pkg) : pkg, 'src/components');
+	const root = designSystemRoot();
+	const src = path.join(root, 'src/components');
 	if (!fs.existsSync(path.join(src, 'CpxBadge.vue'))) return [];
 	return [
 		{ find: /^@capitalyx\/design-system$/, replacement: path.join(ROOT, '.vitepress/theme/designSystem.ts') },
 		{ find: /^@capitalyx-ds-src\//, replacement: `${src}/` },
+		// Même fichier que celui importé par CpxSeasonEffects/CpxSeasonPicker : un seul état de saison partagé
+		{ find: /^@capitalyx-ds-season$/, replacement: path.join(root, 'src/season/season.ts') },
 	];
+}
+
+/** Racine réelle du design system (lien symbolique vers le dépôt local, ou paquet installé). */
+function designSystemRoot() {
+	const pkg = path.join(ROOT, 'node_modules/@capitalyx/design-system');
+	return fs.existsSync(pkg) ? fs.realpathSync(pkg) : pkg;
+}
+
+/**
+ * Couleurs du mode saison (--cpx-season-*) : reprises telles quelles de la feuille compilée du design system
+ * (ses règles :root / :root[data-season=…]) et injectées dans le <head>. Le reste de cette feuille (preflight
+ * Tailwind) n'est pas chargé : il casserait la remise à zéro de VitePress. Repli : or Capitalyx.
+ */
+function seasonVarsCss() {
+	const fallback =
+		':root{--cpx-season-300:240 196 133;--cpx-season-400:234 168 83;--cpx-season-500:228 142 41;--cpx-season-600:213 116 31;--cpx-season-700:178 89 26;--cpx-season-alt:185 50 53;--cpx-season-glow:rgba(228,142,41,.14)}';
+	try {
+		const css = fs.readFileSync(path.join(designSystemRoot(), 'dist/style.css'), 'utf8');
+		const rules = css.match(/:root(?:\[data-season=['"]?\w+['"]?\])?\{[^}]*--cpx-season-[^}]*\}/g);
+		return rules && rules.length >= 5 ? rules.join('\n') : fallback;
+	} catch {
+		return fallback;
+	}
 }
 
 /** `vitepress dev` : recharge les données (wikiData.data.ts) quand un fichier de wiki-data change. */
@@ -76,7 +103,10 @@ export default defineConfig({
 		['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
 		['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
 		['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap' }],
-		['meta', { name: 'theme-color', content: '#0f1115' }],
+		['meta', { name: 'theme-color', content: '#0b0d11' }],
+		// Mode saison : couleurs puis saison active posées avant le premier rendu (pas de flash de couleurs)
+		['style', { id: 'cpx-season-vars' }, seasonVarsCss()],
+		['script', { id: 'cpx-season-init' }, seasonHeadScript],
 	],
 	markdown: {
 		// Mêmes ancres que Starlight (github-slugger : accents conservés, ex. #véhicules)
@@ -85,7 +115,7 @@ export default defineConfig({
 	locales: Object.fromEntries(LOCALES.map((l) => [l, localeConfig(l)])),
 	themeConfig: {
 		logo: { src: '/logo.png', alt: 'Capitalyx' },
-		siteTitle: 'Capitalyx Wiki',
+		siteTitle: 'Capitalyx',
 		socialLinks: [{ icon: 'discord', link: DISCORD, ariaLabel: 'Discord' }],
 		search: {
 			provider: 'local',

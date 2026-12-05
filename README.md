@@ -24,7 +24,7 @@ sans toucher au Markdown.
 ```
 Wiki/
 ├── docs/                              # Tout le contenu (srcDir de VitePress)
-│   ├── index.md                       # Accueil (layout: home, hero, bandeau)
+│   ├── index.md                       # Accueil (layout: home, frontmatter cpxHero + banner → HomeHero.vue)
 │   ├── rules.md  commands.md  faq.md
 │   ├── guides/                        # index.md (débutant), progression, money, vehicles, interface, trucker-recipes
 │   ├── jobs/                          # index.md (grille) + une page par métier (busdriver.md, cab.md…)
@@ -36,8 +36,8 @@ Wiki/
 │   ├── tailwind.config.ts             # Tailwind 3.4 + preset du design system (sans preflight)
 │   └── theme/
 │       ├── index.ts                   # Thème par défaut étendu + composants globaux utilisables dans le Markdown
-│       ├── Layout.vue                 # Layout par défaut + bandeau d'accueil + lightbox
-│       ├── style/main.css             # Variables du thème aux couleurs Capitalyx, tableaux, cartes, encadrés…
+│       ├── Layout.vue                 # Layout par défaut habillé « HUD » : fond, PageHeader, HomeHero, mode saison, lightbox
+│       ├── style/main.css             # Thème « HUD » : variables (marque or + accent de saison), tableaux, cartes, encadrés…
 │       ├── components/                # Composants Vue (voir plus bas)
 │       ├── composables/useWiki.ts     # Langue courante, accès aux données
 │       ├── lib/                       # types.ts, format.ts (nombres, $), labels.ts (libellés des paramètres)
@@ -70,8 +70,8 @@ l'indenter.
 | Composant | Rôle |
 |-----------|------|
 | `<Aside type="note\|tip\|caution\|danger" title="…">` | Encadré (titre par défaut traduit) |
-| `<CardGrid>` / `<Card title="…" icon="…">` / `<LinkCard title description href>` / `<Steps>` | Mise en page (accueil, guides) |
-| `<JobCard icon title description href>` | Carte de la grille des métiers (`icon` = `bus`, `taxi`, `police`… voir `JobIcon.vue`) |
+| `<CardGrid>` / `<Card title="…" icon="…">` / `<LinkCard title description href icon?>` / `<Steps>` | Mise en page (accueil, guides) ; `LinkCard` avec `icon` (voir `ContentIcon.vue`) = grande tuile |
+| `<JobCard icon title description href>` | Tuile de la grille des métiers (`icon` = `bus`, `taxi`, `police`… voir `JobIcon.vue`), capture en fond si le métier en a une (`lib/jobs.ts`) |
 | `<JobValue job="ems" path="pricing.baseFare" format="money" />` | Une valeur de wiki-data dans le texte. `format` : `number`, `money`, `mult`, `pct`, `sec`, `percentOf1`, `reduction`, `minutes`, `hours`. `job="skilltrees"` lit `skilltrees.json` (`path="police.resetCostPerPoint"`) |
 | `<JobPricingTable job="taxi" :hide="['…']" :sections="['pricing']" />` | Toute la configuration d'un métier, en tableaux |
 | `<JobPaySummary job="bus" vehicle="owned\|none\|level" />` | Règles de paie communes |
@@ -143,6 +143,21 @@ dans son propre dépôt (`npm run build`).
 
 Tailwind reste en **3.4.x** (preset du design system), via PostCSS, sans preflight (le thème de VitePress a
 sa propre remise à zéro).
+
+### Habillage « HUD » et mode saison
+
+- **En-tête des pages** (`PageHeader.vue`, slot `doc-before`) : rubrique, titre (frontmatter `title`) et, pour
+  un métier, son icône et sa capture en jeu. Les visuels sont déclarés dans `theme/lib/jobs.ts` ; une capture
+  est un bandeau `docs/public/assets/img/jobs/banners/<page>.webp` (recadrage 1440×540, WebP ~70 %, < 120 Ko,
+  tiré des captures du dossier du métier). Un métier sans bandeau garde un en-tête à motif.
+- **Accueil** : le hero par défaut de VitePress est remplacé par `HomeHero.vue`, qui lit `cpxHero` (name, text,
+  tagline, actions) et `banner` dans le frontmatter des 4 `index.md`.
+- **Mode saison** (design system : `useSeason`, `CpxSeasonPicker`, `CpxSeasonEffects`) : le sélecteur est dans
+  la barre de navigation (`NavSeason.vue`, libellés en 4 langues), les particules sont posées une fois dans le
+  Layout, sous le contenu. `config.mts` injecte dans le `<head>` les couleurs `--cpx-season-*` (extraites de
+  `dist/style.css` du design system, dont le reste ne doit pas être chargé : preflight) et `seasonHeadScript`
+  (saison posée avant le premier rendu). Dans `main.css`, l'accent (`--cpx-accent*`, liens, éléments actifs,
+  liserés, halos) suit la saison ; l'or de la marque (`--cpx-500`, logo, bouton principal) ne change pas.
 
 ## Déploiement
 

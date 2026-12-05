@@ -9,7 +9,6 @@ export { default as CpxSelect } from '@capitalyx-ds-src/CpxSelect.vue';
 export { default as CpxSeasonEffects } from '@capitalyx-ds-src/CpxSeasonEffects.vue';
 export { default as CpxChristmasGarland } from '@capitalyx-ds-src/CpxChristmasGarland.vue';
 export { default as CpxChristmasOrnaments } from '@capitalyx-ds-src/CpxChristmasOrnaments.vue';
-export { default as CpxSantaHat } from '@capitalyx-ds-src/CpxSantaHat.vue';
 export { default as CpxSnowCap } from '@capitalyx-ds-src/CpxSnowCap.vue';
 export { getSeasonForDate, seasonHeadScript, useSeason } from '@capitalyx-ds-season';
 export type { CpxSeason } from '@capitalyx-ds-season';

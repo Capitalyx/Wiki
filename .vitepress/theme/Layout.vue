@@ -1,15 +1,24 @@
 <script setup lang="ts">
 // Layout du thème par défaut de VitePress, habillé « HUD » Capitalyx : fond texturé, en-tête de page
 // (PageHeader), accueil sur mesure (HomeHero), mode Noël du design system en décembre (neige, guirlande
-// sous la barre du haut, bonnet sur le logo), lightbox des images. La déco est dans des <ClientOnly> : le
+// sous la barre du haut, logo de Noël avec bonnet), lightbox des images. La déco est dans des <ClientOnly> : le
 // wiki est pré-généré, c'est le navigateur qui décide du mois.
 import DefaultTheme from 'vitepress/theme';
-import { CpxChristmasGarland, CpxSantaHat, CpxSeasonEffects } from '@capitalyx/design-system';
+import { onMounted, ref } from 'vue';
+import { withBase } from 'vitepress';
+import { CpxChristmasGarland, CpxSeasonEffects, useSeason } from '@capitalyx/design-system';
 import HomeHero from './components/HomeHero.vue';
 import Lightbox from './components/Lightbox.vue';
 import PageHeader from './components/PageHeader.vue';
 
 const { Layout } = DefaultTheme;
+
+// Logo de Noël en décembre : décidé après le montage (le HTML pré-généré garde le logo normal)
+const { season } = useSeason();
+const christmas = ref(false);
+onMounted(() => {
+	christmas.value = season.value === 'christmas';
+});
 </script>
 
 <template>
@@ -23,9 +32,7 @@ const { Layout } = DefaultTheme;
 	</ClientOnly>
 	<Layout>
 		<template #nav-bar-title-before>
-			<ClientOnly>
-				<CpxSantaHat class="cpx-nav-hat" :size="26" />
-			</ClientOnly>
+			<img class="logo" :src="withBase(christmas ? '/logo-christmas.png' : '/logo.png')" alt="Capitalyx" width="30" height="30" />
 		</template>
 		<template #nav-bar-title-after>
 			<span class="cpx-nav-badge">Wiki</span>

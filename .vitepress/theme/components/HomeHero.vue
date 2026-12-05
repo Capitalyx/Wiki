@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // Accueil : bandeau (frontmatter `banner`) et en-tête façon écran du jeu (frontmatter `cpxHero` :
 // name, text, tagline, actions). Remplace le hero par défaut de VitePress.
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useData, withBase } from 'vitepress';
 import { VPButton } from 'vitepress/theme';
-import { CpxChristmasOrnaments, CpxSantaHat, CpxSnowCap } from '@capitalyx/design-system';
+import { CpxChristmasOrnaments, CpxSnowCap, useSeason } from '@capitalyx/design-system';
 
 interface HeroAction {
 	text: string;
@@ -16,6 +16,13 @@ const { frontmatter } = useData();
 const hero = computed(() => frontmatter.value.cpxHero as { name: string; text?: string; tagline?: string; actions?: HeroAction[] } | undefined);
 // Contenu du frontmatter des pages d'accueil (rédigé par l'équipe, pas par les joueurs)
 const banner = computed(() => (frontmatter.value.banner?.content as string | undefined) ?? '');
+
+// Logo de Noël en décembre : décidé après le montage (le HTML pré-généré garde le logo normal)
+const { season } = useSeason();
+const christmas = ref(false);
+onMounted(() => {
+	christmas.value = season.value === 'christmas';
+});
 </script>
 
 <template>
@@ -40,10 +47,7 @@ const banner = computed(() => (frontmatter.value.banner?.content as string | und
 				</div>
 				<div class="cpx-hero-emblem" aria-hidden="true">
 					<span class="cpx-hero-ring" />
-					<ClientOnly>
-						<CpxSantaHat class="cpx-hero-hat" :size="120" />
-					</ClientOnly>
-					<img :src="withBase('/logo.png')" alt="" width="256" height="256" />
+					<img :src="withBase(christmas ? '/logo-christmas.png' : '/logo.png')" alt="" width="256" height="256" />
 				</div>
 			</div>
 			<div v-if="banner" class="cpx-banner" v-html="banner" />

@@ -114,7 +114,7 @@ export default defineConfig({
 	},
 	locales: Object.fromEntries(LOCALES.map((l) => [l, localeConfig(l)])),
 	themeConfig: {
-		logo: { src: '/logo.png', alt: 'Capitalyx' },
+		// Logo de la barre du haut : posé par Layout.vue (slot nav-bar-title-before), logo de Noël en décembre
 		siteTitle: 'Capitalyx',
 		socialLinks: [{ icon: 'discord', link: DISCORD, ariaLabel: 'Discord' }],
 		search: {

@@ -228,6 +228,7 @@ select option {
 	color: #fff;
 }
 .VPNavBarTitle .logo {
+	width: 30px;
 	height: 30px;
 	margin-right: 0;
 	filter: drop-shadow(0 0 10px rgba(228, 142, 41, 0.35));
@@ -693,7 +694,8 @@ select option {
 :root[data-season='christmas'] .cpx-page-header {
 	border-top-color: rgba(224, 242, 254, 0.35);
 }
-/* Déco de Noël (design system, décembre seulement : les composants ne rendent rien le reste de l'année) */
+/* Déco de Noël (design system, décembre seulement : les composants ne rendent rien le reste de l'année ;
+   logo de Noël avec bonnet : Layout.vue et HomeHero.vue) */
 .cpx-xmas-garland {
 	position: fixed;
 	top: var(--vp-nav-height);
@@ -702,26 +704,6 @@ select option {
 	z-index: calc(var(--vp-z-index-nav) + 1);
 	pointer-events: none;
 	margin-top: -8px;
-}
-.VPNavBarTitle .title {
-	position: relative;
-}
-.cpx-nav-hat {
-	position: absolute;
-	left: -9px;
-	top: 2px;
-	transform: rotate(-20deg);
-	z-index: 1;
-}
-.cpx-hero-emblem {
-	position: relative;
-}
-.cpx-hero-hat {
-	position: absolute;
-	left: 8%;
-	top: -6%;
-	transform: rotate(-18deg);
-	z-index: 2;
 }
 .cpx-xmas-snow {
 	position: absolute !important;

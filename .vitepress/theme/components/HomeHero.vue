@@ -47,7 +47,7 @@ onMounted(() => {
 				</div>
 				<div class="cpx-hero-emblem" aria-hidden="true">
 					<span class="cpx-hero-ring" />
-					<img :src="withBase(christmas ? '/logo-christmas.png' : '/logo.png')" alt="" width="256" height="256" />
+					<img :src="withBase(christmas ? '/logo-noel.png' : '/logo.png')" alt="" width="256" height="256" />
 				</div>
 			</div>
 			<div v-if="banner" class="cpx-banner" v-html="banner" />

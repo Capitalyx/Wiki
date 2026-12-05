@@ -32,7 +32,7 @@ onMounted(() => {
 	</ClientOnly>
 	<Layout>
 		<template #nav-bar-title-before>
-			<img class="logo" :src="withBase(christmas ? '/logo-christmas.png' : '/logo.png')" alt="Capitalyx" width="30" height="30" />
+			<img class="logo" :src="withBase(christmas ? '/logo-noel.png' : '/logo.png')" alt="Capitalyx" width="30" height="30" />
 		</template>
 		<template #nav-bar-title-after>
 			<span class="cpx-nav-badge">Wiki</span>

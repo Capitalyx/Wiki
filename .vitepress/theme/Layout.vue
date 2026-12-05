@@ -6,14 +6,13 @@ import DefaultTheme from 'vitepress/theme';
 import { CpxSeasonEffects } from '@capitalyx/design-system';
 import HomeHero from './components/HomeHero.vue';
 import Lightbox from './components/Lightbox.vue';
-import NavSeason from './components/NavSeason.vue';
 import PageHeader from './components/PageHeader.vue';
 
 const { Layout } = DefaultTheme;
 </script>
 
 <template>
-	<!-- Fond (grille, grain, halo de saison) puis particules, sous tout le contenu -->
+	<!-- Fond (grille, grain, halo de Noël en décembre) puis neige, sous tout le contenu -->
 	<div class="cpx-backdrop" aria-hidden="true" />
 	<ClientOnly>
 		<CpxSeasonEffects :z-index="-1" />
@@ -21,11 +20,6 @@ const { Layout } = DefaultTheme;
 	<Layout>
 		<template #nav-bar-title-after>
 			<span class="cpx-nav-badge">Wiki</span>
-		</template>
-		<template #nav-bar-content-after>
-			<ClientOnly>
-				<NavSeason />
-			</ClientOnly>
 		</template>
 		<template #home-hero-before>
 			<HomeHero />

@@ -36,8 +36,8 @@ Wiki/
 │   ├── tailwind.config.ts             # Tailwind 3.4 + preset du design system (sans preflight)
 │   └── theme/
 │       ├── index.ts                   # Thème par défaut étendu + composants globaux utilisables dans le Markdown
-│       ├── Layout.vue                 # Layout par défaut habillé « HUD » : fond, PageHeader, HomeHero, mode saison, lightbox
-│       ├── style/main.css             # Thème « HUD » : variables (marque or + accent de saison), tableaux, cartes, encadrés…
+│       ├── Layout.vue                 # Layout par défaut habillé « HUD » : fond, PageHeader, HomeHero, mode Noël, lightbox
+│       ├── style/main.css             # Thème « HUD » : variables (marque or + accent de Noël en décembre), tableaux, cartes, encadrés…
 │       ├── components/                # Composants Vue (voir plus bas)
 │       ├── composables/useWiki.ts     # Langue courante, accès aux données
 │       ├── lib/                       # types.ts, format.ts (nombres, $), labels.ts (libellés des paramètres)
@@ -144,7 +144,7 @@ dans son propre dépôt (`npm run build`).
 Tailwind reste en **3.4.x** (preset du design system), via PostCSS, sans preflight (le thème de VitePress a
 sa propre remise à zéro).
 
-### Habillage « HUD » et mode saison
+### Habillage « HUD » et mode Noël
 
 - **En-tête des pages** (`PageHeader.vue`, slot `doc-before`) : rubrique, titre (frontmatter `title`) et, pour
   un métier, son icône et sa capture en jeu. Les visuels sont déclarés dans `theme/lib/jobs.ts` ; une capture
@@ -152,12 +152,11 @@ sa propre remise à zéro).
   tiré des captures du dossier du métier). Un métier sans bandeau garde un en-tête à motif.
 - **Accueil** : le hero par défaut de VitePress est remplacé par `HomeHero.vue`, qui lit `cpxHero` (name, text,
   tagline, actions) et `banner` dans le frontmatter des 4 `index.md`.
-- **Mode saison** (design system : `useSeason`, `CpxSeasonPicker`, `CpxSeasonEffects`) : le sélecteur est dans
-  la barre de navigation (`NavSeason.vue`, libellés en 4 langues), les particules sont posées une fois dans le
-  Layout, sous le contenu. `config.mts` injecte dans le `<head>` les couleurs `--cpx-season-*` (extraites de
-  `dist/style.css` du design system, dont le reste ne doit pas être chargé : preflight) et `seasonHeadScript`
-  (saison posée avant le premier rendu). Dans `main.css`, l'accent (`--cpx-accent*`, liens, éléments actifs,
-  liserés, halos) suit la saison ; l'or de la marque (`--cpx-500`, logo, bouton principal) ne change pas.
+- **Mode Noël** (design system : `useSeason`, `CpxSeasonEffects`), automatique en décembre (`<html data-season="christmas">`),
+  sans sélecteur : la neige est posée une fois dans le Layout, sous le contenu. `config.mts` injecte dans le `<head>` les
+  couleurs `--cpx-season-*` (extraites de `dist/style.css` du design system, dont le reste ne doit pas être chargé :
+  preflight) et `seasonHeadScript` (thème posé avant le premier rendu). Dans `main.css`, l'accent (`--cpx-accent*`,
+  liens, éléments actifs, liserés, halos) passe au rouge de Noël en décembre ; l'or de la marque (`--cpx-500`, logo, bouton principal) ne change pas.
 
 ## Déploiement
 

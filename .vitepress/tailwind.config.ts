@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dsEntry = require.resolve('@capitalyx/design-system');
 // Le preset est écrit en CommonJS dans un paquet "type": "module" : on le charge comme Tailwind le fait
 // pour ses fichiers de config (jiti), et non avec require().
-// Sources des composants du design system (lien local) : le wiki importe les .vue un par un (CpxSeasonPicker…)
+// Sources des composants du design system (lien local) : le wiki importe les .vue un par un (CpxSeasonEffects…)
 const dsRoot = path.resolve(path.dirname(dsEntry), '..');
 const dsSources = fs.existsSync(path.join(dsRoot, 'src/components')) ? [path.join(dsRoot, 'src/components/**/*.vue')] : [];
 const preset = loadConfig(require.resolve('@capitalyx/design-system/preset'));

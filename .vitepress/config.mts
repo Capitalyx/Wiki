@@ -9,7 +9,7 @@ import autoprefixer from 'autoprefixer';
 import { LABELS, LOCALES, nav, sidebar, type LocaleKey } from './i18n';
 import tailwindConfig from './tailwind.config';
 import { WIKI_DATA_DIR } from './theme/data/paths';
-// Script du mode saison (pose <html data-season> avant le premier rendu), lu dans les sources du design system
+// Script du mode Noël, décembre (pose <html data-season> avant le premier rendu), lu dans les sources du design system
 import { seasonHeadScript } from '../node_modules/@capitalyx/design-system/src/season/season';
 
 const DISCORD = 'https://discord.gg/NdWQ3XfFEn';
@@ -26,7 +26,7 @@ function designSystemAliases() {
 	return [
 		{ find: /^@capitalyx\/design-system$/, replacement: path.join(ROOT, '.vitepress/theme/designSystem.ts') },
 		{ find: /^@capitalyx-ds-src\//, replacement: `${src}/` },
-		// Même fichier que celui importé par CpxSeasonEffects/CpxSeasonPicker : un seul état de saison partagé
+		// Même fichier que celui importé par CpxSeasonEffects : un seul état partagé
 		{ find: /^@capitalyx-ds-season$/, replacement: path.join(root, 'src/season/season.ts') },
 	];
 }
@@ -38,7 +38,7 @@ function designSystemRoot() {
 }
 
 /**
- * Couleurs du mode saison (--cpx-season-*) : reprises telles quelles de la feuille compilée du design system
+ * Couleurs du mode Noël (--cpx-season-*) : reprises telles quelles de la feuille compilée du design system
  * (ses règles :root / :root[data-season=…]) et injectées dans le <head>. Le reste de cette feuille (preflight
  * Tailwind) n'est pas chargé : il casserait la remise à zéro de VitePress. Repli : or Capitalyx.
  */
@@ -48,7 +48,7 @@ function seasonVarsCss() {
 	try {
 		const css = fs.readFileSync(path.join(designSystemRoot(), 'dist/style.css'), 'utf8');
 		const rules = css.match(/:root(?:\[data-season=['"]?\w+['"]?\])?\{[^}]*--cpx-season-[^}]*\}/g);
-		return rules && rules.length >= 5 ? rules.join('\n') : fallback;
+		return rules && rules.some((rule) => rule.includes("christmas")) ? rules.join('\n') : fallback;
 	} catch {
 		return fallback;
 	}

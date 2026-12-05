@@ -3,9 +3,9 @@
  * site de documentation classique. Fond sombre texturé, panneaux vitrés à liseré, libellés en petites
  * capitales, chiffres mis en avant comme des statistiques.
  *
- * Couleurs : marque = or Capitalyx (--cpx-500, logo, bouton principal) ; accent = couleur de la saison
- * active (mode saison du design system : --cpx-season-* injectées dans le <head> par config.mts, or quand
- * le thème saisonnier est coupé) pour les liens, éléments actifs, liserés et halos.
+ * Couleurs : marque = or Capitalyx (--cpx-500, logo, bouton principal) ; accent = rouge de Noël en
+ * décembre (mode Noël du design system : --cpx-season-* injectées dans le <head> par config.mts), or le
+ * reste de l'année pour les liens, éléments actifs, liserés et halos.
  *
  * Tailwind 3 (preset du design system) sans preflight : utilitaires + classes des composants Cpx*.
  */
@@ -264,17 +264,6 @@ select option {
 }
 .VPNavBarSearchButton:hover {
 	border-color: var(--cpx-accent-line) !important;
-}
-.cpx-nav-season {
-	display: flex;
-	align-items: center;
-	margin-left: 8px;
-}
-@media (max-width: 767px) {
-	.cpx-nav-season {
-		margin-left: 4px;
-		margin-right: 4px;
-	}
 }
 
 /* ---------- Barre latérale : panneau vitré ---------- */
@@ -688,45 +677,21 @@ select option {
 	opacity: 0;
 	transition: opacity 0.4s ease;
 }
-/* Hiver : givre sur le bord haut */
-:root[data-season='winter'] .cpx-hero-frame::after,
-:root[data-season='winter'] .cpx-page-header::after {
+/* Noël (décembre) : givre sur le bord haut, lueurs rouge et vert en coin */
+:root[data-season='christmas'] .cpx-hero-frame::after,
+:root[data-season='christmas'] .cpx-page-header::after {
 	opacity: 1;
 	background:
 		radial-gradient(circle at 12% 0%, rgba(224, 242, 254, 0.16), transparent 32%),
-		radial-gradient(circle at 70% -10%, rgba(186, 230, 253, 0.12), transparent 40%),
+		radial-gradient(circle at 96% 4%, rgba(220, 38, 38, 0.2), transparent 22%),
+		radial-gradient(circle at 86% 0%, rgba(34, 160, 90, 0.14), transparent 26%),
 		radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.4px) 0 0 / 18px 18px;
-	-webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 38%);
-	mask-image: linear-gradient(180deg, #000 0%, transparent 38%);
+	-webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 45%);
+	mask-image: linear-gradient(180deg, #000 0%, transparent 45%);
 }
-:root[data-season='winter'] .cpx-hero-frame,
-:root[data-season='winter'] .cpx-page-header {
+:root[data-season='christmas'] .cpx-hero-frame,
+:root[data-season='christmas'] .cpx-page-header {
 	border-top-color: rgba(224, 242, 254, 0.35);
-}
-/* Printemps : fleurs en coin */
-:root[data-season='spring'] .cpx-hero-frame::after,
-:root[data-season='spring'] .cpx-page-header::after {
-	opacity: 1;
-	background:
-		radial-gradient(circle at 96% 6%, rgba(251, 207, 232, 0.22), transparent 18%),
-		radial-gradient(circle at 88% 0%, rgba(134, 211, 154, 0.14), transparent 22%),
-		radial-gradient(circle at 4% 100%, rgba(244, 162, 205, 0.14), transparent 26%);
-}
-/* Été : soleil chaud en haut à droite */
-:root[data-season='summer'] .cpx-hero-frame::after,
-:root[data-season='summer'] .cpx-page-header::after {
-	opacity: 1;
-	background:
-		radial-gradient(circle at 92% -8%, rgba(253, 211, 77, 0.3), rgba(253, 211, 77, 0.08) 22%, transparent 42%),
-		linear-gradient(200deg, rgba(45, 212, 191, 0.06), transparent 50%);
-}
-/* Automne : dégradé roux */
-:root[data-season='autumn'] .cpx-hero-frame::after,
-:root[data-season='autumn'] .cpx-page-header::after {
-	opacity: 1;
-	background:
-		linear-gradient(160deg, rgba(234, 88, 12, 0.16), transparent 45%),
-		radial-gradient(circle at 100% 100%, rgba(202, 138, 4, 0.16), transparent 40%);
 }
 .VPFooter {
 	border-top: 1px solid var(--cpx-line) !important;

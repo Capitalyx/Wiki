@@ -4,6 +4,7 @@
 import { computed } from 'vue';
 import { useData, withBase } from 'vitepress';
 import { VPButton } from 'vitepress/theme';
+import { CpxChristmasOrnaments, CpxSantaHat, CpxSnowCap } from '@capitalyx/design-system';
 
 interface HeroAction {
 	text: string;
@@ -20,6 +21,10 @@ const banner = computed(() => (frontmatter.value.banner?.content as string | und
 <template>
 	<section v-if="hero" class="cpx-hero">
 		<div class="cpx-hero-frame">
+			<ClientOnly>
+				<CpxSnowCap class="cpx-xmas-snow" :height="14" />
+				<CpxChristmasOrnaments class="cpx-xmas-ornaments" :count="3" :size="38" />
+			</ClientOnly>
 			<span class="cpx-corner tl" aria-hidden="true" />
 			<span class="cpx-corner tr" aria-hidden="true" />
 			<span class="cpx-corner bl" aria-hidden="true" />
@@ -35,6 +40,9 @@ const banner = computed(() => (frontmatter.value.banner?.content as string | und
 				</div>
 				<div class="cpx-hero-emblem" aria-hidden="true">
 					<span class="cpx-hero-ring" />
+					<ClientOnly>
+						<CpxSantaHat class="cpx-hero-hat" :size="120" />
+					</ClientOnly>
 					<img :src="withBase('/logo.png')" alt="" width="256" height="256" />
 				</div>
 			</div>

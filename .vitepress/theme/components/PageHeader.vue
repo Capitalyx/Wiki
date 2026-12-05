@@ -4,6 +4,7 @@
 import { computed } from 'vue';
 import { useData, withBase } from 'vitepress';
 import { BookOpen, BriefcaseBusiness, CircleHelp, Keyboard, Scale, ScrollText } from 'lucide-vue-next';
+import { CpxSnowCap } from '@capitalyx/design-system';
 import JobIcon from './JobIcon.vue';
 import { useT } from '../composables/useWiki';
 import { JOB_VISUALS, pageSection } from '../lib/jobs';
@@ -36,6 +37,9 @@ const icon = computed(() => {
 
 <template>
 	<header class="cpx-page-header" :class="[`is-${info.section}`, { 'has-banner': banner }]">
+		<ClientOnly>
+			<CpxSnowCap class="cpx-xmas-snow" :height="12" />
+		</ClientOnly>
 		<div v-if="banner" class="cpx-page-header-media" :style="{ backgroundImage: `url(${banner})` }" aria-hidden="true" />
 		<div class="cpx-page-header-body">
 			<span class="cpx-page-header-emblem" aria-hidden="true">

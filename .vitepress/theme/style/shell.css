@@ -484,36 +484,24 @@ body {
 	border-color: rgba(228, 142, 41, 0.4);
 }
 .cpx-home-job-media {
-	display: block;
-	aspect-ratio: 16 / 9;
-	border-bottom: 1px solid var(--cpx-line);
-	background-color: rgba(0, 0, 0, 0.25);
-	background-size: cover;
-	background-position: center;
-}
-.cpx-home-job-media.is-empty {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: rgba(255, 255, 255, 0.12);
+	padding: 18px 0 14px;
+	border-bottom: 1px solid var(--cpx-line);
+	background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.25) 70%);
 }
-.cpx-home-job-media.is-empty {
-	background: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.25) 70%);
+.cpx-home-job-media .cpx-job-icon {
+	width: 88px;
+	height: 88px;
+	transition: transform 0.2s ease;
 }
-.cpx-home-job-media.is-empty .cpx-job-icon {
-	width: 80px;
-	height: 80px;
-}
-.cpx-home-job-icon {
-	flex-shrink: 0;
-	width: 30px;
-	height: 30px;
+.cpx-home-job:hover .cpx-job-icon {
+	transform: scale(1.06);
 }
 .cpx-home-job-title {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	padding: 8px 12px 10px 8px;
+	padding: 10px 12px 12px;
+	text-align: center;
 	font-size: 14.5px;
 	font-weight: 600;
 }

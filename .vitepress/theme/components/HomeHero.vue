@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Accueil : titre de une (frontmatter `cpxHero` : name, text, tagline, actions) avec le logo, annonce
-// (frontmatter `banner`) sur une ligne, puis les métiers en photos (captures en jeu).
+// (frontmatter `banner`) sur une ligne, puis les métiers avec leur icône dessinée.
 import { computed, onMounted, ref } from 'vue';
 import { useData, withBase } from 'vitepress';
 import { ArrowRight } from 'lucide-vue-next';
@@ -34,7 +34,7 @@ const jobs = computed(() =>
 	(jobsSection.value?.children ?? []).map((c) => {
 		const page = c.link.replace(/\/$/, '').split('/').pop() ?? '';
 		const visual = JOB_VISUALS[page];
-		return { ...c, icon: visual?.icon ?? 'trucker', banner: visual?.banner ? withBase(visual.banner) : undefined };
+		return { ...c, icon: visual?.icon ?? 'trucker' };
 	}),
 );
 
@@ -77,9 +77,8 @@ onMounted(() => {
 			</div>
 			<div class="cpx-home-jobs">
 				<a v-for="job in jobs" :key="job.link" class="cpx-home-job" :href="withBase(job.link)">
-					<span v-if="job.banner" class="cpx-home-job-media" :style="{ backgroundImage: `url(${job.banner})` }" aria-hidden="true" />
-					<span v-else class="cpx-home-job-media is-empty" aria-hidden="true"><JobIcon :name="job.icon" /></span>
-					<span class="cpx-home-job-title"><JobIcon :name="job.icon" class="cpx-home-job-icon" />{{ job.text }}</span>
+					<span class="cpx-home-job-media" aria-hidden="true"><JobIcon :name="job.icon" /></span>
+					<span class="cpx-home-job-title">{{ job.text }}</span>
 				</a>
 			</div>
 		</div>

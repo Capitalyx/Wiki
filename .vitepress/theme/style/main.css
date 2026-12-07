@@ -578,42 +578,27 @@ img.cpx-card-icon {
 .vp-doc a.cpx-job-card:hover {
 	border-color: rgba(228, 142, 41, 0.4);
 }
-.cpx-job-card-media,
-.cpx-job-card-watermark {
-	display: block;
-	aspect-ratio: 16 / 9;
-	border-bottom: 1px solid var(--cpx-line);
-	background-color: rgba(0, 0, 0, 0.25);
-	background-size: cover;
-	background-position: center;
-}
 .cpx-job-card-watermark {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.25) 70%);
+	padding: 22px 0 18px;
+	border-bottom: 1px solid var(--cpx-line);
+	background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.25) 70%);
 }
 .cpx-job-card-watermark .cpx-job-icon {
-	width: 96px;
-	height: 96px;
+	width: 104px;
+	height: 104px;
+	transition: transform 0.2s ease;
+}
+.vp-doc a.cpx-job-card:hover .cpx-job-icon {
+	transform: scale(1.06);
 }
 .cpx-job-card-body {
 	display: flex;
-	align-items: flex-start;
-	gap: 12px;
-	padding: 14px 16px 16px;
-}
-.cpx-job-card-icon {
-	flex-shrink: 0;
-	width: 44px;
-	height: 44px;
-	margin-top: -2px;
-}
-.cpx-job-card-text {
-	display: flex;
 	flex-direction: column;
 	gap: 3px;
-	min-width: 0;
+	padding: 14px 16px 16px;
 }
 .cpx-job-card-title {
 	font-size: 15.5px;

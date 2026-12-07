@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dee6"/></linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d82e0"/><stop offset="1" stop-color="#1f56a8"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6a8c"/><stop offset="0.55" stop-color="#223349"/><stop offset="1" stop-color="#121c29"/></linearGradient>
+    <radialGradient id="rim" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#e6eaef"/><stop offset="1" stop-color="#7d8794"/></radialGradient>
+    <clipPath id="clip"><rect x="16" y="62" width="224" height="132" rx="16"/></clipPath>
+  </defs>
+  <ellipse cx="128" cy="220" rx="104" ry="10" fill="#000" opacity="0.22"/>
+  <!-- Carrosserie -->
+  <rect x="16" y="62" width="224" height="132" rx="16" fill="url(#body)"/>
+  <g clip-path="url(#clip)"><rect x="16" y="146" width="224" height="48" fill="url(#band)"/><rect x="16" y="140" width="224" height="6" fill="#f0a23a"/></g>
+  <rect x="16" y="62" width="224" height="132" rx="16" fill="none" stroke="#1d3a66" stroke-width="3"/>
+  <!-- Girouette -->
+  <rect x="150" y="68" width="62" height="9" rx="2" fill="#16181c"/>
+  <path d="M156 72.5h30M190 72.5h16" stroke="#ffb02e" stroke-width="3" stroke-dasharray="3 2"/>
+  <!-- Vitres -->
+  <rect x="28" y="84" width="30" height="46" rx="4" fill="url(#glass)" stroke="#1d3a66" stroke-width="2"/>
+  <rect x="64" y="84" width="30" height="46" rx="4" fill="url(#glass)" stroke="#1d3a66" stroke-width="2"/>
+  <rect x="100" y="84" width="30" height="46" rx="4" fill="url(#glass)" stroke="#1d3a66" stroke-width="2"/>
+  <rect x="136" y="84" width="30" height="46" rx="4" fill="url(#glass)" stroke="#1d3a66" stroke-width="2"/>
+  <path d="M34 120l16-30" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.35"/>
+  <path d="M70 120l16-30" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.35"/>
+  <path d="M106 120l16-30" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.35"/>
+  <path d="M142 120l16-30" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.35"/>
+  <!-- Porte -->
+  <rect x="174" y="84" width="30" height="98" rx="3" fill="url(#glass)" stroke="#1d3a66" stroke-width="2"/>
+  <path d="M189 84v98" stroke="#1d3a66" stroke-width="2"/>
+  <!-- Pare-brise -->
+  <path d="M214 84h14q8 0 8 8v46h-22z" fill="url(#glass)" stroke="#1d3a66" stroke-width="2"/>
+  <!-- Phares -->
+  <rect x="228" y="160" width="10" height="12" rx="3" fill="#fff6c4" stroke="#8a7a3a" stroke-width="1.5"/>
+  <rect x="18" y="160" width="8" height="12" rx="2" fill="#e8403a"/>
+  <circle cx="62" cy="192" r="27" fill="#142540"/>
+  <circle cx="62" cy="192" r="22" fill="#1d1f24" stroke="#0b0c0e" stroke-width="3"/>
+  <circle cx="62" cy="192" r="12.1" fill="url(#rim)" stroke="#4b525c" stroke-width="2"/>
+  <circle cx="62" cy="192" r="4.0" fill="#3b4048"/>
+  <path d="M48.4 186.5a14.5 14.5 0 0 1 11.0 -9.2" stroke="#fff" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <circle cx="190" cy="192" r="27" fill="#142540"/>
+  <circle cx="190" cy="192" r="22" fill="#1d1f24" stroke="#0b0c0e" stroke-width="3"/>
+  <circle cx="190" cy="192" r="12.1" fill="url(#rim)" stroke="#4b525c" stroke-width="2"/>
+  <circle cx="190" cy="192" r="4.0" fill="#3b4048"/>
+  <path d="M176.4 186.5a14.5 14.5 0 0 1 11.0 -9.2" stroke="#fff" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <path d="M34 70H200" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+</svg>

@@ -79,7 +79,7 @@ onMounted(() => {
 				<a v-for="job in jobs" :key="job.link" class="cpx-home-job" :href="withBase(job.link)">
 					<span v-if="job.banner" class="cpx-home-job-media" :style="{ backgroundImage: `url(${job.banner})` }" aria-hidden="true" />
 					<span v-else class="cpx-home-job-media is-empty" aria-hidden="true"><JobIcon :name="job.icon" /></span>
-					<span class="cpx-home-job-title">{{ job.text }}</span>
+					<span class="cpx-home-job-title"><JobIcon :name="job.icon" class="cpx-home-job-icon" />{{ job.text }}</span>
 				</a>
 			</div>
 		</div>

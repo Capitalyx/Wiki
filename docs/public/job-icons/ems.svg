@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5dbe3"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6a8c"/><stop offset="0.55" stop-color="#223349"/><stop offset="1" stop-color="#121c29"/></linearGradient>
+    <radialGradient id="rim" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#e6eaef"/><stop offset="1" stop-color="#7d8794"/></radialGradient>
+  </defs>
+  <ellipse cx="128" cy="208" rx="104" ry="10" fill="#000" opacity="0.22"/>
+  <!-- Cellule -->
+  <rect x="16" y="66" width="154" height="118" rx="8" fill="url(#body)" stroke="#5d6878" stroke-width="3"/>
+  <!-- Cabine -->
+  <path d="M170 96h34q10 0 16 10l18 30q4 6 4 14v30q0 4-4 4h-68z" fill="url(#body)" stroke="#5d6878" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M180 104h22q6 0 10 6l14 26h-46z" fill="url(#glass)" stroke="#5d6878" stroke-width="2"/>
+  <path d="M186 130l12-20" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
+  <!-- Gyrophares -->
+  <rect x="178" y="84" width="16" height="12" rx="3" fill="#e5322d" stroke="#7d1210" stroke-width="2"/>
+  <rect x="194" y="84" width="16" height="12" rx="3" fill="#2f6fe0" stroke="#123a85" stroke-width="2"/>
+  <!-- Bande -->
+  <rect x="18" y="142" width="152" height="12" fill="#d62b2b"/>
+  <path d="M170 142h70v12h-70z" fill="#d62b2b"/>
+  <!-- Croix -->
+  <path d="M80 82h18v16h16v18H98v16H80v-16H64V98h16z" fill="#d62b2b" stroke="#8e1414" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Portes arrière -->
+  <path d="M132 72v106" stroke="#5d6878" stroke-width="2" opacity="0.5"/>
+  <rect x="232" y="158" width="9" height="10" rx="3" fill="#fff6c4" stroke="#8a7a3a" stroke-width="1.5"/>
+  <circle cx="58" cy="186" r="27" fill="#3d4552"/>
+  <circle cx="58" cy="186" r="22" fill="#1d1f24" stroke="#0b0c0e" stroke-width="3"/>
+  <circle cx="58" cy="186" r="12.1" fill="url(#rim)" stroke="#4b525c" stroke-width="2"/>
+  <circle cx="58" cy="186" r="4.0" fill="#3b4048"/>
+  <path d="M44.4 180.5a14.5 14.5 0 0 1 11.0 -9.2" stroke="#fff" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <circle cx="204" cy="186" r="27" fill="#3d4552"/>
+  <circle cx="204" cy="186" r="22" fill="#1d1f24" stroke="#0b0c0e" stroke-width="3"/>
+  <circle cx="204" cy="186" r="12.1" fill="url(#rim)" stroke="#4b525c" stroke-width="2"/>
+  <circle cx="204" cy="186" r="4.0" fill="#3b4048"/>
+  <path d="M190.4 180.5a14.5 14.5 0 0 1 11.0 -9.2" stroke="#fff" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <path d="M26 74h134" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+</svg>

@@ -333,7 +333,18 @@ body {
 
 /* En-tête d'article */
 .cpx-article-head {
+	display: flex;
+	align-items: center;
+	gap: 18px;
 	margin: 6px 0 28px;
+}
+.cpx-article-icon {
+	flex-shrink: 0;
+	width: 72px;
+	height: 72px;
+}
+.cpx-article-head-text {
+	min-width: 0;
 }
 .cpx-article-title {
 	margin: 0;
@@ -486,12 +497,23 @@ body {
 	justify-content: center;
 	color: rgba(255, 255, 255, 0.12);
 }
-.cpx-home-job-media.is-empty svg {
-	width: 40px;
-	height: 40px;
+.cpx-home-job-media.is-empty {
+	background: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.25) 70%);
+}
+.cpx-home-job-media.is-empty .cpx-job-icon {
+	width: 80px;
+	height: 80px;
+}
+.cpx-home-job-icon {
+	flex-shrink: 0;
+	width: 30px;
+	height: 30px;
 }
 .cpx-home-job-title {
-	padding: 10px 12px 12px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px 10px 8px;
 	font-size: 14.5px;
 	font-weight: 600;
 }
@@ -718,6 +740,14 @@ body {
 	}
 	.cpx-article-title {
 		font-size: 25px;
+	}
+	.cpx-article-head {
+		align-items: flex-start;
+		gap: 12px;
+	}
+	.cpx-article-icon {
+		width: 48px;
+		height: 48px;
 	}
 	.vp-doc .cpx-section-head,
 	.vp-doc .cpx-section-body {

@@ -156,6 +156,11 @@ sa propre remise à zéro).
   une ligne de repères pour un métier), sections h2 en cartes comme `CpxCard` (plugin Markdown de `config.mts`),
   tableaux comme `.data-table`, sommaire en marge droite au-delà de 1320 px (`OnThisPage.vue`), pager
   précédent/suivant dans la rubrique. Pas d'ornements « HUD » (néons, coins, grille, capitales espacées).
+- **Icônes des métiers** (`docs/public/job-icons/<icône>.svg`, composant `JobIcon.vue`) : petits dessins SVG
+  faits main (`viewBox 0 0 256 256`, dégradés de volume, contour foncé de la même teinte, reflets blancs, ombre
+  au sol), même style que les icônes d'objets de l'inventaire du jeu. Affichées sur les cartes de métiers, les
+  tuiles de l'accueil (en grand quand le métier n'a pas encore de capture) et devant le titre des pages métier.
+  Un nouveau métier = un SVG de plus + son nom dans `JOB_ICONS` et `lib/jobs.ts`.
 - **Bandeaux des métiers** : déclarés dans `theme/lib/jobs.ts` ; une capture est un bandeau
   `docs/public/assets/img/jobs/banners/<page>.webp` (recadrage 1440×540, WebP ~70 %, < 120 Ko). Un métier sans
   bandeau garde une fiche à motif.

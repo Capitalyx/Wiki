@@ -1,20 +1,19 @@
 <script lang="ts">
-// Icônes Lucide associées à chaque métier (grille des métiers, cartes).
-import { Ambulance, Bus, CarTaxiFront, Container, Fuel, Helicopter, Pickaxe, Recycle, Siren, TrainFront, Truck, Wrench } from 'lucide-vue-next';
-
+// Icônes dessinées des métiers (SVG dans public/job-icons/<nom>.svg, même style que les icônes d'objets de
+// l'inventaire du jeu : dégradés, contour foncé, reflets, ombre au sol).
 export const JOB_ICONS = {
-	bus: Bus,
-	taxi: CarTaxiFront,
-	helicopter: Helicopter,
-	ems: Ambulance,
-	carrier: Truck,
-	trainconductor: TrainFront,
-	mechanic: Wrench,
-	wastemanager: Recycle,
-	trucker: Container,
-	miner: Pickaxe,
-	police: Siren,
-	gasstation: Fuel,
+	bus: 'Bus',
+	taxi: 'Taxi',
+	helicopter: 'Hélicoptère',
+	ems: 'Ambulance',
+	carrier: 'Livraison',
+	trainconductor: 'Tram',
+	mechanic: 'Mécanique',
+	wastemanager: 'Poubelle',
+	trucker: 'Camion',
+	miner: 'Pioche',
+	police: 'Insigne',
+	gasstation: 'Pompe à essence',
 } as const;
 
 export type JobIconName = keyof typeof JOB_ICONS;
@@ -22,11 +21,12 @@ export type JobIconName = keyof typeof JOB_ICONS;
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { withBase } from 'vitepress';
 
 const props = defineProps<{ name: string }>();
-const icon = computed(() => JOB_ICONS[props.name as JobIconName] ?? Truck);
+const src = computed(() => withBase(`/job-icons/${props.name in JOB_ICONS ? props.name : 'trucker'}.svg`));
 </script>
 
 <template>
-	<component :is="icon" :stroke-width="1.5" aria-hidden="true" />
+	<img class="cpx-job-icon" :src="src" alt="" width="64" height="64" loading="lazy" decoding="async" aria-hidden="true" />
 </template>

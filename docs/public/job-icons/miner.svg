@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9ca4"/><stop offset="1" stop-color="#55575e"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#c98a10"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9783a"/><stop offset="1" stop-color="#7a4a1e"/></linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="0.5" stop-color="#b4bcc7"/><stop offset="1" stop-color="#6f7a88"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="214" rx="100" ry="10" fill="#000" opacity="0.22"/>
+  <!-- Roche -->
+  <path d="M32 208l18-62 44-30 56 4 40 32 18 56z" fill="url(#rock)" stroke="#2f3036" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M94 116l10 46 46-32M104 162l-30 46M104 162l70 46" stroke="#2f3036" stroke-width="2" fill="none" opacity="0.45"/>
+  <!-- Pépites -->
+  <g fill="url(#gold)" stroke="#8a5c00" stroke-width="2" stroke-linejoin="round">
+    <path d="M70 168l12-8 10 6-4 12-14 2z"/><path d="M124 178l14-6 8 10-8 10-12-2z"/><path d="M150 142l10-4 6 8-6 8-10-2z"/><path d="M104 136l8-2 4 6-6 6-6-4z"/>
+  </g>
+  <path d="M52 152l36-26" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+  <!-- Pioche -->
+  <g transform="rotate(32 128 128)">
+    <rect x="121" y="56" width="14" height="170" rx="7" fill="url(#wood)" stroke="#4a2a0e" stroke-width="3"/>
+    <path d="M44 74q84-52 168 0l-8 12q-76-38-152 0z" fill="url(#chrome)" stroke="#3d4550" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="117" y="54" width="22" height="24" rx="4" fill="#5a616b" stroke="#2b3038" stroke-width="2.5"/>
+    <path d="M62 70q66-34 132 0" stroke="#fff" stroke-width="3" fill="none" opacity="0.55"/>
+  </g>
+</svg>

@@ -5,7 +5,8 @@
 import { computed } from 'vue';
 import { useData } from 'vitepress';
 import { getJobFile, getJobVehicles, useLocale, useT } from '../../composables/useWiki';
-import { pageSection } from '../../lib/jobs';
+import { JOB_VISUALS, pageSection } from '../../lib/jobs';
+import JobIcon from '../JobIcon.vue';
 import { formatMultiplier, getLevelBonus } from '../../lib/format';
 
 const { frontmatter, page } = useData();
@@ -34,6 +35,8 @@ const DATA_JOB: Record<string, string> = {
 };
 
 const info = computed(() => pageSection(page.value.relativePath));
+// Icône dessinée du métier (pages /jobs/<métier>/ seulement)
+const jobIcon = computed(() => (info.value.job ? JOB_VISUALS[info.value.job]?.icon : undefined));
 const title = computed(() => (frontmatter.value.title as string | undefined) ?? page.value.title);
 
 /** Repères d'un métier, en une ligne de texte (rien si les données manquent). */
@@ -51,12 +54,15 @@ const facts = computed(() => {
 
 <template>
 	<header class="cpx-article-head">
-		<h1 class="cpx-article-title">{{ title }}</h1>
-		<p v-if="facts.length" class="cpx-article-facts">
-			<template v-for="(fact, i) in facts" :key="fact">
-				<span v-if="i > 0" class="sep" aria-hidden="true">·</span>
-				<span>{{ fact }}</span>
-			</template>
-		</p>
+		<JobIcon v-if="jobIcon" :name="jobIcon" class="cpx-article-icon" />
+		<div class="cpx-article-head-text">
+			<h1 class="cpx-article-title">{{ title }}</h1>
+			<p v-if="facts.length" class="cpx-article-facts">
+				<template v-for="(fact, i) in facts" :key="fact">
+					<span v-if="i > 0" class="sep" aria-hidden="true">·</span>
+					<span>{{ fact }}</span>
+				</template>
+			</p>
+		</div>
 	</header>
 </template>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe68a"/><stop offset="0.5" stop-color="#e2aa30"/><stop offset="1" stop-color="#a8721a"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3468bd"/><stop offset="1" stop-color="#143374"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="70" ry="8" fill="#000" opacity="0.22"/>
+  <!-- Écusson -->
+  <path d="M128 20l84 28q6 92-84 166q-90-74-84-166z" fill="url(#gold)" stroke="#6b4708" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M128 40l64 22q2 72-64 128q-66-56-64-128z" fill="url(#blue)" stroke="#0d2350" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Étoile -->
+  <path d="M128.0 78.0L135.6 99.5L158.4 100.1L140.4 114.0L146.8 135.9L128.0 123.0L109.2 135.9L115.6 114.0L97.6 100.1L120.4 99.5z" fill="url(#gold)" stroke="#6b4708" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Bandeau -->
+  <path d="M82 146h92l-6 20H88z" fill="url(#gold)" stroke="#6b4708" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="128" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#143374" letter-spacing="1">LSPD</text>
+  <path d="M60 56q2 50 22 84" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45"/>
+  <path d="M128 28l60 20" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+</svg>

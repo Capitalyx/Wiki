@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Habillage « launcher » du wiki (remplace la mise en page documentation de VitePress) : rail d'icônes à
-// gauche (barre d'onglets en bas sur mobile), barre du haut (fil d'Ariane, recherche), en-tête de page en
-// fiche, sommaire en onglets collés, sections du contenu en cartes (plugin Markdown de config.mts).
+// gauche (barre d'onglets en bas sur mobile), barre du haut (fil d'Ariane, recherche). Les pages sont des
+// articles : en-tête (PageHero), colonne de lecture, sommaire dans la marge droite sur grand écran.
 // Mode Noël du design system en décembre (neige, guirlande, logo à bonnet) dans des <ClientOnly> : le wiki
 // est pré-généré, c'est le navigateur qui décide du mois.
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -11,7 +11,7 @@ import { CpxChristmasGarland, CpxSeasonEffects } from '@capitalyx/design-system'
 import AppRail from './components/shell/AppRail.vue';
 import TopBar from './components/shell/TopBar.vue';
 import PageHero from './components/shell/PageHero.vue';
-import SectionTabs from './components/shell/SectionTabs.vue';
+import OnThisPage from './components/shell/OnThisPage.vue';
 import HomeHero from './components/HomeHero.vue';
 import Lightbox from './components/Lightbox.vue';
 import { loadSearchBox } from './components/shell/searchBox.js';
@@ -97,9 +97,9 @@ watch(
 					<HomeHero />
 					<Content class="vp-doc cpx-doc" />
 				</template>
-				<template v-else>
+				<div v-else class="cpx-article">
+					<article class="cpx-article-main">
 					<PageHero />
-					<SectionTabs />
 					<Content class="vp-doc cpx-doc" />
 					<nav v-if="pager.prev || pager.next" class="cpx-pager">
 						<a v-if="pager.prev" class="cpx-pager-link prev" :href="withBase(pager.prev.link)">
@@ -112,7 +112,11 @@ watch(
 							<span class="title">{{ pager.next.text }}</span>
 						</a>
 					</nav>
-				</template>
+					</article>
+					<aside class="cpx-article-aside">
+						<OnThisPage />
+					</aside>
+				</div>
 			</main>
 
 			<footer class="cpx-footer">

@@ -36,8 +36,8 @@ Wiki/
 │   ├── tailwind.config.ts             # Tailwind 3.4 + preset du design system (sans preflight)
 │   └── theme/
 │       ├── index.ts                   # Thème par défaut étendu + composants globaux utilisables dans le Markdown
-│       ├── Layout.vue                 # Habillage « launcher » sur mesure : rail, barre du haut, fiche, onglets, pager, recherche, Noël
-│       ├── style/shell.css            # Style de l'habillage (rail, barre du haut, fiche, onglets, sections en cartes, accueil, mobile)
+│       ├── Layout.vue                 # Mise en page sur mesure : rail, barre du haut, article + sommaire, pager, recherche, Noël
+│       ├── style/shell.css            # Style de la mise en page (rail, barre du haut, article, sommaire, accueil, mobile)
 │       ├── style/main.css             # Thème « HUD » : variables (marque or + accent de Noël en décembre), tableaux, cartes, encadrés…
 │       ├── components/                # Composants Vue (voir plus bas)
 │       ├── composables/useWiki.ts     # Langue courante, accès aux données
@@ -145,21 +145,22 @@ dans son propre dépôt (`npm run build`).
 Tailwind reste en **3.4.x** (preset du design system), via PostCSS, sans preflight (le thème de VitePress a
 sa propre remise à zéro).
 
-### Habillage « launcher » et mode Noël
+### Mise en page et mode Noël
 
-- **Mise en page « launcher »** (`Layout.vue`, `components/shell/`, `style/shell.css`) : le Layout du thème par
-  défaut n'est plus rendu (on garde seulement ses styles de contenu `vp-doc` et sa recherche locale,
-  `VPLocalSearchBox`). Rail d'icônes à gauche (`AppRail.vue` : rubriques lues dans `themeConfig.sidebar` de la
-  langue, recherche, langue, Discord ; barre d'onglets en bas sous 900 px), barre du haut (`TopBar.vue` : fil
-  d'Ariane, recherche Ctrl K ou `/`), fiche d'en-tête (`PageHero.vue` : rubrique, titre et `description` du
-  frontmatter, bandeau et chiffres clés pour un métier, bande des pages de la rubrique), sommaire en onglets
-  collés (`SectionTabs.vue`, construit depuis les h2), pager précédent/suivant dans la rubrique. Le plugin
-  Markdown de `config.mts` met chaque section h2 dans une carte (`<section class="cpx-section">`).
+- **Mise en page** (`Layout.vue`, `components/shell/`, `style/shell.css`) : le Layout du thème par défaut
+  n'est plus rendu (on garde ses styles `vp-doc` et sa recherche locale, `VPLocalSearchBox`). Autour : rail
+  d'icônes à gauche (`AppRail.vue` : rubriques lues dans `themeConfig.sidebar` de la langue, recherche, langue
+  avec drapeaux SVG `LangFlag.vue`, Discord ; barre d'onglets en bas sous 900 px) et barre du haut
+  (`TopBar.vue` : fil d'Ariane, recherche Ctrl K ou `/`). Dedans, chaque page est un **article** sobre :
+  titre en Archivo (`PageHero.vue`, plus une ligne de repères pour un métier), colonne de lecture de 780 px,
+  sections séparées par un filet (pas de boîtes), sommaire en marge droite au-delà de 1320 px
+  (`OnThisPage.vue`), pager précédent/suivant dans la rubrique. Polices : Archivo (titres), IBM Plex Sans
+  (texte). Pas d'ornements « HUD » (néons, coins, grille, capitales espacées).
 - **Bandeaux des métiers** : déclarés dans `theme/lib/jobs.ts` ; une capture est un bandeau
   `docs/public/assets/img/jobs/banners/<page>.webp` (recadrage 1440×540, WebP ~70 %, < 120 Ko). Un métier sans
   bandeau garde une fiche à motif.
-- **Accueil** (`HomeHero.vue`) : grande tuile de bienvenue (`cpxHero` : name, text, tagline, actions), annonce
-  (`banner`) et rangée des métiers en tuiles, puis le contenu du `index.md`.
+- **Accueil** (`HomeHero.vue`) : titre de une avec le logo (`cpxHero` : name, text, tagline, actions), annonce
+  (`banner`) sur une ligne, métiers en photos, puis le contenu du `index.md`.
 - **Mode Noël** (design system : `useSeason`, `CpxSeasonEffects`), automatique en décembre (`<html data-season="christmas">`),
   sans sélecteur : la neige est posée une fois dans le Layout, sous le contenu. `config.mts` injecte dans le `<head>` les
   couleurs `--cpx-season-*` (extraites de `dist/style.css` du design system, dont le reste ne doit pas être chargé :

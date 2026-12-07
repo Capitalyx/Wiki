@@ -1,10 +1,10 @@
 <script setup lang="ts">
-// Accueil façon écran d'accueil du launcher : grande tuile de bienvenue (frontmatter `cpxHero` : name,
-// text, tagline, actions), annonce (frontmatter `banner`), puis rangée des métiers en tuiles avec capture.
+// Accueil : titre de une (frontmatter `cpxHero` : name, text, tagline, actions) avec le logo, annonce
+// (frontmatter `banner`) sur une ligne, puis les métiers en photos (captures en jeu).
 import { computed, onMounted, ref } from 'vue';
 import { useData, withBase } from 'vitepress';
 import { ArrowRight } from 'lucide-vue-next';
-import { CpxChristmasOrnaments, CpxSnowCap, useSeason } from '@capitalyx/design-system';
+import { useSeason } from '@capitalyx/design-system';
 import JobIcon from './JobIcon.vue';
 import { useShell } from '../composables/useShell';
 import { useT } from '../composables/useWiki';
@@ -49,37 +49,36 @@ onMounted(() => {
 <template>
 	<section v-if="hero" class="cpx-home">
 		<div class="cpx-home-hero">
-			<ClientOnly>
-				<CpxSnowCap class="cpx-xmas-snow" :height="14" />
-				<CpxChristmasOrnaments class="cpx-xmas-ornaments" :count="3" :size="38" />
-			</ClientOnly>
 			<div class="cpx-home-hero-text">
-				<p v-if="hero.text" class="cpx-eyebrow">{{ hero.text }}</p>
+				<p v-if="hero.text" class="cpx-home-kicker">{{ hero.text }}</p>
 				<h1 class="cpx-home-title">{{ hero.name }}</h1>
 				<p v-if="hero.tagline" class="cpx-home-tagline">{{ hero.tagline }}</p>
 				<div v-if="hero.actions?.length" class="cpx-home-actions">
-					<a v-for="action in hero.actions" :key="action.link" class="cpx-btn" :class="action.theme === 'alt' ? 'is-alt' : 'is-brand'" :href="withBase(action.link)">
+					<a
+						v-for="action in hero.actions"
+						:key="action.link"
+						:class="action.theme === 'alt' ? 'cpx-text-link' : 'cpx-btn is-brand'"
+						:href="withBase(action.link)"
+					>
 						{{ action.text }}
-						<ArrowRight v-if="action.theme !== 'alt'" :size="18" aria-hidden="true" />
+						<ArrowRight :size="17" aria-hidden="true" />
 					</a>
 				</div>
 			</div>
-			<div class="cpx-home-emblem" aria-hidden="true">
-				<img :src="withBase(christmas ? '/logo-noel.png' : '/logo.png')" alt="" width="240" height="240" />
-			</div>
+			<img class="cpx-home-logo" :src="withBase(christmas ? '/logo-noel.png' : '/logo.png')" alt="" width="220" height="220" />
 		</div>
 
-		<div v-if="banner" class="cpx-banner" v-html="banner" />
+		<p v-if="banner" class="cpx-banner" v-html="banner" />
 
-		<div v-if="jobs.length" class="cpx-home-row">
+		<div v-if="jobs.length" class="cpx-home-jobs-block">
 			<div class="cpx-home-row-head">
-				<h2 class="cpx-panel-title">{{ t.jobs }}</h2>
-				<a v-if="jobsSection" class="cpx-home-row-more" :href="withBase(jobsSection.link)">{{ t.all }} <ArrowRight :size="14" aria-hidden="true" /></a>
+				<h2 class="cpx-home-h2">{{ t.jobs }}</h2>
+				<a v-if="jobsSection" class="cpx-text-link" :href="withBase(jobsSection.link)">{{ t.all }} <ArrowRight :size="15" aria-hidden="true" /></a>
 			</div>
 			<div class="cpx-home-jobs">
 				<a v-for="job in jobs" :key="job.link" class="cpx-home-job" :href="withBase(job.link)">
 					<span v-if="job.banner" class="cpx-home-job-media" :style="{ backgroundImage: `url(${job.banner})` }" aria-hidden="true" />
-					<span class="cpx-home-job-icon"><JobIcon :name="job.icon" /></span>
+					<span v-else class="cpx-home-job-media is-empty" aria-hidden="true"><JobIcon :name="job.icon" /></span>
 					<span class="cpx-home-job-title">{{ job.text }}</span>
 				</a>
 			</div>

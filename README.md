@@ -32,11 +32,12 @@ Wiki/
 │   └── public/                        # Fichiers statiques : favicon.png, logo.png, assets/img/…
 ├── .vitepress/
 │   ├── config.mts                     # Site : langues, URL, recherche locale, Vite (Tailwind/PostCSS)
-│   ├── i18n.ts                        # Libellés traduits : barre latérale, navigation, interface, recherche
+│   ├── i18n.ts                        # Libellés traduits : rubriques du rail (themeConfig.sidebar), recherche
 │   ├── tailwind.config.ts             # Tailwind 3.4 + preset du design system (sans preflight)
 │   └── theme/
 │       ├── index.ts                   # Thème par défaut étendu + composants globaux utilisables dans le Markdown
-│       ├── Layout.vue                 # Layout par défaut habillé « HUD » : fond, PageHeader, HomeHero, mode Noël, lightbox
+│       ├── Layout.vue                 # Habillage « launcher » sur mesure : rail, barre du haut, fiche, onglets, pager, recherche, Noël
+│       ├── style/shell.css            # Style de l'habillage (rail, barre du haut, fiche, onglets, sections en cartes, accueil, mobile)
 │       ├── style/main.css             # Thème « HUD » : variables (marque or + accent de Noël en décembre), tableaux, cartes, encadrés…
 │       ├── components/                # Composants Vue (voir plus bas)
 │       ├── composables/useWiki.ts     # Langue courante, accès aux données
@@ -57,7 +58,7 @@ Une page `docs/jobs/cab.md` est publiée en `/jobs/cab/` (`dist/jobs/cab/index.h
 de `config.mts` : mêmes URL qu'avant la migration depuis Astro/Starlight. Les ancres des titres sont calculées
 comme sous Starlight (github-slugger, accents conservés : `#véhicules`).
 
-La barre latérale est définie dans `.vitepress/i18n.ts`. Les métiers y sont listés automatiquement :
+Les rubriques du rail (et leurs pages) sont définies dans `.vitepress/i18n.ts` (`sidebar`). Les métiers y sont listés automatiquement :
 chaque fichier de `docs/<langue>/jobs/` (hors `index.md`), dans l'ordre des noms de fichiers, avec le `title`
 de la page.
 
@@ -144,14 +145,21 @@ dans son propre dépôt (`npm run build`).
 Tailwind reste en **3.4.x** (preset du design system), via PostCSS, sans preflight (le thème de VitePress a
 sa propre remise à zéro).
 
-### Habillage « HUD » et mode Noël
+### Habillage « launcher » et mode Noël
 
-- **En-tête des pages** (`PageHeader.vue`, slot `doc-before`) : rubrique, titre (frontmatter `title`) et, pour
-  un métier, son icône et sa capture en jeu. Les visuels sont déclarés dans `theme/lib/jobs.ts` ; une capture
-  est un bandeau `docs/public/assets/img/jobs/banners/<page>.webp` (recadrage 1440×540, WebP ~70 %, < 120 Ko,
-  tiré des captures du dossier du métier). Un métier sans bandeau garde un en-tête à motif.
-- **Accueil** : le hero par défaut de VitePress est remplacé par `HomeHero.vue`, qui lit `cpxHero` (name, text,
-  tagline, actions) et `banner` dans le frontmatter des 4 `index.md`.
+- **Mise en page « launcher »** (`Layout.vue`, `components/shell/`, `style/shell.css`) : le Layout du thème par
+  défaut n'est plus rendu (on garde seulement ses styles de contenu `vp-doc` et sa recherche locale,
+  `VPLocalSearchBox`). Rail d'icônes à gauche (`AppRail.vue` : rubriques lues dans `themeConfig.sidebar` de la
+  langue, recherche, langue, Discord ; barre d'onglets en bas sous 900 px), barre du haut (`TopBar.vue` : fil
+  d'Ariane, recherche Ctrl K ou `/`), fiche d'en-tête (`PageHero.vue` : rubrique, titre et `description` du
+  frontmatter, bandeau et chiffres clés pour un métier, bande des pages de la rubrique), sommaire en onglets
+  collés (`SectionTabs.vue`, construit depuis les h2), pager précédent/suivant dans la rubrique. Le plugin
+  Markdown de `config.mts` met chaque section h2 dans une carte (`<section class="cpx-section">`).
+- **Bandeaux des métiers** : déclarés dans `theme/lib/jobs.ts` ; une capture est un bandeau
+  `docs/public/assets/img/jobs/banners/<page>.webp` (recadrage 1440×540, WebP ~70 %, < 120 Ko). Un métier sans
+  bandeau garde une fiche à motif.
+- **Accueil** (`HomeHero.vue`) : grande tuile de bienvenue (`cpxHero` : name, text, tagline, actions), annonce
+  (`banner`) et rangée des métiers en tuiles, puis le contenu du `index.md`.
 - **Mode Noël** (design system : `useSeason`, `CpxSeasonEffects`), automatique en décembre (`<html data-season="christmas">`),
   sans sélecteur : la neige est posée une fois dans le Layout, sous le contenu. `config.mts` injecte dans le `<head>` les
   couleurs `--cpx-season-*` (extraites de `dist/style.css` du design system, dont le reste ne doit pas être chargé :

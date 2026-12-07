@@ -20,6 +20,7 @@ import SkillTreeTable from './components/SkillTreeTable.vue';
 import Steps from './components/Steps.vue';
 import TruckerRecipes from './components/TruckerRecipes.vue';
 import './style/main.css';
+import './style/shell.css';
 
 export default {
 	extends: DefaultTheme,

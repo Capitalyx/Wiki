@@ -111,6 +111,28 @@ export default defineConfig({
 	markdown: {
 		// Mêmes ancres que Starlight (github-slugger : accents conservés, ex. #véhicules)
 		anchor: { slugify: (s: string) => slug(s) },
+		// Sections en cartes : chaque titre h2 de premier niveau ouvre un <section class="cpx-section"> qui va
+		// jusqu'au h2 suivant (le texte d'introduction avant le premier h2 reste hors carte).
+		config: (md) => {
+			md.core.ruler.push('cpx_sections', (state) => {
+				const out: typeof state.tokens = [];
+				let open = false;
+				const html = (content: string) => {
+					const token = new state.Token('html_block', '', 0);
+					token.content = content;
+					return token;
+				};
+				for (const token of state.tokens) {
+					if (token.type === 'heading_open' && token.tag === 'h2' && token.level === 0) {
+						out.push(html(open ? '</section>\n<section class="cpx-section">\n' : '<section class="cpx-section">\n'));
+						open = true;
+					}
+					out.push(token);
+				}
+				if (open) out.push(html('</section>\n'));
+				state.tokens = out;
+			});
+		},
 	},
 	locales: Object.fromEntries(LOCALES.map((l) => [l, localeConfig(l)])),
 	themeConfig: {

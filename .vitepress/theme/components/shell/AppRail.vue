@@ -3,8 +3,9 @@
 // Sous 900 px, le rail devient une barre d'onglets en bas de l'écran (mêmes entrées, sans le logo).
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { withBase } from 'vitepress';
-import { BookOpen, BriefcaseBusiness, CircleHelp, House, Keyboard, Languages, Scale, Search } from 'lucide-vue-next';
+import { BookOpen, BriefcaseBusiness, CircleHelp, House, Keyboard, Scale, Search } from 'lucide-vue-next';
 import { useSeason } from '@capitalyx/design-system';
+import LangFlag from './LangFlag.vue';
 import { LANGS, type RailKey, useShell } from '../../composables/useShell';
 import { useT } from '../../composables/useWiki';
 
@@ -75,7 +76,7 @@ onBeforeUnmount(() => {
 			</button>
 			<div ref="langRoot" class="cpx-rail-lang">
 				<button type="button" class="cpx-rail-item cpx-rail-tool" :aria-expanded="langOpen" aria-haspopup="true" :title="t.language" @click="langOpen = !langOpen">
-					<Languages class="cpx-rail-icon" :stroke-width="1.75" aria-hidden="true" />
+					<LangFlag :code="lang.code" class="cpx-rail-flag" />
 					<span class="cpx-rail-label">{{ lang.code }}</span>
 				</button>
 				<div v-if="langOpen" class="cpx-rail-popover" role="menu">
@@ -88,7 +89,7 @@ onBeforeUnmount(() => {
 						:lang="l.code.toLowerCase()"
 						@click="langOpen = false"
 					>
-						<span class="code">{{ l.code }}</span>{{ l.label }}
+						<LangFlag :code="l.code" />{{ l.label }}
 					</a>
 				</div>
 			</div>

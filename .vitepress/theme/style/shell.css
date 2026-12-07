@@ -162,11 +162,17 @@ body {
 	color: var(--cpx-accent-300);
 	background: var(--cpx-accent-soft);
 }
-.cpx-rail-popover .code {
-	width: 26px;
-	font-size: 11px;
-	font-weight: 800;
-	color: var(--vp-c-text-3);
+.cpx-flag {
+	flex-shrink: 0;
+	width: 24px;
+	height: 16px;
+	border-radius: 3px;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.cpx-rail-flag {
+	width: 27px;
+	height: 18px;
+	margin: 2px 0;
 }
 
 /* ---------- Barre du haut ---------- */

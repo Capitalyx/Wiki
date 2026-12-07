@@ -151,11 +151,11 @@ sa propre remise à zéro).
   n'est plus rendu (on garde ses styles `vp-doc` et sa recherche locale, `VPLocalSearchBox`). Autour : rail
   d'icônes à gauche (`AppRail.vue` : rubriques lues dans `themeConfig.sidebar` de la langue, recherche, langue
   avec drapeaux SVG `LangFlag.vue`, Discord ; barre d'onglets en bas sous 900 px) et barre du haut
-  (`TopBar.vue` : fil d'Ariane, recherche Ctrl K ou `/`). Dedans, chaque page est un **article** sobre :
-  titre en Archivo (`PageHero.vue`, plus une ligne de repères pour un métier), colonne de lecture de 780 px,
-  sections séparées par un filet (pas de boîtes), sommaire en marge droite au-delà de 1320 px
-  (`OnThisPage.vue`), pager précédent/suivant dans la rubrique. Polices : Archivo (titres), IBM Plex Sans
-  (texte). Pas d'ornements « HUD » (néons, coins, grille, capitales espacées).
+  (`TopBar.vue` : fil d'Ariane, recherche Ctrl K ou `/`). Dedans, même style que le panel (panel.capitalyx.fr) :
+  couleurs `#0f1115` / `#15171c` / `#1a1c23`, Roboto, en-tête de page comme `PageHeader` (`PageHero.vue`, plus
+  une ligne de repères pour un métier), sections h2 en cartes comme `CpxCard` (plugin Markdown de `config.mts`),
+  tableaux comme `.data-table`, sommaire en marge droite au-delà de 1320 px (`OnThisPage.vue`), pager
+  précédent/suivant dans la rubrique. Pas d'ornements « HUD » (néons, coins, grille, capitales espacées).
 - **Bandeaux des métiers** : déclarés dans `theme/lib/jobs.ts` ; une capture est un bandeau
   `docs/public/assets/img/jobs/banners/<page>.webp` (recadrage 1440×540, WebP ~70 %, < 120 Ko). Un métier sans
   bandeau garde une fiche à motif.

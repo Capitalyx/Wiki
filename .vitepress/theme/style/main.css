@@ -41,26 +41,26 @@
 	--cpx-red-400: #c74447;
 	--cpx-red-500: #b93235;
 
-	/* Surfaces façon HUD : noir bleuté, panneaux vitrés */
-	--cpx-page: #0b0d11;
-	--cpx-panel: #101217;
-	--cpx-card: #15171d;
-	--cpx-glass: rgba(10, 12, 16, 0.72);
-	--cpx-glass-strong: rgba(10, 12, 16, 0.88);
-	--cpx-line: rgba(255, 255, 255, 0.07);
-	--cpx-line-strong: rgba(255, 255, 255, 0.13);
+	/* Surfaces du panel (panel.capitalyx.fr) : page, barres, cartes */
+	--cpx-page: #0f1115;
+	--cpx-panel: #15171c;
+	--cpx-card: #1a1c23;
+	--cpx-glass: #1a1c23;
+	--cpx-glass-strong: #15171c;
+	--cpx-line: rgba(255, 255, 255, 0.05);
+	--cpx-line-strong: rgba(255, 255, 255, 0.1);
 
-	/* Accent de saison (or Capitalyx hors saison) */
-	--cpx-accent-300: rgb(var(--cpx-season-300));
-	--cpx-accent: rgb(var(--cpx-season-400));
-	--cpx-accent-strong: rgb(var(--cpx-season-500));
-	--cpx-accent-soft: rgb(var(--cpx-season-500) / 0.14);
-	--cpx-accent-line: rgb(var(--cpx-season-500) / 0.38);
+	/* Accent : or Capitalyx toute l'année, comme le panel (la saison ne colore que les petits liserés) */
+	--cpx-accent-300: var(--cpx-300);
+	--cpx-accent: var(--cpx-400);
+	--cpx-accent-strong: var(--cpx-500);
+	--cpx-accent-soft: rgba(228, 142, 41, 0.15);
+	--cpx-accent-line: rgba(228, 142, 41, 0.4);
 	--cpx-accent-alt: rgb(var(--cpx-season-alt));
 	--cpx-radius: 12px;
 
-	--vp-font-family-base: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-	--cpx-font-display: 'Archivo', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+	--vp-font-family-base: 'Roboto', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--cpx-font-display: 'Roboto', ui-sans-serif, system-ui, sans-serif;
 	--vp-font-family-mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, monospace;
 
 	--vp-c-bg: var(--cpx-page);
@@ -154,7 +154,7 @@ select option {
 	inset: 0;
 	z-index: -2;
 	pointer-events: none;
-	background: radial-gradient(1200px 600px at 50% -200px, rgba(255, 255, 255, 0.035), transparent 70%);
+	background: radial-gradient(ellipse 60% 420px at 50% 0%, var(--cpx-season-glow, transparent), transparent 75%);
 }
 
 /* Rubrique au-dessus d'un titre */
@@ -168,106 +168,135 @@ select option {
 
 /* Habillage launcher (rail, barre du haut, en-têtes, accueil, pager…) : style/shell.css */
 
-/* ---------- Contenu : article de manuel de jeu ----------
-   Une colonne de lecture, des titres en Archivo, des filets plutôt que des boîtes. */
+/* ---------- Contenu : même style que le panel (panel.capitalyx.fr) ----------
+   Roboto, sections en cartes comme les CpxCard (barre de titre sombre + corps), tableaux comme les
+   .data-table du panel, tuiles comme les KpiCard. Les sections viennent du plugin Markdown de config.mts. */
 .vp-doc {
-	color: #d6dae1;
-	font-size: 16.5px;
+	color: #d1d5db;
+	font-size: 15.5px;
 	line-height: 1.7;
 }
 .vp-doc p,
 .vp-doc ul,
 .vp-doc ol {
-	margin: 14px 0;
+	margin: 12px 0;
 }
 .vp-doc h2 {
-	margin: 64px 0 18px;
-	padding: 26px 0 0;
-	border-top: 1px solid var(--cpx-line-strong);
-	font-family: var(--cpx-font-display);
-	font-size: 30px;
-	font-weight: 700;
-	font-stretch: 92%;
-	line-height: 1.15;
-	letter-spacing: -0.01em;
+	margin: 40px 0 14px;
+	padding: 0;
+	border: 0;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: 0;
 	color: #fff;
 }
 .vp-doc h3 {
-	margin: 36px 0 10px;
-	font-family: var(--cpx-font-display);
-	font-size: 21px;
+	margin: 28px 0 10px;
+	font-size: 17px;
 	font-weight: 600;
-	line-height: 1.3;
+	line-height: 1.35;
 	color: #fff;
 }
 .vp-doc h4 {
-	margin: 24px 0 6px;
-	font-size: 16.5px;
+	margin: 20px 0 6px;
+	font-size: 15.5px;
 	font-weight: 600;
 	color: #fff;
 }
 .vp-doc .header-anchor {
-	color: var(--vp-c-text-3);
+	color: #6b7280;
 	font-weight: 400;
 }
 .vp-doc a {
-	color: var(--cpx-accent-300);
+	color: var(--cpx-400);
 	font-weight: 500;
-	text-decoration: underline;
-	text-decoration-color: rgb(var(--cpx-season-400) / 0.4);
-	text-decoration-thickness: 1px;
-	text-underline-offset: 3px;
-	transition: color 0.15s ease, text-decoration-color 0.15s ease;
+	text-decoration: none;
+	transition: color 0.15s ease;
 }
 .vp-doc a:hover {
-	color: #fff;
-	text-decoration-color: currentColor;
+	color: var(--cpx-300);
+	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 .vp-doc :not(pre) > code {
 	padding: 1px 6px;
 	border-radius: 4px;
-	background: rgba(255, 255, 255, 0.07);
+	background: rgba(0, 0, 0, 0.3);
+	border: 1px solid rgba(255, 255, 255, 0.06);
 	color: #f3f4f6;
-	font-size: 0.88em;
+	font-size: 0.86em;
 }
 .vp-doc strong {
 	color: #fff;
 	font-weight: 600;
 }
 .vp-doc ul > li::marker {
-	color: var(--vp-c-text-3);
+	color: #6b7280;
 }
 .vp-doc ol > li::marker {
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 	font-weight: 600;
 }
 .vp-doc li + li {
-	margin-top: 6px;
+	margin-top: 4px;
 }
 .vp-doc hr {
-	margin: 40px 0;
-	border-top: 1px solid var(--cpx-line-strong);
+	margin: 28px 0;
+	border-top: 1px solid var(--cpx-line);
 }
 .vp-doc blockquote {
-	margin: 20px 0;
-	padding: 2px 0 2px 18px;
+	margin: 18px 0;
+	padding: 2px 0 2px 16px;
 	border-left: 2px solid var(--cpx-line-strong);
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 }
 .vp-doc kbd {
 	padding: 1px 6px;
-	border: 1px solid var(--cpx-line-strong);
+	border: 1px solid rgba(255, 255, 255, 0.12);
 	border-bottom-width: 2px;
 	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.3);
 	font-size: 0.85em;
 }
 
-/* ---------- Tableaux : lignes simples, chiffres alignés ---------- */
+/* Section en carte (CpxCard) */
+.vp-doc .cpx-section {
+	margin: 20px 0 0;
+	border: 1px solid var(--cpx-line);
+	border-radius: 8px;
+	background: var(--cpx-card);
+	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+.vp-doc .cpx-section-head {
+	padding: 14px 20px;
+	border-bottom: 1px solid var(--cpx-line);
+	border-radius: 8px 8px 0 0;
+	background: rgba(0, 0, 0, 0.2);
+}
+.vp-doc .cpx-section-head h2 {
+	margin: 0;
+	font-size: 18px;
+}
+.vp-doc .cpx-section-body {
+	padding: 6px 20px 8px;
+}
+.vp-doc .cpx-section-body > :first-child {
+	margin-top: 14px;
+}
+.vp-doc .cpx-section-body > :last-child {
+	margin-bottom: 14px;
+}
+.vp-doc .cpx-section-body > h3:first-child {
+	margin-top: 18px;
+}
+
+/* ---------- Tableaux (.data-table du panel) ---------- */
 .vp-doc table {
-	margin: 22px 0;
+	margin: 18px 0;
 	border: 0;
 	border-collapse: collapse;
-	font-size: 15px;
+	font-size: 14px;
 	line-height: 1.5;
 }
 .vp-doc tr,
@@ -279,24 +308,38 @@ select option {
 .vp-doc td {
 	border: 0;
 	border-bottom: 1px solid var(--cpx-line);
-	padding: 10px 16px 10px 0;
+	padding: 11px 16px;
 	vertical-align: top;
 	text-align: left;
+}
+.vp-doc td {
+	color: #d1d5db;
+}
+.vp-doc th:first-child,
+.vp-doc td:first-child {
+	padding-left: 0;
 }
 .vp-doc th:last-child,
 .vp-doc td:last-child {
 	padding-right: 0;
 }
+.vp-doc tbody tr:last-child td {
+	border-bottom: 0;
+}
 .vp-doc th {
-	border-bottom: 1px solid var(--cpx-line-strong);
 	background: none;
-	color: var(--vp-c-text-3);
-	font-size: 13.5px;
-	font-weight: 500;
+	color: #6b7280;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
 	white-space: nowrap;
 }
+.vp-doc tbody tr {
+	transition: background-color 0.15s ease;
+}
 .vp-doc tbody tr:hover {
-	background: rgba(255, 255, 255, 0.025);
+	background: rgba(255, 255, 255, 0.02);
 }
 .vp-doc .num {
 	text-align: right;
@@ -308,7 +351,7 @@ select option {
 }
 .cpx-table-wrap {
 	overflow-x: auto;
-	margin: 22px 0;
+	margin: 18px 0;
 }
 .cpx-table-wrap > table {
 	margin: 0;
@@ -319,55 +362,58 @@ select option {
 }
 .vp-doc .cpx-table-nested {
 	margin: 0;
-	font-size: 14px;
+	font-size: 13.5px;
 }
 .vp-doc .cpx-table-nested th {
-	color: var(--vp-c-text-3);
 	border-bottom-color: var(--cpx-line);
 }
 .cpx-muted {
-	color: var(--vp-c-text-3);
+	color: #6b7280;
 }
 
-/* ---------- Encadrés (custom blocks VitePress + <Aside>) : note en marge ---------- */
+/* ---------- Encadrés (custom blocks VitePress + <Aside>) : bandeaux teintés du panel ---------- */
 .vp-doc .custom-block {
-	margin: 24px 0;
-	padding: 14px 18px;
-	border: 0;
-	border-left: 3px solid var(--cpx-block-color, var(--cpx-line-strong));
-	border-radius: 0 6px 6px 0;
+	margin: 18px 0;
+	padding: 12px 16px;
+	border: 1px solid var(--cpx-block-line, var(--cpx-line-strong));
+	border-radius: 6px;
 	background: var(--cpx-block-tint, rgba(255, 255, 255, 0.03));
-	color: var(--vp-c-text-1);
-	font-size: 15.5px;
+	color: #e5e7eb;
+	font-size: 14.5px;
 	line-height: 1.6;
 }
 .vp-doc .custom-block p {
-	margin: 6px 0;
+	margin: 4px 0;
 }
 .vp-doc .custom-block .custom-block-title {
-	margin: 0 0 4px;
-	font-size: 15px;
+	margin: 0 0 2px;
+	font-size: 14px;
 	font-weight: 600;
 	color: var(--cpx-block-color, #fff);
 }
 .vp-doc .custom-block.info {
-	--cpx-block-color: #7fb0f5;
-	--cpx-block-tint: rgba(96, 165, 250, 0.06);
+	--cpx-block-color: #93c5fd;
+	--cpx-block-line: rgba(59, 130, 246, 0.25);
+	--cpx-block-tint: rgba(59, 130, 246, 0.08);
 }
 .vp-doc .custom-block.tip {
-	--cpx-block-color: var(--cpx-400);
-	--cpx-block-tint: rgba(228, 142, 41, 0.07);
+	--cpx-block-color: var(--cpx-300);
+	--cpx-block-line: rgba(228, 142, 41, 0.28);
+	--cpx-block-tint: rgba(228, 142, 41, 0.08);
 }
 .vp-doc .custom-block.warning {
-	--cpx-block-color: #e8c34a;
-	--cpx-block-tint: rgba(234, 179, 8, 0.06);
+	--cpx-block-color: #fde047;
+	--cpx-block-line: rgba(234, 179, 8, 0.25);
+	--cpx-block-tint: rgba(234, 179, 8, 0.08);
 }
 .vp-doc .custom-block.danger {
-	--cpx-block-color: #f08080;
-	--cpx-block-tint: rgba(185, 50, 53, 0.09);
+	--cpx-block-color: #f87171;
+	--cpx-block-line: rgba(199, 68, 71, 0.3);
+	--cpx-block-tint: rgba(185, 50, 53, 0.1);
 }
 .vp-doc .custom-block a {
 	color: inherit;
+	text-decoration: underline;
 }
 .cpx-aside-title {
 	display: flex;
@@ -380,71 +426,91 @@ select option {
 	flex-shrink: 0;
 }
 
-/* ---------- <Card> / <CardGrid> : points clés en colonnes, sans boîte ---------- */
+/* ---------- <Card> / <CardGrid> : tuiles comme les KpiCard du panel ---------- */
 .cpx-card-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-	gap: 8px 36px;
-	margin: 24px 0;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 14px;
+	margin: 18px 0;
 }
 .cpx-card {
-	padding: 16px 0 4px;
-	border-top: 1px solid var(--cpx-line-strong);
+	padding: 18px 20px;
+	border: 1px solid var(--cpx-line);
+	border-radius: 8px;
+	background: var(--cpx-card);
+	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+/* Dans une section (déjà une carte) : tuile plus sombre, comme les blocs internes du panel */
+.cpx-section .cpx-card {
+	background: rgba(0, 0, 0, 0.2);
+	box-shadow: none;
 }
 .cpx-card-header {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 12px;
 }
 .cpx-card-icon {
-	width: 18px;
-	height: 18px;
+	width: 32px;
+	height: 32px;
+	padding: 8px;
 	flex-shrink: 0;
-	color: var(--cpx-accent-300);
+	border-radius: 6px;
+	background: rgba(228, 142, 41, 0.1);
+	color: var(--cpx-400);
 }
 .vp-doc .cpx-card-title {
 	margin: 0;
 	padding: 0;
 	border: 0;
-	font-family: var(--cpx-font-display);
-	font-size: 18px;
+	font-size: 15.5px;
 	font-weight: 600;
 	line-height: 1.35;
 	color: #fff;
 }
 .cpx-card-body {
-	color: var(--vp-c-text-2);
-	font-size: 15.5px;
+	color: #9ca3af;
+	font-size: 14.5px;
 }
 .cpx-card-body > p {
-	margin: 6px 0 10px;
+	margin: 10px 0 0;
 	line-height: 1.6;
 }
 
-/* ---------- <LinkCard> : liste de liens, une ligne par destination ---------- */
-.cpx-card-grid:has(> .cpx-link-card) {
-	gap: 0 36px;
-}
+/* ---------- <LinkCard> : carte cliquable (bord doré au survol, comme le panel) ---------- */
 .vp-doc a.cpx-link-card {
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
 	gap: 14px;
-	padding: 16px 0;
-	border-top: 1px solid var(--cpx-line-strong);
+	padding: 16px 18px;
+	border: 1px solid var(--cpx-line);
+	border-radius: 8px;
+	background: var(--cpx-card);
 	color: inherit;
 	font-weight: 400;
 	text-decoration: none;
+	transition: border-color 0.15s ease;
+}
+.cpx-section a.cpx-link-card {
+	background: rgba(0, 0, 0, 0.2);
+}
+.vp-doc a.cpx-link-card:hover {
+	border-color: rgba(228, 142, 41, 0.4);
 }
 .cpx-tile-icon {
 	display: flex;
+	align-items: center;
+	justify-content: center;
 	flex-shrink: 0;
-	margin-top: 3px;
-	color: var(--vp-c-text-3);
-	transition: color 0.15s ease;
+	width: 36px;
+	height: 36px;
+	border-radius: 6px;
+	background: rgba(228, 142, 41, 0.1);
+	color: var(--cpx-400);
 }
 .cpx-tile-icon svg {
-	width: 20px;
-	height: 20px;
+	width: 18px;
+	height: 18px;
 }
 .cpx-link-card-text {
 	display: flex;
@@ -454,73 +520,68 @@ select option {
 	min-width: 0;
 }
 .cpx-link-card-title {
-	font-family: var(--cpx-font-display);
-	font-size: 18px;
+	font-size: 15.5px;
 	font-weight: 600;
 	color: #fff;
-	transition: color 0.15s ease;
 }
 .cpx-link-card-description {
-	font-size: 15px;
+	font-size: 14px;
 	line-height: 1.5;
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 }
 .cpx-link-card-arrow {
 	flex-shrink: 0;
 	width: 18px;
 	height: 18px;
-	margin-top: 4px;
-	color: var(--vp-c-text-3);
+	color: #6b7280;
 	transition: transform 0.2s ease, color 0.15s ease;
 }
-.vp-doc a.cpx-link-card:hover .cpx-link-card-title,
-.vp-doc a.cpx-link-card:hover .cpx-tile-icon,
 .vp-doc a.cpx-link-card:hover .cpx-link-card-arrow {
-	color: var(--cpx-accent-300);
-}
-.vp-doc a.cpx-link-card:hover .cpx-link-card-arrow {
+	color: var(--cpx-400);
 	transform: translateX(3px);
 }
 
-/* ---------- <JobCard> (grille /jobs/) : photo, nom, une ligne ---------- */
+/* ---------- <JobCard> (grille /jobs/) : carte avec capture en haut ---------- */
 .job-card-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-	gap: 28px 20px;
-	margin: 28px 0;
+	gap: 16px;
+	margin: 22px 0;
 }
 .vp-doc a.cpx-job-card {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	overflow: hidden;
+	border: 1px solid var(--cpx-line);
+	border-radius: 8px;
+	background: var(--cpx-card);
+	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 	color: inherit;
 	font-weight: 400;
 	text-decoration: none;
+	transition: border-color 0.15s ease;
+}
+.vp-doc a.cpx-job-card:hover {
+	border-color: rgba(228, 142, 41, 0.4);
 }
 .cpx-job-card-media,
 .cpx-job-card-watermark {
 	display: block;
 	aspect-ratio: 16 / 9;
-	margin-bottom: 10px;
-	border-radius: 8px;
-	background-color: var(--cpx-card);
+	border-bottom: 1px solid var(--cpx-line);
+	background-color: rgba(0, 0, 0, 0.25);
 	background-size: cover;
 	background-position: center;
-	overflow: hidden;
-	transition: filter 0.2s ease;
 }
 .cpx-job-card-watermark {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: rgba(255, 255, 255, 0.14);
+	color: rgba(255, 255, 255, 0.12);
 }
 .cpx-job-card-watermark svg {
-	width: 56px;
-	height: 56px;
-}
-.vp-doc a.cpx-job-card:hover .cpx-job-card-media {
-	filter: brightness(1.15);
+	width: 48px;
+	height: 48px;
 }
 .cpx-job-card-icon {
 	display: none;
@@ -528,22 +589,18 @@ select option {
 .cpx-job-card-body {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 3px;
+	padding: 14px 16px 16px;
 }
 .cpx-job-card-title {
-	font-family: var(--cpx-font-display);
-	font-size: 19px;
+	font-size: 15.5px;
 	font-weight: 600;
 	color: #fff;
-	transition: color 0.15s ease;
-}
-.vp-doc a.cpx-job-card:hover .cpx-job-card-title {
-	color: var(--cpx-accent-300);
 }
 .cpx-job-card-description {
-	font-size: 15px;
+	font-size: 13.5px;
 	line-height: 1.5;
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 }
 
 /* ---------- Étapes numérotées (<Steps>) ---------- */

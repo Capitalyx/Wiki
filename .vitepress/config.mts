@@ -102,8 +102,7 @@ export default defineConfig({
 		['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
 		['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
 		['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-		// Titres en Archivo (largeur variable), texte en IBM Plex Sans
-		['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap' }],
+		['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap' }],
 		['meta', { name: 'theme-color', content: '#0b0d11' }],
 		// Mode saison : couleurs puis saison active posées avant le premier rendu (pas de flash de couleurs)
 		['style', { id: 'cpx-season-vars' }, seasonVarsCss()],
@@ -112,6 +111,31 @@ export default defineConfig({
 	markdown: {
 		// Mêmes ancres que Starlight (github-slugger : accents conservés, ex. #véhicules)
 		anchor: { slugify: (s: string) => slug(s) },
+		// Sections en cartes, comme les CpxCard du panel : chaque titre h2 de premier niveau devient la barre de
+		// titre d'une carte (<section class="cpx-section"><div class="cpx-section-head">h2</div><div
+		// class="cpx-section-body">…), qui va jusqu'au h2 suivant. L'introduction avant le premier h2 reste libre.
+		config: (md) => {
+			md.core.ruler.push('cpx_sections', (state) => {
+				const out: typeof state.tokens = [];
+				let open = false;
+				const html = (content: string) => {
+					const token = new state.Token('html_block', '', 0);
+					token.content = content;
+					return token;
+				};
+				for (const token of state.tokens) {
+					const h2 = token.tag === 'h2' && token.level === 0;
+					if (h2 && token.type === 'heading_open') {
+						out.push(html(`${open ? '</div></section>\n' : ''}<section class="cpx-section"><div class="cpx-section-head">\n`));
+						open = true;
+					}
+					out.push(token);
+					if (h2 && token.type === 'heading_close') out.push(html('</div><div class="cpx-section-body">\n'));
+				}
+				if (open) out.push(html('</div></section>\n'));
+				state.tokens = out;
+			});
+		},
 	},
 	locales: Object.fromEntries(LOCALES.map((l) => [l, localeConfig(l)])),
 	themeConfig: {

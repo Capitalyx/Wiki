@@ -29,7 +29,7 @@ body {
 	width: 100%;
 	max-width: var(--cpx-page-max);
 	margin: 0 auto;
-	padding: 28px 40px 56px;
+	padding: 44px 40px 56px;
 }
 
 /* ---------- Rail ---------- */
@@ -44,8 +44,6 @@ body {
 	padding: 14px 10px;
 	border-right: 1px solid var(--cpx-line);
 	background: var(--cpx-panel);
-	-webkit-backdrop-filter: blur(14px);
-	backdrop-filter: blur(14px);
 }
 .cpx-rail-logo {
 	display: flex;
@@ -83,9 +81,9 @@ body {
 	width: 100%;
 	padding: 10px 4px 8px;
 	border: 1px solid transparent;
-	border-radius: 14px;
+	border-radius: 6px;
 	background: none;
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 	font: inherit;
 	text-decoration: none;
 	cursor: pointer;
@@ -96,8 +94,17 @@ body {
 	background: rgba(255, 255, 255, 0.05);
 }
 .cpx-rail-item.active {
-	color: var(--cpx-accent-300);
+	color: var(--cpx-300);
 	background: var(--cpx-accent-soft);
+}
+/* Petite barre à gauche de l'entrée active, comme la barre latérale du panel (couleur de saison) */
+.cpx-rail-item.active::before {
+	content: '';
+	position: absolute;
+	inset: 8px auto 8px 0;
+	width: 2px;
+	border-radius: 999px;
+	background: rgb(var(--cpx-season-400));
 }
 .cpx-rail-icon {
 	width: 22px;
@@ -189,7 +196,7 @@ body {
 	height: var(--cpx-top-h);
 	padding: 0 40px;
 	border-bottom: 1px solid var(--cpx-line);
-	background: var(--cpx-page);
+	background: var(--cpx-panel);
 }
 .cpx-crumbs {
 	display: flex;
@@ -208,7 +215,7 @@ body {
 	white-space: nowrap;
 }
 .cpx-crumbs a {
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 	text-decoration: none;
 	font-weight: 500;
 }
@@ -246,7 +253,7 @@ body {
 .cpx-search-pill:hover {
 	border-color: var(--cpx-accent-line);
 	background: rgba(255, 255, 255, 0.07);
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 }
 .cpx-search-pill .text {
 	flex: 1;
@@ -295,9 +302,11 @@ body {
 }
 .cpx-toc-title {
 	margin: 0 0 12px;
-	color: var(--vp-c-text-3);
-	font-size: 13px;
-	font-weight: 500;
+	color: #6b7280;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
 }
 .cpx-toc ul {
 	margin: 0;
@@ -310,7 +319,7 @@ body {
 	margin-left: -1px;
 	padding: 5px 0 5px 14px;
 	border-left: 1px solid transparent;
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 	text-decoration: none;
 	transition: color 0.15s ease, border-color 0.15s ease;
 }
@@ -318,85 +327,84 @@ body {
 	color: #fff;
 }
 .cpx-toc a.active {
-	border-left-color: var(--cpx-accent);
-	color: #fff;
+	border-left-color: rgb(var(--cpx-season-400));
+	color: var(--cpx-300);
 }
 
 /* En-tête d'article */
 .cpx-article-head {
-	margin: 36px 0 30px;
+	margin: 6px 0 28px;
 }
 .cpx-article-title {
 	margin: 0;
-	font-family: var(--cpx-font-display);
-	font-size: 54px;
-	font-weight: 800;
-	font-stretch: 85%;
-	line-height: 1;
-	letter-spacing: -0.015em;
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.025em;
 	color: #fff;
 }
 .cpx-article-facts {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px 10px;
-	margin: 14px 0 0;
-	color: var(--vp-c-text-2);
-	font-size: 15px;
+	margin: 6px 0 0;
+	color: #9ca3af;
+	font-size: 15.5px;
 }
 .cpx-article-facts .sep {
 	color: var(--vp-c-text-3);
 }
-/* Premier paragraphe : chapeau de l'article */
+/* Introduction avant la première section : texte normal, un peu plus clair */
 .cpx-doc > div > p:first-child {
 	margin-top: 0;
-	font-size: 19px;
-	line-height: 1.6;
-	color: #e8eaee;
+	color: #e5e7eb;
 }
 
-/* ---------- Accueil ---------- */
+/* ---------- Accueil (cartes du panel) ---------- */
 .cpx-home-hero {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
-	gap: 40px;
-	padding: 36px 0 44px;
-	border-bottom: 1px solid var(--cpx-line-strong);
+	gap: 32px;
+	padding: 28px 32px;
+	border: 1px solid var(--cpx-line);
+	border-radius: 8px;
+	background: var(--cpx-card);
+	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 .cpx-home-kicker {
-	margin: 0 0 6px;
-	color: var(--cpx-accent-300);
-	font-size: 16px;
-	font-weight: 500;
+	margin: 0 0 4px;
+	color: var(--cpx-400);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
 }
 .cpx-home-title {
 	margin: 0;
-	font-family: var(--cpx-font-display);
-	font-size: 104px;
-	font-weight: 800;
-	font-stretch: 78%;
-	line-height: 0.92;
-	letter-spacing: -0.02em;
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.025em;
 	color: #fff;
 }
 .cpx-home-tagline {
-	max-width: 560px;
-	margin: 18px 0 0;
-	font-size: 20px;
-	line-height: 1.5;
-	color: #c9ced6;
+	max-width: 620px;
+	margin: 8px 0 0;
+	font-size: 16px;
+	line-height: 1.6;
+	color: #9ca3af;
 }
 .cpx-home-actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 14px 26px;
-	margin-top: 30px;
+	gap: 12px 22px;
+	margin-top: 22px;
 }
 .cpx-home-logo {
-	width: 210px;
-	height: 210px;
+	width: 150px;
+	height: 150px;
 	object-fit: contain;
 }
 .cpx-banner {
@@ -404,88 +412,95 @@ body {
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 6px;
-	margin: 0;
-	padding: 16px 0;
-	border-bottom: 1px solid var(--cpx-line-strong);
-	color: var(--vp-c-text-1);
-	font-size: 15.5px;
+	margin: 14px 0 0;
+	padding: 12px 16px;
+	border: 1px solid rgba(228, 142, 41, 0.28);
+	border-radius: 6px;
+	background: rgba(228, 142, 41, 0.08);
+	color: #e5e7eb;
+	font-size: 14.5px;
 }
 .cpx-banner svg {
-	color: var(--cpx-accent-300);
+	color: var(--cpx-400);
 }
 .cpx-banner a {
-	color: var(--cpx-accent-300);
+	color: var(--cpx-300);
 	font-weight: 600;
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
 .cpx-home-jobs-block {
-	margin-top: 48px;
+	margin-top: 20px;
+	border: 1px solid var(--cpx-line);
+	border-radius: 8px;
+	background: var(--cpx-card);
+	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 .cpx-home-row-head {
 	display: flex;
-	align-items: baseline;
+	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
-	margin-bottom: 20px;
+	padding: 14px 20px;
+	border-bottom: 1px solid var(--cpx-line);
+	border-radius: 8px 8px 0 0;
+	background: rgba(0, 0, 0, 0.2);
 }
 .cpx-home-h2 {
 	margin: 0;
-	font-family: var(--cpx-font-display);
-	font-size: 30px;
-	font-weight: 700;
-	font-stretch: 92%;
+	font-size: 18px;
+	font-weight: 600;
 	color: #fff;
 }
 .cpx-home-jobs {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-	gap: 24px 18px;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 14px;
+	padding: 20px;
 }
 .cpx-home-job {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	overflow: hidden;
+	border: 1px solid var(--cpx-line);
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.2);
 	color: #fff;
 	text-decoration: none;
+	transition: border-color 0.15s ease;
+}
+.cpx-home-job:hover {
+	border-color: rgba(228, 142, 41, 0.4);
 }
 .cpx-home-job-media {
 	display: block;
 	aspect-ratio: 16 / 9;
-	border-radius: 8px;
-	background-color: var(--cpx-card);
+	border-bottom: 1px solid var(--cpx-line);
+	background-color: rgba(0, 0, 0, 0.25);
 	background-size: cover;
 	background-position: center;
-	transition: filter 0.2s ease;
 }
 .cpx-home-job-media.is-empty {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: rgba(255, 255, 255, 0.16);
+	color: rgba(255, 255, 255, 0.12);
 }
 .cpx-home-job-media.is-empty svg {
-	width: 44px;
-	height: 44px;
-}
-.cpx-home-job:hover .cpx-home-job-media {
-	filter: brightness(1.15);
+	width: 40px;
+	height: 40px;
 }
 .cpx-home-job-title {
-	font-family: var(--cpx-font-display);
-	font-size: 17px;
+	padding: 10px 12px 12px;
+	font-size: 14.5px;
 	font-weight: 600;
-	transition: color 0.15s ease;
 }
-.cpx-home-job:hover .cpx-home-job-title {
-	color: var(--cpx-accent-300);
+.is-home .cpx-doc {
+	max-width: none;
+	margin-top: 8px;
 }
 .cpx-doc {
 	margin-top: 0;
-}
-.is-home .cpx-doc {
-	max-width: 1000px;
-	margin-top: 40px;
 }
 
 /* ---------- Boutons ---------- */
@@ -493,22 +508,21 @@ body {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	height: 46px;
-	padding: 0 22px;
+	height: 40px;
+	padding: 0 16px;
 	border: 1px solid transparent;
-	border-radius: 12px;
+	border-radius: 8px;
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 500;
 	text-decoration: none;
 	transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
-.cpx-btn:hover {
-	transform: translateY(-1px);
-}
+
 .cpx-btn.is-brand {
-	border-color: rgba(240, 196, 133, 0.45);
+	border-color: rgba(234, 168, 83, 0.3);
 	background: var(--cpx-500);
-	color: #16100a;
+	color: #fff;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 .cpx-btn.is-brand:hover {
 	background: var(--cpx-400);
@@ -549,11 +563,11 @@ body {
 	flex-direction: column;
 	gap: 4px;
 	padding: 16px 20px;
-	border: 1px solid var(--cpx-line-strong);
-	border-radius: 14px;
-	background: var(--cpx-panel);
+	border: 1px solid var(--cpx-line);
+	border-radius: 8px;
+	background: var(--cpx-card);
 	text-decoration: none;
-	transition: border-color 0.2s ease;
+	transition: border-color 0.15s ease;
 }
 .cpx-pager-link.next {
 	align-items: flex-end;
@@ -585,7 +599,7 @@ body {
 	margin: 2px 0;
 }
 .cpx-footer a {
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 }
 .cpx-footer a:hover {
 	color: var(--cpx-accent-300);
@@ -603,7 +617,7 @@ body {
 }
 .cpx-notfound p {
 	margin-bottom: 26px;
-	color: var(--vp-c-text-2);
+	color: #9ca3af;
 }
 
 /* ---------- Noël (décembre) ---------- */
@@ -700,37 +714,33 @@ body {
 		display: none;
 	}
 	.cpx-page {
-		padding: 18px 16px 40px;
+		padding: 34px 14px 40px;
 	}
 	.cpx-article-title {
-		font-size: 38px;
-	}
-	.cpx-doc > div > p:first-child {
-		font-size: 17.5px;
-	}
-	.vp-doc h2 {
-		margin-top: 48px;
 		font-size: 25px;
+	}
+	.vp-doc .cpx-section-head,
+	.vp-doc .cpx-section-body {
+		padding-left: 14px;
+		padding-right: 14px;
 	}
 	.cpx-home-hero {
 		grid-template-columns: 1fr;
-		gap: 20px;
-		padding: 18px 0 30px;
+		gap: 14px;
+		padding: 20px 18px;
 	}
 	.cpx-home-logo {
 		order: -1;
-		width: 110px;
-		height: 110px;
+		width: 84px;
+		height: 84px;
 	}
 	.cpx-home-title {
-		font-size: 64px;
-	}
-	.cpx-home-tagline {
-		font-size: 18px;
+		font-size: 28px;
 	}
 	.cpx-home-jobs {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 18px 12px;
+		gap: 10px;
+		padding: 14px;
 	}
 	.cpx-pager {
 		grid-template-columns: 1fr;

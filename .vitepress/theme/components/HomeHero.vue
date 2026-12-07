@@ -53,8 +53,6 @@ onMounted(() => {
 				<CpxSnowCap class="cpx-xmas-snow" :height="14" />
 				<CpxChristmasOrnaments class="cpx-xmas-ornaments" :count="3" :size="38" />
 			</ClientOnly>
-			<span class="cpx-corner tl" aria-hidden="true" />
-			<span class="cpx-corner br" aria-hidden="true" />
 			<div class="cpx-home-hero-text">
 				<p v-if="hero.text" class="cpx-eyebrow">{{ hero.text }}</p>
 				<h1 class="cpx-home-title">{{ hero.name }}</h1>
@@ -67,7 +65,6 @@ onMounted(() => {
 				</div>
 			</div>
 			<div class="cpx-home-emblem" aria-hidden="true">
-				<span class="cpx-home-ring" />
 				<img :src="withBase(christmas ? '/logo-noel.png' : '/logo.png')" alt="" width="240" height="240" />
 			</div>
 		</div>

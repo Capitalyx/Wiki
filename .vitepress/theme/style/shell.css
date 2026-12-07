@@ -43,9 +43,7 @@ body {
 	width: var(--cpx-rail-w);
 	padding: 14px 10px;
 	border-right: 1px solid var(--cpx-line);
-	background:
-		linear-gradient(180deg, rgb(var(--cpx-season-500) / 0.08), transparent 30%),
-		var(--cpx-glass-strong);
+	background: var(--cpx-panel);
 	-webkit-backdrop-filter: blur(14px);
 	backdrop-filter: blur(14px);
 }
@@ -57,7 +55,6 @@ body {
 	height: 60px;
 	margin-bottom: 18px;
 	border-radius: 16px;
-	background: radial-gradient(circle at 50% 40%, rgb(var(--cpx-season-500) / 0.22), transparent 70%);
 	transition: transform 0.2s ease;
 }
 .cpx-rail-logo:hover {
@@ -67,7 +64,6 @@ body {
 	width: 48px;
 	height: 48px;
 	object-fit: contain;
-	filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
 }
 .cpx-rail-items {
 	display: flex;
@@ -101,21 +97,7 @@ body {
 }
 .cpx-rail-item.active {
 	color: var(--cpx-accent-300);
-	border-color: var(--cpx-accent-line);
-	background: linear-gradient(160deg, rgb(var(--cpx-season-500) / 0.22), rgb(var(--cpx-season-500) / 0.06));
-	box-shadow: 0 0 22px -8px rgb(var(--cpx-season-500) / 0.7);
-}
-.cpx-rail-item.active::before {
-	content: '';
-	position: absolute;
-	left: -11px;
-	top: 50%;
-	width: 4px;
-	height: 26px;
-	margin-top: -13px;
-	border-radius: 0 3px 3px 0;
-	background: var(--cpx-accent);
-	box-shadow: 0 0 12px rgb(var(--cpx-season-500) / 0.8);
+	background: var(--cpx-accent-soft);
 }
 .cpx-rail-icon {
 	width: 22px;
@@ -184,7 +166,6 @@ body {
 	width: 26px;
 	font-size: 11px;
 	font-weight: 800;
-	letter-spacing: 0.08em;
 	color: var(--vp-c-text-3);
 }
 
@@ -202,9 +183,7 @@ body {
 	height: var(--cpx-top-h);
 	padding: 0 40px;
 	border-bottom: 1px solid var(--cpx-line);
-	background: var(--cpx-glass-strong);
-	-webkit-backdrop-filter: blur(14px);
-	backdrop-filter: blur(14px);
+	background: var(--cpx-page);
 }
 .cpx-crumbs {
 	display: flex;
@@ -238,10 +217,7 @@ body {
 	text-overflow: ellipsis;
 }
 .cpx-crumbs li:first-child a {
-	font-size: 12px;
-	font-weight: 800;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
+	font-weight: 700;
 	color: var(--cpx-accent);
 }
 .cpx-search-pill {
@@ -280,28 +256,6 @@ body {
 	color: var(--vp-c-text-3);
 }
 
-/* ---------- Coins en équerre (cadres de l'interface du jeu) ---------- */
-.cpx-corner {
-	position: absolute;
-	z-index: 2;
-	width: 20px;
-	height: 20px;
-	border: 0 solid var(--cpx-accent-strong);
-	pointer-events: none;
-}
-.cpx-corner.tl {
-	top: 10px;
-	left: 10px;
-	border-top-width: 2px;
-	border-left-width: 2px;
-}
-.cpx-corner.br {
-	right: 10px;
-	bottom: 10px;
-	border-right-width: 2px;
-	border-bottom-width: 2px;
-}
-
 /* ---------- Fiche d'en-tête des pages ---------- */
 .cpx-hero-card {
 	position: relative;
@@ -310,12 +264,8 @@ body {
 	min-height: 210px;
 	padding: 34px 36px 30px;
 	border: 1px solid var(--cpx-line-strong);
-	border-top-color: var(--cpx-accent-line);
-	border-radius: 18px;
-	background:
-		radial-gradient(600px 260px at 0% 0%, rgb(var(--cpx-season-500) / 0.16), transparent 70%),
-		repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 12px),
-		var(--cpx-panel);
+	border-radius: 16px;
+	background: var(--cpx-panel);
 	overflow: hidden;
 	isolation: isolate;
 	box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.9);
@@ -345,7 +295,7 @@ body {
 	z-index: -1;
 	width: 300px;
 	height: 300px;
-	color: rgba(255, 255, 255, 0.035);
+	color: rgba(255, 255, 255, 0.03);
 }
 .cpx-hero-card-pattern svg {
 	width: 100%;
@@ -364,11 +314,9 @@ body {
 	flex-shrink: 0;
 	width: 76px;
 	height: 76px;
-	border: 1px solid var(--cpx-accent-line);
-	border-radius: 20px;
-	background: linear-gradient(160deg, rgb(var(--cpx-season-500) / 0.3), rgba(0, 0, 0, 0.6));
+	border-radius: 18px;
+	background: var(--cpx-accent-soft);
 	color: var(--cpx-accent-300);
-	box-shadow: 0 0 30px -8px rgb(var(--cpx-season-500) / 0.6);
 }
 .cpx-hero-card-emblem svg {
 	width: 38px;
@@ -380,12 +328,10 @@ body {
 }
 .cpx-hero-card-title {
 	margin: 4px 0 0;
-	font-size: 42px;
-	font-weight: 800;
-	line-height: 1.05;
-	letter-spacing: -0.01em;
+	font-size: 40px;
+	font-weight: 700;
+	line-height: 1.1;
 	color: #fff;
-	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
 }
 .cpx-hero-card-desc {
 	max-width: 640px;
@@ -408,23 +354,19 @@ body {
 	padding: 12px 14px;
 	border: 1px solid var(--cpx-line-strong);
 	border-radius: 12px;
-	background: rgba(0, 0, 0, 0.45);
-	-webkit-backdrop-filter: blur(8px);
-	backdrop-filter: blur(8px);
+	background: rgba(0, 0, 0, 0.5);
 }
 .cpx-stat-chip dt {
-	font-size: 10.5px;
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-size: 13px;
+	font-weight: 500;
 	color: var(--vp-c-text-3);
 }
 .cpx-stat-chip dd {
 	margin: 0;
 	font-size: 22px;
-	font-weight: 800;
+	font-weight: 700;
 	font-variant-numeric: tabular-nums;
-	color: var(--cpx-accent-300);
+	color: #fff;
 }
 
 /* ---------- Bande des pages de la rubrique ---------- */
@@ -501,9 +443,7 @@ body {
 	overflow-x: auto;
 	border: 1px solid var(--cpx-line);
 	border-radius: 12px;
-	background: var(--cpx-glass-strong);
-	-webkit-backdrop-filter: blur(12px);
-	backdrop-filter: blur(12px);
+	background: var(--cpx-panel);
 	scrollbar-width: none;
 }
 .cpx-tabs-inner::-webkit-scrollbar {
@@ -525,9 +465,8 @@ body {
 	background: rgba(255, 255, 255, 0.05);
 }
 .cpx-tab.active {
-	color: #16100a;
-	background: var(--cpx-500);
-	box-shadow: 0 0 16px -4px rgba(228, 142, 41, 0.7);
+	color: #fff;
+	background: rgba(255, 255, 255, 0.1);
 }
 
 /* ---------- Contenu : intro libre, sections en cartes ---------- */
@@ -545,8 +484,7 @@ body {
 	padding: 26px 30px 24px;
 	border: 1px solid var(--cpx-line);
 	border-radius: 16px;
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01)), var(--cpx-glass);
-	box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.9);
+	background: var(--cpx-panel);
 	scroll-margin-top: 130px;
 }
 .vp-doc .cpx-section > h2:first-child {
@@ -588,7 +526,6 @@ body {
 	border-color: rgba(240, 196, 133, 0.45);
 	background: var(--cpx-500);
 	color: #16100a;
-	box-shadow: 0 10px 26px -10px rgba(228, 142, 41, 0.8);
 }
 .cpx-btn.is-brand:hover {
 	background: var(--cpx-400);
@@ -612,27 +549,18 @@ body {
 	gap: 24px;
 	padding: 52px 48px;
 	border: 1px solid var(--cpx-line-strong);
-	border-top-color: var(--cpx-accent-line);
-	border-radius: 22px;
-	background:
-		radial-gradient(700px 380px at 85% 50%, rgb(var(--cpx-season-500) / 0.2), transparent 70%),
-		radial-gradient(500px 300px at 0% 0%, rgba(185, 50, 53, 0.12), transparent 70%),
-		repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 12px),
-		var(--cpx-panel);
+	border-radius: 20px;
+	background: var(--cpx-panel);
 	overflow: hidden;
 	isolation: isolate;
 	box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.95);
 }
 .cpx-home-title {
 	margin: 8px 0 0;
-	font-size: 64px;
-	font-weight: 800;
-	line-height: 1;
-	letter-spacing: -0.01em;
-	background: linear-gradient(180deg, #fff 30%, var(--cpx-300));
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+	font-size: 56px;
+	font-weight: 700;
+	line-height: 1.05;
+	color: #fff;
 }
 .cpx-home-tagline {
 	max-width: 560px;
@@ -659,24 +587,6 @@ body {
 	height: 230px;
 	object-fit: contain;
 	filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.7));
-}
-.cpx-home-ring {
-	position: absolute;
-	width: 270px;
-	height: 270px;
-	border: 1px dashed rgb(var(--cpx-season-500) / 0.35);
-	border-radius: 50%;
-	animation: cpx-spin 60s linear infinite;
-}
-@keyframes cpx-spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.cpx-home-ring {
-		animation: none;
-	}
 }
 .cpx-banner {
 	display: flex;
@@ -713,11 +623,9 @@ body {
 }
 .cpx-panel-title {
 	margin: 0;
-	font-size: 13px;
-	font-weight: 800;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--vp-c-text-2);
+	font-size: 20px;
+	font-weight: 700;
+	color: #fff;
 }
 .cpx-home-row-more {
 	display: inline-flex;
@@ -745,9 +653,7 @@ body {
 	padding: 14px;
 	border: 1px solid var(--cpx-line-strong);
 	border-radius: 14px;
-	background:
-		radial-gradient(200px 120px at 100% 0%, var(--cpx-season-glow), transparent 70%),
-		var(--cpx-glass);
+	background: var(--cpx-card);
 	color: #fff;
 	text-decoration: none;
 	overflow: hidden;
@@ -757,7 +663,7 @@ body {
 .cpx-home-job:hover {
 	border-color: var(--cpx-accent-line);
 	transform: translateY(-3px);
-	box-shadow: 0 16px 30px -14px rgb(var(--cpx-season-500) / 0.45);
+	box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.9);
 }
 .cpx-home-job-media {
 	position: absolute;
@@ -784,9 +690,8 @@ body {
 	justify-content: center;
 	width: 38px;
 	height: 38px;
-	border: 1px solid var(--cpx-accent-line);
 	border-radius: 10px;
-	background: rgba(0, 0, 0, 0.5);
+	background: rgba(0, 0, 0, 0.55);
 	color: var(--cpx-accent-300);
 }
 .cpx-home-job-icon svg {
@@ -795,9 +700,8 @@ body {
 }
 .cpx-home-job-title {
 	font-size: 15px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1.25;
-	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
 }
 .is-home .cpx-doc {
 	margin-top: 34px;
@@ -817,9 +721,9 @@ body {
 	padding: 16px 20px;
 	border: 1px solid var(--cpx-line-strong);
 	border-radius: 14px;
-	background: var(--cpx-glass);
+	background: var(--cpx-panel);
 	text-decoration: none;
-	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	transition: border-color 0.2s ease;
 }
 .cpx-pager-link.next {
 	align-items: flex-end;
@@ -827,16 +731,12 @@ body {
 }
 .cpx-pager-link:hover {
 	border-color: var(--cpx-accent-line);
-	box-shadow: 0 0 24px -10px rgb(var(--cpx-season-500) / 0.7);
 }
 .cpx-pager-link .dir {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	font-size: 13px;
 	color: var(--vp-c-text-3);
 }
 .cpx-pager-link .title {
@@ -868,7 +768,7 @@ body {
 .cpx-notfound h1 {
 	margin: 8px 0 10px;
 	font-size: 40px;
-	font-weight: 800;
+	font-weight: 700;
 	color: #fff;
 }
 .cpx-notfound p {
@@ -899,10 +799,6 @@ body {
 	right: 28px;
 	z-index: 2;
 }
-:root[data-season='christmas'] .cpx-hero-card,
-:root[data-season='christmas'] .cpx-home-hero {
-	border-top-color: rgba(224, 242, 254, 0.35);
-}
 /* Guirlande sous la barre : on décale les onglets collés pour qu'ils ne passent pas dessous */
 :root[data-season='christmas'] .cpx-tabs {
 	top: calc(var(--cpx-top-h) + 22px);
@@ -923,10 +819,6 @@ body {
 	.cpx-home-emblem img {
 		width: 170px;
 		height: 170px;
-	}
-	.cpx-home-ring {
-		width: 200px;
-		height: 200px;
 	}
 }
 
@@ -964,10 +856,7 @@ body {
 		padding: 6px 2px;
 		border-radius: 10px;
 	}
-	.cpx-rail-item.active::before {
-		display: none;
-	}
-	.cpx-rail-label {
+		.cpx-rail-label {
 		font-size: 10px;
 	}
 	.cpx-rail-bottom {
@@ -1090,8 +979,7 @@ body {
 }
 .VPLocalSearchBox .shell {
 	border: 1px solid var(--cpx-line-strong);
-	border-top-color: var(--cpx-accent-line);
-	border-radius: 18px !important;
+	border-radius: 16px !important;
 	background: var(--cpx-panel) !important;
 	box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.95) !important;
 }
@@ -1110,7 +998,6 @@ body {
 }
 .VPLocalSearchBox .result.selected {
 	border-color: var(--cpx-accent-line) !important;
-	box-shadow: 0 0 20px -8px rgb(var(--cpx-season-500) / 0.7);
 }
 .VPLocalSearchBox .titles .title.main,
 .VPLocalSearchBox .result.selected .titles {

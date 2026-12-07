@@ -84,8 +84,6 @@ function jobIconFor(link: string) {
 		<div v-else class="cpx-hero-card-pattern" aria-hidden="true">
 			<JobIcon v-if="visual" :name="visual.icon" />
 		</div>
-		<span class="cpx-corner tl" aria-hidden="true" />
-		<span class="cpx-corner br" aria-hidden="true" />
 
 		<div class="cpx-hero-card-body">
 			<span class="cpx-hero-card-emblem" aria-hidden="true">

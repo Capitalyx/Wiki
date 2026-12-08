@@ -1,24 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9ca4"/><stop offset="1" stop-color="#55575e"/></linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#c98a10"/></linearGradient>
-    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9783a"/><stop offset="1" stop-color="#7a4a1e"/></linearGradient>
-    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="0.5" stop-color="#b4bcc7"/><stop offset="1" stop-color="#6f7a88"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd773"/><stop offset="0.45" stop-color="#e89830"/></linearGradient>
   </defs>
-  <ellipse cx="128" cy="214" rx="100" ry="10" fill="#000" opacity="0.22"/>
-  <!-- Roche -->
-  <path d="M32 208l18-62 44-30 56 4 40 32 18 56z" fill="url(#rock)" stroke="#2f3036" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M94 116l10 46 46-32M104 162l-30 46M104 162l70 46" stroke="#2f3036" stroke-width="2" fill="none" opacity="0.45"/>
-  <!-- Pépites -->
-  <g fill="url(#gold)" stroke="#8a5c00" stroke-width="2" stroke-linejoin="round">
-    <path d="M70 168l12-8 10 6-4 12-14 2z"/><path d="M124 178l14-6 8 10-8 10-12-2z"/><path d="M150 142l10-4 6 8-6 8-10-2z"/><path d="M104 136l8-2 4 6-6 6-6-4z"/>
+  <path d="M128.0 6.0 L234.0 60.0 L234.0 192.0 L128.0 250.0 L22.0 192.0 L22.0 60.0Z" fill="#f2b23c"/>
+  <path d="M128.0 12.7 L228.0 63.7 L228.0 188.4 L128.0 243.2 L28.0 188.4 L28.0 63.7Z" fill="#1c2018"/>
+  <clipPath id="field"><path d="M128.0 26.2 L216.0 71.0 L216.0 181.3 L128.0 229.5 L40.0 181.3 L40.0 71.0Z"/></clipPath>
+  <g clip-path="url(#field)">
+    <rect width="256" height="256" fill="url(#sky)"/>
+    <path d="M30 118 V92 h16 V70 h12 v-8 h10 v8 h8 V84 h14 V56 h8 V40 l6 -16 6 16 v16 h10 V78 h12 V60 h18 v24 h12 V70 h16 v22 h12 V118 Z" fill="#1c2018" opacity="0.55"/>
+    <path d="M0 150 L256 120 V256 H0Z" fill="#c62d28"/>
+    <path d="M0 214 L256 196 V256 H0Z" fill="#86201e"/>
   </g>
-  <path d="M52 152l36-26" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
-  <!-- Pioche -->
-  <g transform="rotate(32 128 128)">
-    <rect x="121" y="56" width="14" height="170" rx="7" fill="url(#wood)" stroke="#4a2a0e" stroke-width="3"/>
-    <path d="M44 74q84-52 168 0l-8 12q-76-38-152 0z" fill="url(#chrome)" stroke="#3d4550" stroke-width="3" stroke-linejoin="round"/>
-    <rect x="117" y="54" width="22" height="24" rx="4" fill="#5a616b" stroke="#2b3038" stroke-width="2.5"/>
-    <path d="M62 70q66-34 132 0" stroke="#fff" stroke-width="3" fill="none" opacity="0.55"/>
+  <path d="M128.0 26.2 L216.0 71.0 L216.0 181.3 L128.0 229.5 L40.0 181.3 L40.0 71.0Z" fill="none" stroke="#1c2018" stroke-width="3"/>
+  <clipPath id="c1"><path d="M30 200 L54 146 L92 128 L128 104 L176 122 L214 150 L230 200Z"/></clipPath>
+  <path d="M30 200 L54 146 L92 128 L128 104 L176 122 L214 150 L230 200Z" fill="#7a6a5c"/>
+  <g clip-path="url(#c1)"><path d="M128 104 L176 122 L214 150 L230 200 H140Z" fill="#4e4339"/><path d="M54 146 L92 128 L128 104 L118 124 L66 150Z" fill="#9c8a78"/></g>
+  <path d="M30 200 L54 146 L92 128 L128 104 L176 122 L214 150 L230 200Z" fill="none" stroke="#1c2018" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M70 170 L77.0 157.4 H91.0 L98 170 L91.0 182.6 H77.0Z" fill="#f2b23c" stroke="#1c2018" stroke-width="4" stroke-linejoin="round"/><path d="M77.0 164.4 L84 161.6 L86.8 168.6Z" fill="#ffd773"/>
+  <path d="M138 156 L144.0 145.2 H156.0 L162 156 L156.0 166.8 H144.0Z" fill="#f2b23c" stroke="#1c2018" stroke-width="4" stroke-linejoin="round"/><path d="M144.0 151.2 L150 148.8 L152.4 154.8Z" fill="#ffd773"/>
+  <path d="M175 182 L180.5 172.1 H191.5 L197 182 L191.5 191.9 H180.5Z" fill="#f2b23c" stroke="#1c2018" stroke-width="4" stroke-linejoin="round"/><path d="M180.5 177.6 L186 175.4 L188.2 180.9Z" fill="#ffd773"/>
+  <path d="M109 188 L113.5 179.9 H122.5 L127 188 L122.5 196.1 H113.5Z" fill="#f2b23c" stroke="#1c2018" stroke-width="4" stroke-linejoin="round"/><path d="M113.5 184.4 L118 182.6 L119.8 187.1Z" fill="#ffd773"/>
+  <g transform="rotate(30 128 110)">
+  <clipPath id="c2"><path d="M121 70 H135 V200 H121Z"/></clipPath>
+  <path d="M121 70 H135 V200 H121Z" fill="#a8642a"/>
+  <g clip-path="url(#c2)"><path d="M128 0 H256 V256 H128Z" fill="#6e3d17"/></g>
+  <path d="M121 70 H135 V200 H121Z" fill="none" stroke="#1c2018" stroke-width="7" stroke-linejoin="round"/>
+  <clipPath id="c3"><path d="M58 92 Q128 40 198 92 L190 102 Q128 66 66 102Z"/></clipPath>
+  <path d="M58 92 Q128 40 198 92 L190 102 Q128 66 66 102Z" fill="#f8e8c0"/>
+  <g clip-path="url(#c3)"><path d="M0 84 H256 V256 H0Z" fill="#d8bf8a"/></g>
+  <path d="M58 92 Q128 40 198 92 L190 102 Q128 66 66 102Z" fill="none" stroke="#1c2018" stroke-width="7" stroke-linejoin="round"/>
+  <clipPath id="c4"><path d="M114 56 H142 V90 H114Z"/></clipPath>
+  <path d="M114 56 H142 V90 H114Z" fill="#7a6a5c"/>
+  <g clip-path="url(#c4)"><path d="M128 0 H256 V256 H128Z" fill="#4e4339"/></g>
+  <path d="M114 56 H142 V90 H114Z" fill="none" stroke="#1c2018" stroke-width="6" stroke-linejoin="round"/>
   </g>
 </svg>

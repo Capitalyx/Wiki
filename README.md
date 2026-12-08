@@ -157,10 +157,12 @@ sa propre remise à zéro).
   tableaux comme `.data-table`, sommaire en marge droite au-delà de 1320 px (`OnThisPage.vue`), pager
   précédent/suivant dans la rubrique. Pas d'ornements « HUD » (néons, coins, grille, capitales espacées).
 - **Icônes des métiers** (`docs/public/job-icons/<icône>.svg`, composant `JobIcon.vue`) : petits dessins SVG
-  faits main (`viewBox 0 0 256 256`, dégradés de volume, contour foncé de la même teinte, reflets blancs, ombre
-  au sol), même style que les icônes d'objets de l'inventaire du jeu. Affichées en grand sur les cartes de
-  métiers et les tuiles de l'accueil (pas de photo), et devant le titre des pages métier.
-  Un nouveau métier = un SVG de plus + son nom dans `JOB_ICONS` et `lib/jobs.ts`.
+  dans le style du logo (`viewBox 0 0 256 256`) : écusson hexagonal (liseré doré, bande noire, ciel orange avec
+  silhouette de ville, sol rouge) et objet en aplats (une ombre, un reflet) cerné de noir, couleurs du logo
+  uniquement (doré, crème, rouge, vert, noir). Générées par `python3 scripts/job-icons.py` : ne pas éditer les
+  SVG à la main. Affichées en grand sur les cartes de métiers et les tuiles de l'accueil (pas de photo), et
+  devant le titre des pages métier. Un nouveau métier = un dessin de plus dans le script + son nom dans
+  `JOB_ICONS` et `lib/jobs.ts`.
 - **Accueil** (`HomeHero.vue`) : titre de une avec le logo (`cpxHero` : name, text, tagline, actions), annonce
   (`banner`) sur une ligne, métiers avec leur icône, puis le contenu du `index.md`.
 - **Mode Noël** (design system : `useSeason`, `CpxSeasonEffects`), automatique en décembre (`<html data-season="christmas">`),

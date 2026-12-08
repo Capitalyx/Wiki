@@ -1,6 +1,6 @@
 <script lang="ts">
-// Icônes dessinées des métiers (SVG dans public/job-icons/<nom>.svg, même style que les icônes d'objets de
-// l'inventaire du jeu : dégradés, contour foncé, reflets, ombre au sol).
+// Icônes des métiers (SVG dans public/job-icons/<nom>.svg, générées par scripts/job-icons.py) dans le style du
+// logo : écusson hexagonal doré/noir, ciel orange et ville, sol rouge, objet en aplats cerné de noir.
 export const JOB_ICONS = {
 	bus: 'Bus',
 	taxi: 'Taxi',

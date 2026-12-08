@@ -1,6 +1,6 @@
 <script lang="ts">
-// Icônes des métiers (SVG dans public/job-icons/<nom>.svg, générées par scripts/job-icons.py) dans le style du
-// logo : écusson hexagonal doré/noir, ciel orange et ville, sol rouge, objet en aplats cerné de noir.
+// Icônes des métiers (SVG dans public/job-icons/<nom>.svg, générées par scripts/job-icons.mjs) : écusson
+// hexagonal du logo (noir, liseré doré) + pictogramme Lucide en trait doré.
 export const JOB_ICONS = {
 	bus: 'Bus',
 	taxi: 'Taxi',
@@ -24,8 +24,8 @@ import { computed } from 'vue';
 import { withBase } from 'vitepress';
 
 // Version dans l'URL : les SVG gardent leur nom et Cloudflare les met en cache 4 h, à changer à chaque
-// régénération des icônes (scripts/job-icons.py).
-const ICONS_VERSION = '2026-12-08b';
+// régénération des icônes (scripts/job-icons.mjs).
+const ICONS_VERSION = '2026-12-08c';
 
 const props = defineProps<{ name: string }>();
 const src = computed(() =>

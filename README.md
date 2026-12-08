@@ -159,8 +159,9 @@ sa propre remise à zéro).
 - **Icônes des métiers** (`docs/public/job-icons/<icône>.svg`, composant `JobIcon.vue`) : petits dessins SVG
   dans le style du logo (`viewBox 0 0 256 256`) : écusson hexagonal (liseré doré, bande noire, ciel orange avec
   silhouette de ville, sol rouge) et objet en aplats (une ombre, un reflet) cerné de noir, couleurs du logo
-  uniquement (doré, crème, rouge, vert, noir). Générées par `python3 scripts/job-icons.py` : ne pas éditer les
-  SVG à la main ; après une régénération, changer `ICONS_VERSION` dans `JobIcon.vue` (les SVG gardent leur nom
+  uniquement (doré, crème, rouge, vert, noir). Générées par `python3 scripts/job-icons.py build` : ne pas éditer les
+  SVG à la main. Chaque objet est mis à l'échelle dans la même zone sûre et posé sur la même ligne de sol, d'après
+  ses mesures dans `scripts/job-icons.bboxes.json` (à refaire avec `measure` dans un navigateur si un dessin change) ; après une régénération, changer `ICONS_VERSION` dans `JobIcon.vue` (les SVG gardent leur nom
   et sont mis en cache 4 h par Cloudflare). Affichées en grand sur les cartes de métiers et les tuiles de l'accueil (pas de photo), et
   devant le titre des pages métier. Un nouveau métier = un dessin de plus dans le script + son nom dans
   `JOB_ICONS` et `lib/jobs.ts`.

@@ -25,7 +25,7 @@ import { withBase } from 'vitepress';
 
 // Version dans l'URL : les SVG gardent leur nom et Cloudflare les met en cache 4 h, à changer à chaque
 // régénération des icônes (scripts/job-icons.py).
-const ICONS_VERSION = '2026-12-08';
+const ICONS_VERSION = '2026-12-08b';
 
 const props = defineProps<{ name: string }>();
 const src = computed(() =>

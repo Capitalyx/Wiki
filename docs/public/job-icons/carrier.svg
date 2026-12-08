@@ -1,31 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <defs>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd773"/><stop offset="0.45" stop-color="#e89830"/></linearGradient>
-  </defs>
-  <path d="M128.0 6.0 L234.0 60.0 L234.0 192.0 L128.0 250.0 L22.0 192.0 L22.0 60.0Z" fill="#f2b23c"/>
-  <path d="M128.0 12.7 L228.0 63.7 L228.0 188.4 L128.0 243.2 L28.0 188.4 L28.0 63.7Z" fill="#1c2018"/>
-  <clipPath id="field"><path d="M128.0 26.2 L216.0 71.0 L216.0 181.3 L128.0 229.5 L40.0 181.3 L40.0 71.0Z"/></clipPath>
+  <path d="M128.0 6.0 L234.0 62.0 L234.0 194.0 L128.0 250.0 L22.0 194.0 L22.0 62.0Z" fill="#f2b23c"/>
+  <path d="M128.0 13.9 L227.0 66.2 L227.0 189.8 L128.0 242.1 L29.0 189.8 L29.0 66.2Z" fill="#1c2018"/>
+  <clipPath id="field"><path d="M128.0 27.5 L215.0 73.5 L215.0 182.5 L128.0 228.5 L41.0 182.5 L41.0 73.5Z"/></clipPath>
   <g clip-path="url(#field)">
-    <rect width="256" height="256" fill="url(#sky)"/>
-    <path d="M30 118 V92 h16 V70 h12 v-8 h10 v8 h8 V84 h14 V56 h8 V40 l6 -16 6 16 v16 h10 V78 h12 V60 h18 v24 h12 V70 h16 v22 h12 V118 Z" fill="#1c2018" opacity="0.55"/>
-    <path d="M0 150 L256 120 V256 H0Z" fill="#c62d28"/>
-    <path d="M0 214 L256 196 V256 H0Z" fill="#86201e"/>
+    <rect width="256" height="256" fill="#eea035"/>
+    <path d="M0 150 V104 H40 V86 H62 V96 H76 V70 H96 V80 H110 V54 H120 V40 L128 22 L136 40 V54 H146 V82 H160 V66 H182 V92 H198 V80 H216 V102 H256 V150Z" fill="#b9611c"/>
+    <rect y="150" width="256" height="106" fill="#c62d28"/>
+    <rect y="206" width="256" height="50" fill="#86201e"/>
   </g>
-  <path d="M128.0 26.2 L216.0 71.0 L216.0 181.3 L128.0 229.5 L40.0 181.3 L40.0 71.0Z" fill="none" stroke="#1c2018" stroke-width="3"/>
-  <clipPath id="c1"><path d="M42 96 L128 140 V236 L42 192Z"/></clipPath>
-  <path d="M42 96 L128 140 V236 L42 192Z" fill="#f2b23c"/>
-  <g clip-path="url(#c1)"><path d="M0 222 H256 V256 H0Z" fill="#c97d1e"/></g>
-  <path d="M42 96 L128 140 V236 L42 192Z" fill="none" stroke="#1c2018" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M128 140 L214 96 V192 L128 236Z" fill="#c97d1e"/>
-  <path d="M128 140 L214 96 V192 L128 236Z" fill="none" stroke="#1c2018" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M128 52 L214 96 L128 140 L42 96Z" fill="#ffd773"/>
-  <path d="M128 52 L214 96 L128 140 L42 96Z" fill="none" stroke="#1c2018" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M76.0 78.5 L94.0 69.5 L180.0 113.5 L162.0 122.5Z" fill="#f8e8c0" stroke="#1c2018" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M162.0 122.5 V218.5 L180.0 209.5 V113.5Z" fill="#f8e8c0" stroke="#1c2018" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M66.08000000000001 164.39999999999998 L100.08000000000001 181.39999999999998 V209.39999999999998 L66.08000000000001 192.39999999999998Z" fill="#f8e8c0" stroke="#1c2018" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M72.08000000000001 172.39999999999998 V184.39999999999998" fill="none" stroke="#1c2018" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
-  <path d="M77.08000000000001 174.89999999999998 V186.89999999999998" fill="none" stroke="#1c2018" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
-  <path d="M82.08000000000001 177.39999999999998 V189.39999999999998" fill="none" stroke="#1c2018" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
-  <path d="M87.08000000000001 179.89999999999998 V191.89999999999998" fill="none" stroke="#1c2018" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
-  <path d="M92.08000000000001 182.39999999999998 V194.39999999999998" fill="none" stroke="#1c2018" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <g transform="translate(42.67 40.33) scale(0.6667)">
+    <path d="M40 84 L128 128 V220 L40 176Z" fill="#f2b23c"/>
+    <path d="M40 84 L128 128 V220 L40 176Z" fill="none" stroke="#1c2018" stroke-width="9.00" stroke-linejoin="round"/>
+    <path d="M128 128 L216 84 V176 L128 220Z" fill="#c97d1e"/>
+    <path d="M128 128 L216 84 V176 L128 220Z" fill="none" stroke="#1c2018" stroke-width="9.00" stroke-linejoin="round"/>
+    <path d="M128 40 L216 84 L128 128 L40 84Z" fill="#ffd773"/>
+    <path d="M128 40 L216 84 L128 128 L40 84Z" fill="none" stroke="#1c2018" stroke-width="9.00" stroke-linejoin="round"/>
+    <path d="M74.0 67.0 L94.0 57.0 L182.0 101.0 L162.0 111.0Z" fill="#f8e8c0"/>
+    <path d="M74.0 67.0 L94.0 57.0 L182.0 101.0 L162.0 111.0Z" fill="none" stroke="#1c2018" stroke-width="4.50" stroke-linejoin="round"/>
+    <path d="M162.0 111.0 V203.0 L182.0 193.0 V101.0Z" fill="#d8bf8a"/>
+    <path d="M162.0 111.0 V203.0 L182.0 193.0 V101.0Z" fill="none" stroke="#1c2018" stroke-width="4.50" stroke-linejoin="round"/>
+    <path d="M70 140 L106 158 V184 L70 166Z" fill="#f8e8c0"/>
+    <path d="M70 140 L106 158 V184 L70 166Z" fill="none" stroke="#1c2018" stroke-width="4.50" stroke-linejoin="round"/>
+  </g>
+  <path d="M128.0 27.5 L215.0 73.5 L215.0 182.5 L128.0 228.5 L41.0 182.5 L41.0 73.5Z" fill="none" stroke="#1c2018" stroke-width="3"/>
 </svg>

@@ -1,6 +1,6 @@
 ---
 title: Dinero
-description: Ganar dinero (trabajos, inmuebles, gasolinera, empresa de transporte) y lo que cuesta dinero
+description: Ganar dinero (trabajos, inmuebles, gasolinera, panadería, empresa de transporte) y lo que cuesta dinero
 ---
 
 ## Ganar dinero
@@ -74,6 +74,18 @@ Cuando la caja está llena, el alquiler deja de acumularse. Cobra antes de llega
 Puedes comprar una gasolinera (**<JobValue job="gasStation" path="economy.purchasePrice" format="money" />**) y llevarla tú mismo: llenar el camión cisterna en el depósito de combustible (<JobValue job="gasStation" path="economy.wholesalePrice" format="money" /> el litro), vaciarlo en la cisterna de la gasolinera, abrir el servicio y repostar a los clientes con la manguera. Tú fijas el precio de venta (de <JobValue job="gasStation" path="economy.minPrice" format="money" /> a <JobValue job="gasStation" path="economy.maxPrice" format="money" /> el litro, referencia <JobValue job="gasStation" path="economy.referencePrice" format="money" />): más barato, los clientes vienen más a menudo; más caro, cada repostaje deja más. La gasolinera también tiene una tienda: compras los artículos a precio de mayorista en el almacén, los traes en la furgoneta, los guardas en la reserva, llenas los estantes y luego escaneas la cesta de los clientes en la caja y devuelves el cambio (cambio exacto y servicio rápido = propina).
 
 Las ventas van a la caja de la gasolinera, que se cobra en el lugar. No hay ventas pasivas: hay que estar de servicio. Cada venta da XP de empresa y sube el **nivel de la gasolinera** (+<JobValue job="gasStation" path="economy.levelBonusPerLevel" format="pct" /> % sobre las ventas por nivel, hasta el nivel 100). Las mejoras (capacidad de la cisterna, surtidores, afluencia, paciencia, estantes, reserva) se pagan desde el menú de la gasolinera.
+
+### Panadería
+
+<Aside type="caution" title="En pruebas">
+
+La panadería está en pruebas y su ubicación (Little Seoul) no es definitiva.
+
+</Aside>
+
+Puedes comprar una panadería (**<JobValue job="bakery" path="economy.purchasePrice" format="money" />**) y llevarla tú mismo: comprar los ingredientes a precio al por mayor al proveedor, traerlos en la furgoneta, guardarlos en el almacén, hornear y sacar cada hornada en el momento justo (una hornada perfecta da una pieza más, una quemada se pierde). Abre el servicio: los clientes compran lo que hay en el escaparate y tú les cobras en el mostrador (cambio exacto y servicio rápido = propina). El pan fresco pierde la mitad de su valor a los <JobValue job="bakery" path="economy.freshMinutes" /> min y luego se tira. Los pedidos de profesionales, entregados con la furgoneta, pagan ×<JobValue job="bakery" path="economy.orderPriceFactor" /> el precio del escaparate.
+
+Las ventas van a la caja de la panadería, que se cobra en el lugar. El **nivel de la panadería** (+<JobValue job="bakery" path="economy.levelBonusPerLevel" format="pct" /> % en las ventas por nivel) desbloquea nuevas recetas. Detalles en la página [Panadería](/es/jobs/bakery/).
 
 ### Empresa de transporte
 

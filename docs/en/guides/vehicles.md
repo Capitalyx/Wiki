@@ -39,7 +39,7 @@ A vehicle that is already out cannot be taken out again while it still exists in
 Press `B` near a vehicle to open its trunk (key can be changed). You can only open the trunk:
 
 - of **your** vehicles, taken out of your garage;
-- of your **job vehicle** during a mission that needs it (delivery truck during a route, miner truck during a run, gas station van).
+- of your **job vehicle** during a mission that needs it (delivery truck during a route, miner truck during a run, gas station van, bakery van).
 
 Trunks of other vehicles (NPC vehicles, other players' vehicles) are refused. Capacity depends on the model: 500 kg by default, less for some utility vehicles (for example 100 kg for delivery vans).
 

@@ -61,5 +61,6 @@ export type HudLocales = Record<
 	{
 		trucker: Record<string, Record<string, string>>;
 		skillTree: Record<string, any>;
+		bakery: Record<string, Record<string, string>>;
 	}
 >;

@@ -73,6 +73,7 @@ Every 10 levels: **+<JobValue job="playerXp" path="config.strengthCarryKgPer10" 
 | Cuff a suspect (police) | <JobValue job="playerXp" path="config.strengthXp.policeArrest" /> |
 | Pickaxe hit on a vein (miner) | <JobValue job="playerXp" path="config.strengthXp.minerHit" /> |
 | Smelt one ore by hand at the furnace (miner) | <JobValue job="playerXp" path="config.strengthXp.minerSmelt" /> per ore |
+| Take a batch out of the oven (bakery) | <JobValue job="playerXp" path="config.strengthXp.bakeryBatch" /> |
 
 Your **global level** is the sum of the three axes (3 to 300). Each level gained on any axis gives **1 point** in the global tree.
 

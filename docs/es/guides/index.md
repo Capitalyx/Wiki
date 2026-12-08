@@ -82,7 +82,7 @@ Pulsa `X`:
 <CardGrid>
 
 <LinkCard title="Progresión" description="Niveles, XP global, árboles de habilidades." href="/es/guides/progression/" />
-<LinkCard title="Dinero y negocios" description="Inmuebles, gasolinera, empresa de transportes." href="/es/guides/money/" />
+<LinkCard title="Dinero y negocios" description="Inmuebles, gasolinera, panadería, empresa de transportes." href="/es/guides/money/" />
 <LinkCard title="Vehículos" description="Concesionario, garaje, combustible, mantenimiento." href="/es/guides/vehicles/" />
 <LinkCard title="Interfaz" description="Menú X, HUD (/hud_edit), inventario." href="/es/guides/interface/" />
 

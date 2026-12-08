@@ -79,6 +79,7 @@ l'indenter.
 | `<JobVehicles job="police" :bonus="false" />` | Véhicules du concessionnaire (vehicles.json) + bonus de paie + compétence requise |
 | `<SkillTreeTable tree="police\|ems\|trucker\|player" />` | Arbre de compétences (skilltrees.json + noms et effets du HUD) |
 | `<GasStationTables table="upgrades\|products" />` | Améliorations et boutique de la station-service |
+| `<BakeryTables table="recipes\|ingredients\|upgrades" />` | Recettes, ingrédients du fournisseur et améliorations de la boulangerie (noms lus dans `bakery.json` du HUD) |
 | `<TruckerRecipes />` | Guide des recettes du routier (filtre par hub, recherche) |
 | `<InteractiveMap :markers="[{ point: 'cab', label: '…' }]" height="420px" />` | Carte Leaflet (chargée côté navigateur seulement). `?mapDebug=1` dans l'URL affiche les coordonnées d'un clic |
 | `<Carousel :slides="[{ src, alt, caption }]" />` | Carrousel d'images |
@@ -107,7 +108,7 @@ sensible doit y être ajouté.**
 Un fichier absent n'empêche pas le build : les composants affichent un message de repli et `<JobValue>`
 affiche « — » (avec un avertissement dans la console du build).
 
-Les noms affichés en jeu (produits, usines et hubs du routier, nœuds et effets des arbres) sont lus dans
+Les noms affichés en jeu (produits, usines et hubs du routier, nœuds et effets des arbres, produits et ingrédients de la boulangerie) sont lus dans
 `/srv/fivem/datas/[CORE]/capitalyxHud/html/src/locales/<langue>/` (`hudLocales.data.ts`).
 
 Variables d'environnement facultatives : `CPX_WIKI_DATA_DIR`, `CPX_HUD_LOCALES_DIR`.

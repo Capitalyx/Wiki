@@ -51,7 +51,7 @@ La policía, el EMS y el camionero tienen su propio árbol de habilidades, adem�
 
 <Card title="Negocios e ingresos" icon="analytics">
 
-Inmuebles (alquiler que se acumula incluso sin conexión), una gasolinera que gestionas tú mismo y una empresa de transportes para camioneros con experiencia.
+Inmuebles (alquiler que se acumula incluso sin conexión), una gasolinera y una panadería que gestionas tú mismo y una empresa de transportes para camioneros con experiencia.
 
 </Card>
 
@@ -70,7 +70,7 @@ Desafíos diarios y semanales, logros permanentes y clasificaciones semanales, e
 <LinkCard icon="guide" title="Guía para principiantes" description="Tutorial, primer trabajo, primer vehículo, menús." href="/es/guides/" />
 <LinkCard icon="jobs" title="Trabajos" description="Todos los trabajos, dónde empezarlos y su paga actualizada." href="/es/jobs/" />
 <LinkCard icon="progression" title="Progresión" description="Niveles, XP global y árboles de habilidades." href="/es/guides/progression/" />
-<LinkCard icon="money" title="Dinero y negocios" description="Paga, inmuebles, gasolinera, empresa de transportes." href="/es/guides/money/" />
+<LinkCard icon="money" title="Dinero y negocios" description="Paga, inmuebles, gasolinera, panadería, empresa de transportes." href="/es/guides/money/" />
 <LinkCard icon="vehicles" title="Vehículos" description="Concesionario, garaje, combustible, mantenimiento." href="/es/guides/vehicles/" />
 <LinkCard icon="interface" title="Interfaz" description="Menú X, HUD, inventario y seguimiento de misión." href="/es/guides/interface/" />
 <LinkCard icon="factory" title="Camionero: recetas" description="Materias, fábricas y precios de la cadena industrial." href="/es/guides/trucker-recipes/" />

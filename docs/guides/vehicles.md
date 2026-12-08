@@ -39,7 +39,7 @@ Un véhicule déjà sorti ne peut pas être ressorti tant qu'il existe encore en
 Touche `B` près d'un véhicule pour ouvrir son coffre (touche modifiable). Vous n'avez accès qu'au coffre :
 
 - de **vos** véhicules, sortis de votre garage ;
-- de votre **véhicule de métier** pendant une mission qui en a besoin (camion du livreur pendant une tournée, camion du mineur pendant une campagne, camionnette de la station-service).
+- de votre **véhicule de métier** pendant une mission qui en a besoin (camion du livreur pendant une tournée, camion du mineur pendant une campagne, camionnette de la station-service, camionnette de la boulangerie).
 
 Les coffres des autres véhicules (PNJ, véhicules d'autres joueurs) sont refusés. La capacité dépend du modèle : 500 kg par défaut, moins pour certains utilitaires (par exemple 100 kg pour les camionnettes de livraison).
 

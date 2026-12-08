@@ -15,6 +15,7 @@ Die angegebenen Tasten sind die Standardbelegung. Du änderst sie unter **Einste
 | **Job-Rush** | Der Beruf, der gerade mehr zahlt |
 | **Gemeinschaftsziel** | Fortschritt des Serverziels und dein Anteil |
 | **Tankstelle** | Kunden und Tank, solange deine Tankstelle geöffnet ist |
+| **Bäckerei-Ofen** | Der Backvorgang, in der Nähe des Ofens deiner Bäckerei |
 | **Fahrzeug-Tacho** | Geschwindigkeit, Kraftstoff und Schaden |
 | **Zug-Anzeige** | Infos zu Zug oder Straßenbahn im Dienst |
 | **XP-Leiste** | Verdiente XP und Levelaufstiege |
@@ -24,13 +25,15 @@ Die angegebenen Tasten sind die Standardbelegung. Du änderst sie unter **Einste
 Der Befehl `/hud_edit` öffnet den Editor:
 
 - zieh jedes Element mit der Maus an seinen Platz;
-- klick auf ein Element, um seine **Größe** einzustellen oder es **auszublenden**;
+- klick auf ein Element, um seine **Größe** einzustellen oder es **auszublenden**; auch das Mausrad über einem Element ändert seine Größe;
 - Pfeiltasten zur Feinjustierung (Umschalt = ×10);
 - **An Auflösung anpassen** skaliert das ganze HUD auf deinen Bildschirm (Referenz 1920×1080);
 - **Zurücksetzen** (ein Element) oder **Alles zurücksetzen**;
 - **Speichern**, um das Layout zu behalten, **Abbrechen** oder `Esc` zum Verlassen ohne Änderung.
 
-Das Layout wird auf deinem PC gespeichert. Minikarte, Chat und Benachrichtigungen lassen sich nicht verschieben.
+**Chat** und **Minikarte** lassen sich ebenfalls im Editor einstellen (Position, Größe, ausblenden). Ein ausgeblendeter Chat öffnet sich weiterhin mit `T`. Die große Karte und Benachrichtigungen lassen sich nicht verschieben.
+
+Das Layout wird auf deinem PC gespeichert.
 
 ## Missionsanzeige
 
@@ -75,7 +78,7 @@ Taste `TAB`: **Mein Inventar**.
 
 **Kofferraum**: Taste `B` in der Nähe deines Fahrzeugs. Nur deine Fahrzeuge und dein Berufsfahrzeug während einer Mission lassen sich öffnen (siehe [Fahrzeuge](/de/guides/vehicles/#kofferraum)).
 
-**Lieferant**: An manchen Orten (Rampe des Paketboten, Lager der Tankstelle) öffnet sich eine Spalte **Lieferant**: Zieh einen Artikel in deine Taschen, um ihn zu nehmen oder zu kaufen.
+**Lieferant**: An manchen Orten (Rampe des Paketboten, Lager der Tankstelle, Bäckerei-Großhändler) öffnet sich eine Spalte **Lieferant**: Zieh einen Artikel in deine Taschen, um ihn zu nehmen oder zu kaufen.
 
 ## Chat
 
@@ -86,6 +89,8 @@ Taste `T`. Tabs:
 - **Server**: Ankündigungen des Servers (Levelaufstiege, Events), nur lesen.
 
 Private Nachrichten: `/mp <eindeutige ID> <Nachricht>` öffnet einen **PN**-Tab mit diesem Spieler. `/mpclose` schließt die offene private Unterhaltung.
+
+Deine Discord-Rolle (Staff, Beta-Tester…) erscheint farbig vor deinem Namen.
 
 <Aside type="tip">
 

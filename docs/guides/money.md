@@ -1,6 +1,6 @@
 ---
 title: Argent
-description: Gagner de l'argent (métiers, immobilier, station-service, société de transport) et ce qui en coûte
+description: Gagner de l'argent (métiers, immobilier, station-service, boulangerie, société de transport) et ce qui en coûte
 ---
 
 ## Gagner de l'argent
@@ -74,6 +74,18 @@ Quand la caisse est pleine, le loyer ne s'accumule plus. Passez encaisser avant 
 Vous pouvez acheter une station-service (**<JobValue job="gasStation" path="economy.purchasePrice" format="money" />**) et la faire tourner vous-même : remplir le camion-citerne au dépôt de carburant (<JobValue job="gasStation" path="economy.wholesalePrice" format="money" /> le litre), le vider dans la citerne de la station, ouvrir le service et faire le plein des clients au pistolet. Vous fixez le prix de vente (de <JobValue job="gasStation" path="economy.minPrice" format="money" /> à <JobValue job="gasStation" path="economy.maxPrice" format="money" /> le litre, référence <JobValue job="gasStation" path="economy.referencePrice" format="money" />) : moins cher, les clients viennent plus souvent ; plus cher, chaque plein rapporte plus. La station a aussi une boutique : vous achetez les articles au prix de gros à l'entrepôt, les rapportez dans la camionnette, les rangez dans la réserve, remplissez les rayons, puis scannez le panier des clients à la caisse et rendez la monnaie (monnaie exacte et service rapide = pourboire).
 
 Les ventes vont dans la caisse de la station, à encaisser sur place. Il n'y a pas de vente passive : il faut être en service. Chaque vente donne de l'XP d'entreprise et fait monter le **niveau de la station** (+<JobValue job="gasStation" path="economy.levelBonusPerLevel" format="pct" /> % sur les ventes par niveau, jusqu'au niveau 100). Les améliorations (capacité de la citerne, pompes, affluence, patience, rayons, réserve) se payent depuis le menu de la station.
+
+### Boulangerie
+
+<Aside type="caution" title="En test">
+
+La boulangerie est en test et son emplacement (Little Seoul) n'est pas définitif.
+
+</Aside>
+
+Vous pouvez acheter une boulangerie (**<JobValue job="bakery" path="economy.purchasePrice" format="money" />**) et la faire tourner vous-même : acheter les ingrédients au prix de gros chez le fournisseur, les rapporter dans la camionnette, les ranger dans la réserve, enfourner, puis sortir chaque fournée au bon moment (une fournée parfaite donne une pièce de plus, une fournée brûlée est perdue). Ouvrez le service : les clients achètent ce qui est en vitrine et vous les encaissez au comptoir (monnaie exacte et service rapide = pourboire). Le pain frais perd la moitié de sa valeur au bout de <JobValue job="bakery" path="economy.freshMinutes" /> min, puis il est jeté. Les commandes de pros, à livrer avec la camionnette, paient ×<JobValue job="bakery" path="economy.orderPriceFactor" /> le prix de la vitrine.
+
+Les ventes vont dans la caisse de la boulangerie, à encaisser sur place. Le **niveau de la boulangerie** (+<JobValue job="bakery" path="economy.levelBonusPerLevel" format="pct" /> % sur les ventes par niveau) débloque de nouvelles recettes. Détails sur la page [Boulangerie](/jobs/bakery/).
 
 ### Société de transport
 

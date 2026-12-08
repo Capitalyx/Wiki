@@ -15,6 +15,7 @@ Las teclas indicadas son las de por defecto. Se cambian en **Ajustes → Asignac
 | **Rush de trabajo** | El trabajo que paga más en este momento |
 | **Objetivo común** | El progreso del objetivo del servidor y tu parte |
 | **Gasolinera** | Los clientes y la cisterna cuando tu gasolinera está de servicio |
+| **Horno de la panadería** | La cocción de la hornada, cerca del horno de tu panadería |
 | **Velocímetro del vehículo** | Velocidad, combustible y daños |
 | **Panel del tren** | Información del tren o del tranvía de servicio |
 | **Barra de XP** | La XP ganada y las subidas de nivel |
@@ -24,13 +25,15 @@ Las teclas indicadas son las de por defecto. Se cambian en **Ajustes → Asignac
 El comando `/hud_edit` abre el editor:
 
 - arrastra cada elemento con el ratón para colocarlo;
-- haz clic en un elemento para ajustar su **Tamaño** o pulsar **Ocultar**;
+- haz clic en un elemento para ajustar su **Tamaño** o pulsar **Ocultar**; la rueda del ratón sobre un elemento también cambia su tamaño;
 - flechas del teclado para ajustar con precisión (Mayús = ×10);
 - **Adaptar a la resolución** agranda o reduce todo el HUD según tu pantalla (referencia 1920×1080);
 - **Restablecer** (un elemento) o **Restablecer todo**;
 - **Guardar** para conservar la disposición, **Cancelar** o `Esc` para salir sin cambios.
 
-La disposición se guarda en tu PC. El minimapa, el chat y las notificaciones no se pueden mover.
+El **Chat** y el **Minimapa** también se ajustan en el editor (posición, tamaño, ocultar). Un chat oculto se sigue abriendo con `T`. El mapa grande y las notificaciones no se pueden mover.
+
+La disposición se guarda en tu PC.
 
 ## Seguimiento de misión
 
@@ -75,7 +78,7 @@ Tecla `TAB`: **Mi inventario**.
 
 **Maletero**: tecla `B` cerca de tu vehículo. Solo se pueden abrir tus vehículos y tu vehículo de trabajo en misión (ver [Vehículos](/es/guides/vehicles/#maletero)).
 
-**Proveedor**: algunos lugares (muelle del repartidor, almacén de la gasolinera) abren una columna **Proveedor**: arrastra un artículo a tus bolsillos para cogerlo o comprarlo.
+**Proveedor**: algunos lugares (muelle del repartidor, almacén de la gasolinera, proveedor de la panadería) abren una columna **Proveedor**: arrastra un artículo a tus bolsillos para cogerlo o comprarlo.
 
 ## Chat
 
@@ -86,6 +89,8 @@ Tecla `T`. Pestañas:
 - **Servidor**: anuncios del servidor (subidas de nivel, eventos), solo lectura.
 
 Mensajes privados: `/mp <ID único> <mensaje>` abre una pestaña **MP** con ese jugador. `/mpclose` cierra la conversación privada abierta.
+
+Tu rol de Discord (staff, beta tester…) aparece en color delante de tu nombre.
 
 <Aside type="tip">
 

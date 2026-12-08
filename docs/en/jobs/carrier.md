@@ -43,7 +43,7 @@ The mission tracker on the right of the screen always shows the current step.
 2. **Drive**: follow the GPS and park the truck in the delivery zone.
 3. **Take a parcel out**: get out, open the trunk (**B**), drag **one** parcel into your pockets, then go behind the truck and press **[E]** to pick it up.
 4. **Deliver**: carry the parcel to the drop-off point and press **[E]**. The truck must stay parked at the address. The parcel is removed from your pockets and the delivery is paid.
-5. Repeat at the next address until the last one.
+5. Repeat at the next address until the last one. The route starts with the address farthest from the hub, then always chains to the nearest one: it ends close to the hub.
 
 <Aside type="note">
 

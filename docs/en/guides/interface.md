@@ -15,6 +15,7 @@ The keys listed are the default ones. Change them in **Settings → Key Bindings
 | **Job rush** | The job that pays more right now |
 | **Community goal** | Progress of the server goal and your share |
 | **Gas station** | Customers and tank while your station is open |
+| **Bakery oven** | The batch baking, near your bakery oven |
 | **Vehicle speedometer** | Speed, fuel and damage |
 | **Train dashboard** | Train or tram info while on duty |
 | **XP bar** | XP earned and level-ups |
@@ -24,13 +25,15 @@ The keys listed are the default ones. Change them in **Settings → Key Bindings
 The `/hud_edit` command opens the editor:
 
 - drag each element with the mouse to place it;
-- click an element to set its **Size**, or **Hide** it;
+- click an element to set its **Size**, or **Hide** it; the mouse wheel over an element also changes its size;
 - arrow keys for fine adjustment (Shift = ×10);
 - **Adapt to resolution** scales the whole HUD to your screen (reference 1920×1080);
 - **Reset** (one element) or **Reset all**;
 - **Save** to keep the layout, **Cancel** or `Esc` to leave without changes.
 
-The layout is saved on your PC. The minimap, the chat and notifications cannot be moved.
+The **Chat** and the **Minimap** can also be set in the editor (position, size, hide). A hidden chat still opens with `T`. The big map and notifications cannot be moved.
+
+The layout is saved on your PC.
 
 ## Mission tracker
 
@@ -75,7 +78,7 @@ Other menus: `/skills` (levels of all your jobs), the **Job Center** (pick a job
 
 **Trunk**: `B` key near your vehicle. Only your vehicles and your job vehicle on a mission can be opened (see [Vehicles](/en/guides/vehicles/#trunk)).
 
-**Supplier**: some places (delivery dock, gas station warehouse) open a **Supplier** column: drag an item into your pockets to take or buy it.
+**Supplier**: some places (delivery dock, gas station warehouse, bakery supplier) open a **Supplier** column: drag an item into your pockets to take or buy it.
 
 ## Chat
 
@@ -86,6 +89,8 @@ Other menus: `/skills` (levels of all your jobs), the **Job Center** (pick a job
 - **Server**: server announcements (level-ups, events), read-only.
 
 Private messages: `/mp <unique ID> <message>` opens a **PM** tab with that player. `/mpclose` closes the open private conversation.
+
+Your Discord role (staff, beta tester…) shows in color in front of your name.
 
 <Aside type="tip">
 

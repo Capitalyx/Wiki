@@ -20,4 +20,5 @@ On prend un métier dans un **Pôle Emploi**. Changer de métier ne fait perdre 
 <JobCard icon="miner" title="Mineur" description="Minerai à la carrière, lingots à la fonderie" href="/jobs/miner/" />
 <JobCard icon="trucker" title="Routier" description="Transport par remorque et chaîne industrielle" href="/jobs/trucker/" />
 <JobCard icon="gasstation" title="Station-service" description="Votre entreprise : carburant, clients et boutique" href="/jobs/gasstation/" />
+<JobCard icon="bakery" title="Boulangerie" description="Votre commerce : fournées, vitrine et livraisons (en test)" href="/jobs/bakery/" />
 </div>

@@ -12,7 +12,7 @@ You need GTA V and FiveM. Search for "Capitalyx" in the FiveM server list.
 During the closed beta, yes. Access is granted through your Discord account:
 
 1. Apply on [panel.capitalyx.fr](https://panel.capitalyx.fr).
-2. Link Discord to FiveM: open Discord on the same PC, then in FiveM **Settings → Accounts → link Discord**.
+2. Link Discord to FiveM, once: connect with Discord open on the same PC, **or** enter the code shown on the connection screen at [panel.capitalyx.fr/lier](https://panel.capitalyx.fr/lier) (logged in with Discord). After that, Discord no longer needs to be open.
 3. Reconnect once your application is accepted.
 
 If your application has not been accepted yet or no Discord is linked, the server refuses the connection with a message explaining why.
@@ -32,7 +32,7 @@ You play alone: you pick a job, chain paid missions, level up, then reinvest in 
 Type `/tuto`: the tutorial guides you to the job center, the dealership, the garage and your first mission, with a bonus at each step. The [beginner guide](/en/guides/) covers everything in detail.
 
 ### How do I make money?
-Mostly with your job's missions. Pay increases with your level in the job and with the job vehicle you own. On top of that come challenges, achievements, events and your businesses (real estate, gas station, trucking company). Details in the [Money and businesses](/en/guides/money/) guide.
+Mostly with your job's missions. Pay increases with your level in the job and with the job vehicle you own. On top of that come challenges, achievements, events and your businesses (real estate, gas station, bakery, trucking company). Details in the [Money and businesses](/en/guides/money/) guide.
 
 ### Can I play with my friends?
 You are on the same server: you see each other on the map and chat in the chat or in private messages (`/mp`). But jobs, missions and progression are individual: there are no groups, factions or shared companies.

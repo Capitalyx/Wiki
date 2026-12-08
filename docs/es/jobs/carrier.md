@@ -43,7 +43,7 @@ El seguimiento de misión, a la derecha de la pantalla, indica en todo momento l
 2. **Conducir**: sigue el GPS y aparca el camión en la zona de entrega.
 3. **Sacar un paquete**: baja, abre el maletero (**B**), arrastra **un** paquete a tus bolsillos, luego ve detrás del camión y pulsa **[E]** para cogerlo en brazos.
 4. **Entregar**: lleva el paquete hasta el punto de entrega y pulsa **[E]**. El camión debe seguir aparcado en la dirección. El paquete se retira de tus bolsillos y la entrega se paga.
-5. Repite en la dirección siguiente hasta la última.
+5. Repite en la dirección siguiente hasta la última. La ruta empieza por la dirección más lejana del centro y luego enlaza cada vez con la más cercana: termina cerca del centro.
 
 <Aside type="note">
 

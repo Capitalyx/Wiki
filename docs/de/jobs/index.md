@@ -20,4 +20,5 @@ Einen Beruf nimmst du in einem **Jobcenter** an. Ein Berufswechsel kostet nie Le
 <JobCard icon="miner" title="Bergarbeiter" description="Erz im Steinbruch, Barren in der Gießerei" href="/de/jobs/miner/" />
 <JobCard icon="trucker" title="LKW-Fahrer" description="Anhängertransporte und Industriekette" href="/de/jobs/trucker/" />
 <JobCard icon="gasstation" title="Tankstelle" description="Dein Unternehmen: Kraftstoff, Kunden und Shop" href="/de/jobs/gasstation/" />
+<JobCard icon="bakery" title="Bäckerei" description="Dein Laden: Backwaren, Theke und Lieferungen (Testphase)" href="/de/jobs/bakery/" />
 </div>

@@ -15,6 +15,7 @@ Les touches indiquées sont celles par défaut. Elles se changent dans **Paramè
 | **Rush de métier** | Le métier qui paie plus en ce moment |
 | **Objectif commun** | La progression de l'objectif du serveur et votre part |
 | **Station-service** | Les clients et la citerne quand votre station est en service |
+| **Four de la boulangerie** | La cuisson de la fournée, près du four de votre boulangerie |
 | **Compteur du véhicule** | Vitesse, carburant et dégâts |
 | **Tableau de bord train** | Infos du train ou du tram en service |
 | **Barre d'XP** | L'XP gagnée et les montées de niveau |
@@ -24,13 +25,15 @@ Les touches indiquées sont celles par défaut. Elles se changent dans **Paramè
 La commande `/hud_edit` ouvre l'éditeur :
 
 - glissez chaque élément à la souris pour le placer ;
-- cliquez sur un élément pour régler sa **Taille**, ou le **Masquer** ;
+- cliquez sur un élément pour régler sa **Taille**, ou le **Masquer** ; la molette de la souris au-dessus d'un élément change aussi sa taille ;
 - flèches du clavier pour ajuster finement (Maj = ×10) ;
 - **Adapter à la résolution** agrandit ou réduit tout le HUD selon votre écran (référence 1920×1080) ;
 - **Réinitialiser** (un élément) ou **Tout réinitialiser** ;
 - **Enregistrer** pour garder la disposition, **Annuler** ou `Échap` pour quitter sans rien changer.
 
-La disposition est enregistrée sur votre PC. La mini-carte, le chat et les notifications ne se déplacent pas.
+Le **Chat** et la **Minimap** se règlent aussi dans l'éditeur (position, taille, masquer). Un chat masqué s'ouvre toujours avec `T`. La grande carte et les notifications ne se déplacent pas.
+
+La disposition est enregistrée sur votre PC.
 
 ## Suivi de mission
 
@@ -75,7 +78,7 @@ Touche `TAB` : **Mon inventaire**.
 
 **Coffre** : touche `B` près de votre véhicule. Seuls vos véhicules et votre véhicule de métier en mission sont accessibles (voir [Véhicules](/guides/vehicles/#coffre)).
 
-**Fournisseur** : certains lieux (quai du livreur, entrepôt de la station-service) ouvrent une colonne **Fournisseur** : glissez un article dans vos poches pour le prendre ou l'acheter.
+**Fournisseur** : certains lieux (quai du livreur, entrepôt de la station-service, fournisseur de la boulangerie) ouvrent une colonne **Fournisseur** : glissez un article dans vos poches pour le prendre ou l'acheter.
 
 ## Chat
 
@@ -86,6 +89,8 @@ Touche `T`. Onglets :
 - **Serveur** : annonces du serveur (montées de niveau, événements), en lecture seule.
 
 Messages privés : `/mp <ID unique> <message>` ouvre un onglet **MP** avec ce joueur. `/mpclose` ferme la conversation privée ouverte.
+
+Votre rôle Discord (staff, bêta-testeur…) s'affiche en couleur devant votre nom.
 
 <Aside type="tip">
 

@@ -20,4 +20,5 @@ Los oficios se cogen en un **Centro de Empleo**. Cambiar de oficio nunca hace pe
 <JobCard icon="miner" title="Minero" description="Mineral en la cantera, lingotes en la fundición" href="/es/jobs/miner/" />
 <JobCard icon="trucker" title="Camionero" description="Transporte con remolque y cadena industrial" href="/es/jobs/trucker/" />
 <JobCard icon="gasstation" title="Gasolinera" description="Tu negocio: combustible, clientes y tienda" href="/es/jobs/gasstation/" />
+<JobCard icon="bakery" title="Panadería" description="Tu negocio: hornadas, escaparate y entregas (en pruebas)" href="/es/jobs/bakery/" />
 </div>

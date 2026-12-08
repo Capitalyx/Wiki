@@ -12,7 +12,7 @@ Il vous faut GTA V et FiveM. Recherchez « Capitalyx » dans la liste des serveu
 Pendant la bêta fermée, oui. L'accès se fait par votre compte Discord :
 
 1. Postulez sur [panel.capitalyx.fr](https://panel.capitalyx.fr).
-2. Liez Discord à FiveM : ouvrez Discord sur le même PC, puis dans FiveM **Paramètres → Comptes → lier Discord**.
+2. Liez Discord à FiveM, une seule fois : connectez-vous avec Discord ouvert sur le même PC, **ou** entrez le code affiché à l'écran de connexion sur [panel.capitalyx.fr/lier](https://panel.capitalyx.fr/lier) (connecté avec Discord). Ensuite, Discord n'a plus besoin d'être ouvert.
 3. Reconnectez-vous une fois votre candidature acceptée.
 
 Si votre candidature n'est pas encore acceptée ou si aucun Discord n'est lié, le serveur refuse la connexion avec un message qui l'explique.
@@ -32,7 +32,7 @@ Vous jouez seul : vous choisissez un métier, vous enchaînez les missions payé
 Tapez `/tuto` : le tutoriel vous guide vers le centre d'emploi, le concessionnaire, le garage et votre première mission, avec une prime à chaque étape. Le [guide débutant](/guides/) reprend tout en détail.
 
 ### Comment gagner de l'argent ?
-Surtout avec les missions de votre métier. La paie augmente avec votre niveau dans le métier et avec le véhicule de métier que vous possédez. S'y ajoutent les défis, les succès, les événements et vos affaires (immobilier, station-service, société de transport). Détails dans le guide [Argent et affaires](/guides/money/).
+Surtout avec les missions de votre métier. La paie augmente avec votre niveau dans le métier et avec le véhicule de métier que vous possédez. S'y ajoutent les défis, les succès, les événements et vos affaires (immobilier, station-service, boulangerie, société de transport). Détails dans le guide [Argent et affaires](/guides/money/).
 
 ### Puis-je jouer avec mes amis ?
 Vous êtes sur le même serveur : vous vous voyez sur la carte et vous discutez dans le chat ou en message privé (`/mp`). Mais les métiers, les missions et la progression sont individuels : il n'y a ni groupe, ni faction, ni entreprise commune.

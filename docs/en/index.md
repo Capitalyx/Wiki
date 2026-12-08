@@ -51,7 +51,7 @@ Police, EMS and trucker have their own skill tree, on top of the global tree.
 
 <Card title="Businesses and income" icon="analytics">
 
-Real estate (rent that accrues even while you are offline), a gas station you run yourself, and a trucking company for experienced truckers.
+Real estate (rent that accrues even while you are offline), a gas station and a bakery you run yourself, and a trucking company for experienced truckers.
 
 </Card>
 
@@ -70,7 +70,7 @@ Daily and weekly challenges, permanent achievements and weekly leaderboards, all
 <LinkCard icon="guide" title="Beginner guide" description="Tutorial, first job, first vehicle, menus." href="/en/guides/" />
 <LinkCard icon="jobs" title="Jobs" description="Every job, where to start it and up-to-date pay." href="/en/jobs/" />
 <LinkCard icon="progression" title="Progression" description="Levels, global XP and skill trees." href="/en/guides/progression/" />
-<LinkCard icon="money" title="Money and businesses" description="Pay, real estate, gas station, trucking company." href="/en/guides/money/" />
+<LinkCard icon="money" title="Money and businesses" description="Pay, real estate, gas station, bakery, trucking company." href="/en/guides/money/" />
 <LinkCard icon="vehicles" title="Vehicles" description="Dealership, garage, fuel, upkeep." href="/en/guides/vehicles/" />
 <LinkCard icon="interface" title="Interface" description="X menu, HUD, inventory and mission tracker." href="/en/guides/interface/" />
 <LinkCard icon="factory" title="Trucker: recipes" description="Materials, factories and prices of the industrial chain." href="/en/guides/trucker-recipes/" />

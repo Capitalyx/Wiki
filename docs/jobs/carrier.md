@@ -43,7 +43,7 @@ Le suivi de mission, à droite de l'écran, indique à chaque instant l'étape e
 2. **Conduire** : suivez le GPS et garez le camion dans la zone de livraison.
 3. **Sortir un colis** : descendez, ouvrez le coffre (**B**), glissez **un** colis dans vos poches, puis allez derrière le camion et appuyez sur **[E]** pour le prendre en main.
 4. **Livrer** : portez le colis jusqu'au point de dépôt et appuyez sur **[E]**. Le camion doit rester garé à l'adresse. Le colis est retiré de vos poches et la livraison est payée.
-5. Recommencez à l'adresse suivante jusqu'à la dernière.
+5. Recommencez à l'adresse suivante jusqu'à la dernière. La tournée commence par l'adresse la plus éloignée du hub, puis enchaîne à chaque fois la plus proche : elle finit près du hub.
 
 <Aside type="note">
 

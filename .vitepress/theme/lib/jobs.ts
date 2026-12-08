@@ -7,6 +7,7 @@ export interface JobVisual {
 }
 
 export const JOB_VISUALS: Record<string, JobVisual> = {
+	bakery: { icon: 'bakery' },
 	busdriver: { icon: 'bus' },
 	cab: { icon: 'taxi' },
 	carrier: { icon: 'carrier' },

@@ -36,4 +36,7 @@ export const mapPoints = {
 	gasStation: { x: 45.6, y: 81.7 },
 	gasStationDepot: { x: 51.2, y: 43.3 },
 	gasStationWarehouse: { x: 52.7, y: 76.1 },
+	// Boulangerie (Little Seoul, emplacement pas définitif) et son fournisseur (La Mesa), même ajustement linéaire
+	bakery: { x: 41.7, y: 75.9 },
+	bakerySupplier: { x: 51.8, y: 78.1 },
 } satisfies Record<string, MapCoord>;

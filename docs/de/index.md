@@ -51,7 +51,7 @@ Polizei, EMS und LKW-Fahrer haben zusätzlich zum globalen Baum einen eigenen F�
 
 <Card title="Geschäfte und Einnahmen" icon="analytics">
 
-Immobilien (Miete, die auch offline anfällt), eine Tankstelle, die du selbst betreibst, und eine Spedition für erfahrene LKW-Fahrer.
+Immobilien (Miete, die auch offline anfällt), eine Tankstelle und eine Bäckerei, die du selbst betreibst, und eine Spedition für erfahrene LKW-Fahrer.
 
 </Card>
 
@@ -70,7 +70,7 @@ Tägliche und wöchentliche Herausforderungen, dauerhafte Erfolge und wöchentli
 <LinkCard icon="guide" title="Einsteiger-Guide" description="Tutorial, erster Beruf, erstes Fahrzeug, Menüs." href="/de/guides/" />
 <LinkCard icon="jobs" title="Berufe" description="Alle Berufe, wo man sie startet und aktuelle Bezahlung." href="/de/jobs/" />
 <LinkCard icon="progression" title="Fortschritt" description="Level, globale XP und Fähigkeitsbäume." href="/de/guides/progression/" />
-<LinkCard icon="money" title="Geld und Geschäfte" description="Lohn, Immobilien, Tankstelle, Spedition." href="/de/guides/money/" />
+<LinkCard icon="money" title="Geld und Geschäfte" description="Lohn, Immobilien, Tankstelle, Bäckerei, Spedition." href="/de/guides/money/" />
 <LinkCard icon="vehicles" title="Fahrzeuge" description="Autohaus, Garage, Kraftstoff, Unterhalt." href="/de/guides/vehicles/" />
 <LinkCard icon="interface" title="Oberfläche" description="X-Menü, HUD, Inventar und Missionsanzeige." href="/de/guides/interface/" />
 <LinkCard icon="factory" title="LKW-Fahrer: Rezepte" description="Rohstoffe, Fabriken und Preise der Industriekette." href="/de/guides/trucker-recipes/" />

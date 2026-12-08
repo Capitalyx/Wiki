@@ -12,7 +12,7 @@ Necesitas GTA V y FiveM. Busca «Capitalyx» en la lista de servidores de FiveM.
 Durante la beta cerrada, sí. El acceso se concede con tu cuenta de Discord:
 
 1. Envía tu solicitud en [panel.capitalyx.fr](https://panel.capitalyx.fr).
-2. Vincula Discord a FiveM: abre Discord en el mismo PC y luego en FiveM **Ajustes → Cuentas → vincular Discord**.
+2. Vincula Discord a FiveM, una sola vez: conéctate con Discord abierto en el mismo PC, **o** introduce el código que aparece en la pantalla de conexión en [panel.capitalyx.fr/lier](https://panel.capitalyx.fr/lier) (con la sesión de Discord iniciada). Después, Discord ya no tiene que estar abierto.
 3. Vuelve a conectarte cuando tu solicitud sea aceptada.
 
 Si tu solicitud aún no ha sido aceptada o no hay ningún Discord vinculado, el servidor rechaza la conexión con un mensaje que lo explica.
@@ -32,7 +32,7 @@ Juegas solo: eliges un trabajo, encadenas misiones pagadas, subes de nivel y lue
 Escribe `/tuto`: el tutorial te guía al centro de empleo, al concesionario, al garaje y a tu primera misión, con una prima en cada etapa. La [guía para principiantes](/es/guides/) lo explica todo en detalle.
 
 ### ¿Cómo gano dinero?
-Sobre todo con las misiones de tu trabajo. La paga aumenta con tu nivel en el trabajo y con el vehículo de trabajo que posees. A eso se suman los desafíos, los logros, los eventos y tus negocios (inmuebles, gasolinera, empresa de transportes). Detalles en la guía [Dinero y negocios](/es/guides/money/).
+Sobre todo con las misiones de tu trabajo. La paga aumenta con tu nivel en el trabajo y con el vehículo de trabajo que posees. A eso se suman los desafíos, los logros, los eventos y tus negocios (inmuebles, gasolinera, panadería, empresa de transportes). Detalles en la guía [Dinero y negocios](/es/guides/money/).
 
 ### ¿Puedo jugar con mis amigos?
 Estáis en el mismo servidor: os veis en el mapa y habláis en el chat o por mensaje privado (`/mp`). Pero los trabajos, las misiones y la progresión son individuales: no hay grupos, facciones ni empresas compartidas.

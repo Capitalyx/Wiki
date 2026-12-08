@@ -43,7 +43,7 @@ Die Missionsanzeige rechts auf dem Bildschirm zeigt jederzeit den aktuellen Schr
 2. **Fahren**: folge dem GPS und parke den Lkw in der Lieferzone.
 3. **Ein Paket herausnehmen**: steig aus, öffne den Kofferraum (**B**), zieh **ein** Paket in deine Taschen, geh dann hinter den Lkw und drücke **[E]**, um es in die Hand zu nehmen.
 4. **Liefern**: trag das Paket zum Ablagepunkt und drücke **[E]**. Der Lkw muss an der Adresse geparkt bleiben. Das Paket wird aus deinen Taschen entfernt und die Lieferung bezahlt.
-5. Wiederhole das an der nächsten Adresse bis zur letzten.
+5. Wiederhole das an der nächsten Adresse bis zur letzten. Die Tour beginnt mit der vom Zentrum am weitesten entfernten Adresse und geht dann jeweils zur nächstgelegenen: sie endet nahe am Zentrum.
 
 <Aside type="note">
 

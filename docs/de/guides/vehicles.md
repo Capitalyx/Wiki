@@ -39,7 +39,7 @@ Ein Fahrzeug, das schon draußen ist, kann nicht erneut geholt werden, solange e
 Drücke `B` in der Nähe eines Fahrzeugs, um seinen Kofferraum zu öffnen (Taste änderbar). Zugriff hast du nur auf den Kofferraum:
 
 - **deiner** Fahrzeuge, aus deiner Garage geholt;
-- deines **Berufsfahrzeugs** während einer Mission, die es braucht (LKW des Paketboten während einer Tour, LKW des Bergmanns während eines Einsatzes, Transporter der Tankstelle).
+- deines **Berufsfahrzeugs** während einer Mission, die es braucht (LKW des Paketboten während einer Tour, LKW des Bergmanns während eines Einsatzes, Transporter der Tankstelle, Lieferwagen der Bäckerei).
 
 Kofferräume anderer Fahrzeuge (NPC, Fahrzeuge anderer Spieler) werden verweigert. Die Kapazität hängt vom Modell ab: standardmäßig 500 kg, bei einigen Nutzfahrzeugen weniger (zum Beispiel 100 kg bei den Lieferwagen).
 

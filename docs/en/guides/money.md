@@ -1,6 +1,6 @@
 ---
 title: Money
-description: Earning money (jobs, real estate, gas station, trucking company) and what costs money
+description: Earning money (jobs, real estate, gas station, bakery, trucking company) and what costs money
 ---
 
 ## Earning money
@@ -74,6 +74,18 @@ When the register is full, rent stops building up. Collect before reaching the c
 You can buy a gas station (**<JobValue job="gasStation" path="economy.purchasePrice" format="money" />**) and run it yourself: fill the tanker at the fuel depot (<JobValue job="gasStation" path="economy.wholesalePrice" format="money" /> per liter), empty it into the station tank, open the service and refuel customers with the nozzle. You set the selling price (<JobValue job="gasStation" path="economy.minPrice" format="money" /> to <JobValue job="gasStation" path="economy.maxPrice" format="money" /> per liter, reference <JobValue job="gasStation" path="economy.referencePrice" format="money" />): cheaper brings customers more often; more expensive makes each fill-up pay more. The station also has a shop: you buy goods at wholesale price at the warehouse, bring them back in the van, store them in the stockroom, stock the shelves, then scan customers' baskets at the register and give change (exact change and fast service = tip).
 
 Sales go into the station register, collected on site. There are no passive sales: you have to be on duty. Each sale gives business XP and raises the **station level** (+<JobValue job="gasStation" path="economy.levelBonusPerLevel" format="pct" />% on sales per level, up to level 100). Upgrades (tank capacity, pumps, traffic, patience, shelves, stockroom) are bought from the station menu.
+
+### Bakery
+
+<Aside type="caution" title="In testing">
+
+The bakery is in testing and its location (Little Seoul) is not final.
+
+</Aside>
+
+You can buy a bakery (**<JobValue job="bakery" path="economy.purchasePrice" format="money" />**) and run it yourself: buy the ingredients at wholesale price from the supplier, bring them back in the van, store them in the stockroom, bake, then take each batch out at the right moment (a perfect batch gives one extra piece, a burnt one is lost). Open service: customers buy what is on display and you check them out at the counter (exact change and fast service = tip). Fresh bread loses half its value after <JobValue job="bakery" path="economy.freshMinutes" /> min, then it is thrown away. Orders from businesses, delivered with the van, pay ×<JobValue job="bakery" path="economy.orderPriceFactor" /> the display price.
+
+Sales go into the bakery register, collected on site. The **bakery level** (+<JobValue job="bakery" path="economy.levelBonusPerLevel" format="pct" />% on sales per level) unlocks new recipes. Details on the [Bakery](/en/jobs/bakery/) page.
 
 ### Trucking company
 

@@ -73,6 +73,7 @@ Alle 10 Level: **+<JobValue job="playerXp" path="config.strengthCarryKgPer10" />
 | Verdächtigen fesseln (Polizei) | <JobValue job="playerXp" path="config.strengthXp.policeArrest" /> |
 | Spitzhackenschlag auf eine Ader (Bergmann) | <JobValue job="playerXp" path="config.strengthXp.minerHit" /> |
 | Ein Erz von Hand im Ofen schmelzen (Bergmann) | <JobValue job="playerXp" path="config.strengthXp.minerSmelt" /> pro Erz |
+| Eine Backladung aus dem Ofen nehmen (Bäckerei) | <JobValue job="playerXp" path="config.strengthXp.bakeryBatch" /> |
 
 Dein **globales Level** ist die Summe der drei Achsen (3 bis 300). Jedes auf einer beliebigen Achse gewonnene Level bringt **1 Punkt** im globalen Baum.
 

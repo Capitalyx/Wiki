@@ -8,6 +8,7 @@ import Card from './components/Card.vue';
 import CardGrid from './components/CardGrid.vue';
 import Carousel from './components/Carousel.vue';
 import GasStationTables from './components/GasStationTables.vue';
+import BakeryTables from './components/BakeryTables.vue';
 import InteractiveMap from './components/InteractiveMap.vue';
 import JobCard from './components/JobCard.vue';
 import JobIcon from './components/JobIcon.vue';
@@ -32,6 +33,7 @@ export default {
 			CardGrid,
 			Carousel,
 			GasStationTables,
+			BakeryTables,
 			InteractiveMap,
 			JobCard,
 			JobIcon,

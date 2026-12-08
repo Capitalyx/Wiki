@@ -51,7 +51,7 @@ La police, l'EMS et le routier ont leur propre arbre de compétences, en plus de
 
 <Card title="Affaires et revenus" icon="analytics">
 
-Immobilier (loyer qui tombe même hors ligne), station-service à faire tourner vous-même, société de transport pour les routiers confirmés.
+Immobilier (loyer qui tombe même hors ligne), station-service et boulangerie à faire tourner vous-même, société de transport pour les routiers confirmés.
 
 </Card>
 
@@ -70,7 +70,7 @@ Défis du jour et de la semaine, succès permanents et classements de la semaine
 <LinkCard icon="guide" title="Guide débutant" description="Tutoriel, premier métier, premier véhicule, menus." href="/guides/" />
 <LinkCard icon="jobs" title="Métiers" description="Tous les métiers, où les commencer et leurs tarifs à jour." href="/jobs/" />
 <LinkCard icon="progression" title="Progression" description="Niveaux, XP globale et arbres de compétences." href="/guides/progression/" />
-<LinkCard icon="money" title="Argent et affaires" description="Paie, immobilier, station-service, société de transport." href="/guides/money/" />
+<LinkCard icon="money" title="Argent et affaires" description="Paie, immobilier, station-service, boulangerie, société de transport." href="/guides/money/" />
 <LinkCard icon="vehicles" title="Véhicules" description="Concessionnaire, garage, carburant, entretien." href="/guides/vehicles/" />
 <LinkCard icon="interface" title="Interface" description="Menu X, HUD, inventaire et suivi de mission." href="/guides/interface/" />
 <LinkCard icon="factory" title="Routier : recettes" description="Matières, usines et prix de la chaîne industrielle." href="/guides/trucker-recipes/" />

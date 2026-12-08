@@ -12,7 +12,7 @@ Du brauchst GTA V und FiveM. Suche in der FiveM-Serverliste nach „Capitalyx“
 Während der geschlossenen Beta ja. Der Zugang läuft über dein Discord-Konto:
 
 1. Bewirb dich auf [panel.capitalyx.fr](https://panel.capitalyx.fr).
-2. Verknüpfe Discord mit FiveM: Öffne Discord auf demselben PC, dann in FiveM **Einstellungen → Konten → Discord verknüpfen**.
+2. Verknüpfe Discord einmalig mit FiveM: verbinde dich mit geöffnetem Discord auf demselben PC, **oder** gib den Code vom Verbindungsbildschirm auf [panel.capitalyx.fr/lier](https://panel.capitalyx.fr/lier) ein (mit Discord angemeldet). Danach muss Discord nicht mehr geöffnet sein.
 3. Verbinde dich neu, sobald deine Bewerbung angenommen wurde.
 
 Wenn deine Bewerbung noch nicht angenommen wurde oder kein Discord verknüpft ist, lehnt der Server die Verbindung mit einer erklärenden Meldung ab.
@@ -32,7 +32,7 @@ Du spielst allein: Du wählst einen Beruf, erledigst bezahlte Missionen am laufe
 Gib `/tuto` ein: Das Tutorial führt dich zum Jobcenter, zum Autohaus, zur Garage und zu deiner ersten Mission, mit einer Prämie für jeden Schritt. Der [Einsteiger-Guide](/de/guides/) erklärt alles im Detail.
 
 ### Wie verdiene ich Geld?
-Vor allem mit den Missionen deines Berufs. Der Lohn steigt mit deinem Level im Beruf und mit dem Berufsfahrzeug, das du besitzt. Dazu kommen Herausforderungen, Erfolge, Events und deine Geschäfte (Immobilien, Tankstelle, Spedition). Details im Guide [Geld und Geschäfte](/de/guides/money/).
+Vor allem mit den Missionen deines Berufs. Der Lohn steigt mit deinem Level im Beruf und mit dem Berufsfahrzeug, das du besitzt. Dazu kommen Herausforderungen, Erfolge, Events und deine Geschäfte (Immobilien, Tankstelle, Bäckerei, Spedition). Details im Guide [Geld und Geschäfte](/de/guides/money/).
 
 ### Kann ich mit Freunden spielen?
 Ihr seid auf demselben Server: Ihr seht euch auf der Karte und schreibt im Chat oder per Privatnachricht (`/mp`). Berufe, Missionen und Fortschritt sind aber individuell: Es gibt keine Gruppen, Fraktionen oder gemeinsamen Firmen.

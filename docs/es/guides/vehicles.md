@@ -39,7 +39,7 @@ Un vehículo que ya está fuera no se puede volver a sacar mientras siga existie
 Pulsa `B` cerca de un vehículo para abrir su maletero (tecla configurable). Solo tienes acceso al maletero:
 
 - de **tus** vehículos, sacados de tu garaje;
-- de tu **vehículo de trabajo** durante una misión que lo necesita (camión del repartidor durante una ruta, camión del minero durante una campaña, furgoneta de la gasolinera).
+- de tu **vehículo de trabajo** durante una misión que lo necesita (camión del repartidor durante una ruta, camión del minero durante una campaña, furgoneta de la gasolinera, furgoneta de la panadería).
 
 Los maleteros de otros vehículos (PNJ, vehículos de otros jugadores) se rechazan. La capacidad depende del modelo: 500 kg por defecto, menos en algunos utilitarios (por ejemplo 100 kg en las furgonetas de reparto).
 

@@ -73,6 +73,7 @@ Cada 10 niveles: **+<JobValue job="playerXp" path="config.strengthCarryKgPer10" 
 | Esposar a un sospechoso (policía) | <JobValue job="playerXp" path="config.strengthXp.policeArrest" /> |
 | Golpe de pico en una veta (minero) | <JobValue job="playerXp" path="config.strengthXp.minerHit" /> |
 | Fundir un mineral a mano en el horno (minero) | <JobValue job="playerXp" path="config.strengthXp.minerSmelt" /> por mineral |
+| Sacar una hornada del horno (panadería) | <JobValue job="playerXp" path="config.strengthXp.bakeryBatch" /> |
 
 El **nivel global** es la suma de los tres ejes (de 3 a 300). Cada nivel ganado en cualquier eje da **1 punto** en el árbol global.
 

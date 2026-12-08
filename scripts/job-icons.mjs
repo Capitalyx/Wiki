@@ -24,6 +24,7 @@ const ICONS = {
 	miner: 'pickaxe',
 	police: 'siren',
 	gasstation: 'fuel',
+	bakery: 'croissant',
 };
 
 const GOLD = '#f2b23c';

@@ -1,6 +1,6 @@
 ---
 title: Geld
-description: Geld verdienen (Berufe, Immobilien, Tankstelle, Transportunternehmen) und was Geld kostet
+description: Geld verdienen (Berufe, Immobilien, Tankstelle, Bäckerei, Transportunternehmen) und was Geld kostet
 ---
 
 ## Geld verdienen
@@ -74,6 +74,18 @@ Ist die Kasse voll, sammelt sich keine Miete mehr an. Kassiere, bevor die Obergr
 Du kannst eine Tankstelle kaufen (**<JobValue job="gasStation" path="economy.purchasePrice" format="money" />**) und sie selbst betreiben: den Tankwagen am Kraftstoffdepot füllen (<JobValue job="gasStation" path="economy.wholesalePrice" format="money" /> pro Liter), ihn in den Tank der Tankstelle entleeren, den Betrieb öffnen und Kunden mit der Zapfpistole betanken. Du legst den Verkaufspreis fest (<JobValue job="gasStation" path="economy.minPrice" format="money" /> bis <JobValue job="gasStation" path="economy.maxPrice" format="money" /> pro Liter, Referenz <JobValue job="gasStation" path="economy.referencePrice" format="money" />): Billiger kommen die Kunden öfter, teurer bringt jede Tankfüllung mehr. Die Tankstelle hat auch einen Laden: Du kaufst die Waren zum Großhandelspreis im Lager, bringst sie im Transporter zurück, lagerst sie im Lagerraum, füllst die Regale auf, scannst dann an der Kasse den Einkauf der Kunden und gibst Wechselgeld (genaues Wechselgeld und schneller Service = Trinkgeld).
 
 Die Verkäufe gehen in die Kasse der Tankstelle, die vor Ort kassiert wird. Es gibt keine passiven Verkäufe: Du musst im Dienst sein. Jeder Verkauf bringt Unternehmens-XP und erhöht das **Level der Tankstelle** (+<JobValue job="gasStation" path="economy.levelBonusPerLevel" format="pct" /> % auf die Verkäufe pro Level, bis Level 100). Verbesserungen (Tankkapazität, Zapfsäulen, Andrang, Geduld, Regale, Lagerraum) werden im Menü der Tankstelle gekauft.
+
+### Bäckerei
+
+<Aside type="caution" title="In der Testphase">
+
+Die Bäckerei wird getestet und ihr Standort (Little Seoul) ist nicht endgültig.
+
+</Aside>
+
+Du kannst eine Bäckerei kaufen (**<JobValue job="bakery" path="economy.purchasePrice" format="money" />**) und selbst betreiben: Zutaten zum Großhandelspreis beim Großhändler kaufen, im Lieferwagen zurückbringen, ins Lager legen, backen und jede Backladung im richtigen Moment herausnehmen (eine perfekte Backladung gibt ein Stück mehr, eine verbrannte ist verloren). Öffne den Betrieb: Kunden kaufen, was in der Theke liegt, und du kassierst sie an der Kasse ab (genaues Wechselgeld und schneller Service = Trinkgeld). Frisches Brot verliert nach <JobValue job="bakery" path="economy.freshMinutes" /> Min. die Hälfte seines Werts und wird danach weggeworfen. Bestellungen von Betrieben, mit dem Lieferwagen geliefert, zahlen ×<JobValue job="bakery" path="economy.orderPriceFactor" /> den Thekenpreis.
+
+Die Verkäufe gehen in die Kasse der Bäckerei, die vor Ort kassiert wird. Das **Level der Bäckerei** (+<JobValue job="bakery" path="economy.levelBonusPerLevel" format="pct" /> % auf die Verkäufe pro Level) schaltet neue Rezepte frei. Details auf der Seite [Bäckerei](/de/jobs/bakery/).
 
 ### Transportunternehmen
 

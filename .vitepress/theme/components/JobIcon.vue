@@ -14,6 +14,7 @@ export const JOB_ICONS = {
 	miner: 'Pioche',
 	police: 'Insigne',
 	gasstation: 'Pompe à essence',
+	bakery: 'Croissant',
 } as const;
 
 export type JobIconName = keyof typeof JOB_ICONS;

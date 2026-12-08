@@ -20,4 +20,5 @@ You take a job at a **Job Center**. Switching jobs never costs you a level or XP
 <JobCard icon="miner" title="Miner" description="Ore at the quarry, ingots at the foundry" href="/en/jobs/miner/" />
 <JobCard icon="trucker" title="Trucker" description="Trailer hauling and industrial supply chain" href="/en/jobs/trucker/" />
 <JobCard icon="gasstation" title="Gas Station" description="Your business: fuel, customers and shop" href="/en/jobs/gasstation/" />
+<JobCard icon="bakery" title="Bakery" description="Your shop: batches, display and deliveries (in testing)" href="/en/jobs/bakery/" />
 </div>

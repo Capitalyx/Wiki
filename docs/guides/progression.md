@@ -73,6 +73,7 @@ Tous les 10 niveaux : **+<JobValue job="playerXp" path="config.strengthCarryKgPe
 | Menotter un suspect (police) | <JobValue job="playerXp" path="config.strengthXp.policeArrest" /> |
 | Coup de pioche sur un filon (mineur) | <JobValue job="playerXp" path="config.strengthXp.minerHit" /> |
 | Fondre un minerai à la main au four (mineur) | <JobValue job="playerXp" path="config.strengthXp.minerSmelt" /> par minerai |
+| Sortir une fournée du four (boulangerie) | <JobValue job="playerXp" path="config.strengthXp.bakeryBatch" /> |
 
 Le **niveau global** est la somme des trois axes (de 3 à 300). Chaque niveau gagné sur n'importe quel axe donne **1 point** dans l'arbre global.
 

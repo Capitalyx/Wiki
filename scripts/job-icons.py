@@ -325,4 +325,4 @@ icons['gasstation'] = i
 for name, ic in icons.items():
     with open(os.path.join(OUT, f'{name}.svg'), 'w') as f:
         f.write(ic.svg())
-print('ok', len(icons))
+print('ok', len(icons), "- penser à changer ICONS_VERSION dans .vitepress/theme/components/JobIcon.vue (cache Cloudflare)")

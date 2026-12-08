@@ -160,7 +160,8 @@ sa propre remise à zéro).
   dans le style du logo (`viewBox 0 0 256 256`) : écusson hexagonal (liseré doré, bande noire, ciel orange avec
   silhouette de ville, sol rouge) et objet en aplats (une ombre, un reflet) cerné de noir, couleurs du logo
   uniquement (doré, crème, rouge, vert, noir). Générées par `python3 scripts/job-icons.py` : ne pas éditer les
-  SVG à la main. Affichées en grand sur les cartes de métiers et les tuiles de l'accueil (pas de photo), et
+  SVG à la main ; après une régénération, changer `ICONS_VERSION` dans `JobIcon.vue` (les SVG gardent leur nom
+  et sont mis en cache 4 h par Cloudflare). Affichées en grand sur les cartes de métiers et les tuiles de l'accueil (pas de photo), et
   devant le titre des pages métier. Un nouveau métier = un dessin de plus dans le script + son nom dans
   `JOB_ICONS` et `lib/jobs.ts`.
 - **Accueil** (`HomeHero.vue`) : titre de une avec le logo (`cpxHero` : name, text, tagline, actions), annonce

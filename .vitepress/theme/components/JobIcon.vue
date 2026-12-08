@@ -23,8 +23,14 @@ export type JobIconName = keyof typeof JOB_ICONS;
 import { computed } from 'vue';
 import { withBase } from 'vitepress';
 
+// Version dans l'URL : les SVG gardent leur nom et Cloudflare les met en cache 4 h, à changer à chaque
+// régénération des icônes (scripts/job-icons.py).
+const ICONS_VERSION = '2026-12-08';
+
 const props = defineProps<{ name: string }>();
-const src = computed(() => withBase(`/job-icons/${props.name in JOB_ICONS ? props.name : 'trucker'}.svg`));
+const src = computed(() =>
+	withBase(`/job-icons/${props.name in JOB_ICONS ? props.name : 'trucker'}.svg?v=${ICONS_VERSION}`),
+);
 </script>
 
 <template>

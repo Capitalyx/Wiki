@@ -137,14 +137,14 @@ Le casino est en test : les postes à l'intérieur ne sont pas encore à leur pl
 
 Le **Casino** (blip « Casino ») est un loisir, pas un métier : en moyenne, ses jeux font perdre de l'argent. On y joue uniquement avec l'argent du jeu.
 
-- **Jetons** : achetés au **Guichet** (1 $ = 1 jeton), jusqu'à 100 000 jetons par jour. Vous les revendez quand vous voulez, sans frais (1 jeton = 1 $). Les jetons ne se donnent pas à un autre joueur.
-- **Plafond de gain** : une fois 50 000 $ de gain net atteints dans la journée, les mises sont refusées jusqu'au lendemain.
+- **Jetons** : achetés au **Guichet** (1 $ = 1 jeton), jusqu'à <JobValue job="casino" path="config.dailyChipPurchase" /> jetons par jour. Vous les revendez quand vous voulez, sans frais (1 jeton = 1 $). Les jetons ne se donnent pas à un autre joueur.
+- **Plafond de gain** : une fois <JobValue job="casino" path="config.dailyNetWinCap" format="money" /> de gain net atteints dans la journée, les mises sont refusées jusqu'au lendemain.
 - **Un poste, un jeu** : avec `E`, chaque poste n'ouvre que son jeu. Le guichet au guichet, la machine à sous où vous êtes assis, la table de roulette ou de blackjack où vous jouez, la roue devant la roue.
 - **Son** : jetons, rouleaux, bille, cartes, roue et gains ont leurs bruitages. Le bouton haut-parleur de l'écran de jeu les coupe.
 
 | Jeu | Mises | Règles |
 |-----|-------|--------|
-| Machines à sous | 100 à 5 000 jetons | 3 rouleaux, seule la meilleure combinaison paie ; gros lot : trois diamants, ×250 la mise |
-| Roulette | 100 à 10 000 jetons par pari, 5 paris par tour au plus | roulette européenne, un seul zéro |
-| Blackjack | 500 à 10 000 jetons par main | contre le croupier, 6 jeux ; le croupier reste à 17 ; blackjack payé 3:2 ; doubler sur les 2 premières cartes ; ni partage ni assurance |
-| Roue du jour | gratuite, une fois par jour | 2 500 à 25 000 jetons, un boost d'XP des métiers de +20 % pendant 30 min, ou rien |
+| Machines à sous | <JobValue job="casino" path="config.slots.minBet" /> à <JobValue job="casino" path="config.slots.maxBet" /> jetons | 3 rouleaux, seule la meilleure combinaison paie ; gros lot : trois diamants, ×<JobValue job="casino" path="config.slots.paytable.0.multiplier" /> la mise |
+| Roulette | <JobValue job="casino" path="config.roulette.minBet" /> à <JobValue job="casino" path="config.roulette.maxBet" /> jetons par pari, <JobValue job="casino" path="config.roulette.maxBets" /> paris par tour au plus | roulette européenne, un seul zéro |
+| Blackjack | <JobValue job="casino" path="config.blackjack.minBet" /> à <JobValue job="casino" path="config.blackjack.maxBet" /> jetons par main | contre le croupier, 6 jeux ; le croupier reste à 17 ; blackjack payé 3:2 ; doubler sur les 2 premières cartes ; ni partage ni assurance |
+| Roue du jour | gratuite, une fois par jour | 2 500 à 25 000 jetons, un boost d'XP des métiers de +<JobValue job="casino" path="config.wheel.xpBoostMult" format="percentOf1" /> % pendant 30 min, ou rien |

@@ -137,14 +137,14 @@ Das Casino ist im Test: Die Spielplätze im Inneren sind noch nicht an ihrer end
 
 Das **Casino** (Blip „Casino“) ist ein Zeitvertreib, kein Beruf: Im Schnitt verlierst du bei seinen Spielen Geld. Gespielt wird nur mit Spielgeld.
 
-- **Chips**: an der **Kasse** gekauft (1 $ = 1 Chip), bis zu 100.000 Chips pro Tag. Du tauschst sie jederzeit ohne Gebühr zurück (1 Chip = 1 $). Chips können keinem anderen Spieler gegeben werden.
-- **Gewinnlimit**: Sobald du an einem Tag 50.000 $ Nettogewinn erreichst, werden Einsätze bis zum nächsten Tag abgelehnt.
+- **Chips**: an der **Kasse** gekauft (1 $ = 1 Chip), bis zu <JobValue job="casino" path="config.dailyChipPurchase" /> Chips pro Tag. Du tauschst sie jederzeit ohne Gebühr zurück (1 Chip = 1 $). Chips können keinem anderen Spieler gegeben werden.
+- **Gewinnlimit**: Sobald du an einem Tag <JobValue job="casino" path="config.dailyNetWinCap" format="money" /> Nettogewinn erreichst, werden Einsätze bis zum nächsten Tag abgelehnt.
 - **Ein Platz, ein Spiel**: Mit `E` öffnet jeder Platz nur sein eigenes Spiel. Die Kasse an der Kasse, der Spielautomat, an dem du sitzt, der Roulette- oder Blackjack-Tisch, an dem du spielst, das Rad vor dem Rad.
 - **Ton**: Chips, Walzen, Kugel, Karten, Rad und Gewinne haben Soundeffekte. Der Lautsprecher-Knopf im Spielbildschirm schaltet sie stumm.
 
 | Spiel | Einsätze | Regeln |
 |-------|----------|--------|
-| Spielautomaten | 100 bis 5.000 Chips | 3 Walzen, nur die beste Kombination zahlt; Jackpot: drei Diamanten, ×250 des Einsatzes |
-| Roulette | 100 bis 10.000 Chips pro Wette, höchstens 5 Wetten pro Runde | europäisches Roulette, eine Null |
-| Blackjack | 500 bis 10.000 Chips pro Hand | gegen den Croupier, 6 Decks; der Croupier bleibt bei 17 stehen; Blackjack zahlt 3:2; Verdoppeln auf die ersten 2 Karten; kein Splitten, keine Versicherung |
-| Glücksrad des Tages | kostenlos, einmal pro Tag | 2.500 bis 25.000 Chips, ein Berufs-XP-Boost von +20 % für 30 Min. oder nichts |
+| Spielautomaten | <JobValue job="casino" path="config.slots.minBet" /> bis <JobValue job="casino" path="config.slots.maxBet" /> Chips | 3 Walzen, nur die beste Kombination zahlt; Jackpot: drei Diamanten, ×<JobValue job="casino" path="config.slots.paytable.0.multiplier" /> des Einsatzes |
+| Roulette | <JobValue job="casino" path="config.roulette.minBet" /> bis <JobValue job="casino" path="config.roulette.maxBet" /> Chips pro Wette, höchstens <JobValue job="casino" path="config.roulette.maxBets" /> Wetten pro Runde | europäisches Roulette, eine Null |
+| Blackjack | <JobValue job="casino" path="config.blackjack.minBet" /> bis <JobValue job="casino" path="config.blackjack.maxBet" /> Chips pro Hand | gegen den Croupier, 6 Decks; der Croupier bleibt bei 17 stehen; Blackjack zahlt 3:2; Verdoppeln auf die ersten 2 Karten; kein Splitten, keine Versicherung |
+| Glücksrad des Tages | kostenlos, einmal pro Tag | 2.500 bis 25.000 Chips, ein Berufs-XP-Boost von +<JobValue job="casino" path="config.wheel.xpBoostMult" format="percentOf1" /> % für 30 Min. oder nichts |

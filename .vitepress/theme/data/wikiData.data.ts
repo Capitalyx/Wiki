@@ -21,6 +21,7 @@ const EXCLUDED_FIELDS: Record<string, string[]> = {
 	afk: ['config.zone'],
 	police: ['pricing.minPursuitMs'],
 	gasStation: ['economy.minDeliverySeconds', 'economy.minVanDeliverySeconds', 'economy.vanCapacity'],
+	casino: ['config.bigWinLog'],
 };
 
 function removePath(target: Record<string, unknown>, parts: string[]) {

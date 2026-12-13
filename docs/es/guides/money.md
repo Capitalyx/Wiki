@@ -137,14 +137,14 @@ El casino está en pruebas: los puestos del interior todavía no están en su si
 
 El **Casino** (blip «Casino») es un pasatiempo, no un trabajo: de media, sus juegos hacen perder dinero. Solo se juega con el dinero del juego.
 
-- **Fichas**: se compran en la **Caja** (1 $ = 1 ficha), hasta 100 000 fichas al día. Las cambias cuando quieras, sin comisión (1 ficha = 1 $). Las fichas no se pueden dar a otro jugador.
-- **Límite de ganancia**: al llegar a 50 000 $ de ganancia neta en el día, las apuestas se rechazan hasta el día siguiente.
+- **Fichas**: se compran en la **Caja** (1 $ = 1 ficha), hasta <JobValue job="casino" path="config.dailyChipPurchase" /> fichas al día. Las cambias cuando quieras, sin comisión (1 ficha = 1 $). Las fichas no se pueden dar a otro jugador.
+- **Límite de ganancia**: al llegar a <JobValue job="casino" path="config.dailyNetWinCap" format="money" /> de ganancia neta en el día, las apuestas se rechazan hasta el día siguiente.
 - **Un puesto, un juego**: con `E`, cada puesto solo abre su juego. La caja en la caja, la tragaperras en la que estás sentado, la mesa de ruleta o de blackjack en la que juegas, la rueda delante de la rueda.
 - **Sonido**: fichas, rodillos, bola, cartas, rueda y premios tienen sus efectos de sonido. El botón del altavoz de la pantalla de juego los silencia.
 
 | Juego | Apuestas | Reglas |
 |-------|----------|--------|
-| Tragaperras | 100 a 5 000 fichas | 3 rodillos, solo paga la mejor combinación; premio gordo: tres diamantes, ×250 la apuesta |
-| Ruleta | 100 a 10 000 fichas por apuesta, 5 apuestas por tirada como máximo | ruleta europea, un solo cero |
-| Blackjack | 500 a 10 000 fichas por mano | contra el crupier, 6 barajas; el crupier se planta en 17; el blackjack paga 3:2; doblar con las 2 primeras cartas; sin separar ni seguro |
-| Ruleta del día | gratis, una vez al día | 2 500 a 25 000 fichas, un aumento de XP de trabajos del +20 % durante 30 min, o nada |
+| Tragaperras | <JobValue job="casino" path="config.slots.minBet" /> a <JobValue job="casino" path="config.slots.maxBet" /> fichas | 3 rodillos, solo paga la mejor combinación; premio gordo: tres diamantes, ×<JobValue job="casino" path="config.slots.paytable.0.multiplier" /> la apuesta |
+| Ruleta | <JobValue job="casino" path="config.roulette.minBet" /> a <JobValue job="casino" path="config.roulette.maxBet" /> fichas por apuesta, <JobValue job="casino" path="config.roulette.maxBets" /> apuestas por tirada como máximo | ruleta europea, un solo cero |
+| Blackjack | <JobValue job="casino" path="config.blackjack.minBet" /> a <JobValue job="casino" path="config.blackjack.maxBet" /> fichas por mano | contra el crupier, 6 barajas; el crupier se planta en 17; el blackjack paga 3:2; doblar con las 2 primeras cartas; sin separar ni seguro |
+| Ruleta del día | gratis, una vez al día | 2 500 a 25 000 fichas, un aumento de XP de trabajos del +<JobValue job="casino" path="config.wheel.xpBoostMult" format="percentOf1" /> % durante 30 min, o nada |

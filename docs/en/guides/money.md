@@ -137,14 +137,14 @@ The casino is in testing: the spots inside are not in their final places yet.
 
 The **Casino** ("Casino" blip) is a pastime, not a job: on average, its games lose money. You only play with in-game money.
 
-- **Chips**: bought at the **Cashier** ($1 = 1 chip), up to 100,000 chips per day. Cash them back whenever you like, at no cost (1 chip = $1). Chips cannot be given to another player.
-- **Win cap**: once you reach $50,000 of net winnings in a day, bets are refused until the next day.
+- **Chips**: bought at the **Cashier** ($1 = 1 chip), up to <JobValue job="casino" path="config.dailyChipPurchase" /> chips per day. Cash them back whenever you like, at no cost (1 chip = $1). Chips cannot be given to another player.
+- **Win cap**: once you reach <JobValue job="casino" path="config.dailyNetWinCap" format="money" /> of net winnings in a day, bets are refused until the next day.
 - **One spot, one game**: with `E`, each spot only opens its own game. The cashier at the cashier, the slot machine you sit at, the roulette or blackjack table you play at, the wheel in front of the wheel.
 - **Sound**: chips, reels, the ball, cards, the wheel and wins all have sound effects. The speaker button on the game screen mutes them.
 
 | Game | Bets | Rules |
 |------|------|-------|
-| Slot machines | 100 to 5,000 chips | 3 reels, only the best combination pays; jackpot: three diamonds, ×250 the bet |
-| Roulette | 100 to 10,000 chips per bet, 5 bets per spin at most | European roulette, single zero |
-| Blackjack | 500 to 10,000 chips per hand | against the dealer, 6 decks; the dealer stands on 17; blackjack pays 3:2; double down on your first 2 cards; no split, no insurance |
-| Daily wheel | free, once per day | 2,500 to 25,000 chips, a +20% job XP boost for 30 min, or nothing |
+| Slot machines | <JobValue job="casino" path="config.slots.minBet" /> to <JobValue job="casino" path="config.slots.maxBet" /> chips | 3 reels, only the best combination pays; jackpot: three diamonds, ×<JobValue job="casino" path="config.slots.paytable.0.multiplier" /> the bet |
+| Roulette | <JobValue job="casino" path="config.roulette.minBet" /> to <JobValue job="casino" path="config.roulette.maxBet" /> chips per bet, <JobValue job="casino" path="config.roulette.maxBets" /> bets per spin at most | European roulette, single zero |
+| Blackjack | <JobValue job="casino" path="config.blackjack.minBet" /> to <JobValue job="casino" path="config.blackjack.maxBet" /> chips per hand | against the dealer, 6 decks; the dealer stands on 17; blackjack pays 3:2; double down on your first 2 cards; no split, no insurance |
+| Daily wheel | free, once per day | 2,500 to 25,000 chips, a +<JobValue job="casino" path="config.wheel.xpBoostMult" format="percentOf1" />% job XP boost for 30 min, or nothing |

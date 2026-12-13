@@ -39,6 +39,8 @@ La disposition est enregistrée sur votre PC.
 
 Pendant un métier, le panneau **Mission en cours** affiche l'objectif actuel, un détail et une barre de progression (arrêts, colis, litres…). Il se met à jour tout seul à chaque étape. `/stopJob` arrête le service et vide le panneau.
 
+Dans la **Zone de Repos**, s'il est libre, le même panneau affiche vos points de fidélité, le temps compté aujourd'hui et quand votre bonus repos est prêt (voir [Argent](/guides/money/#zone-de-repos-et-boutique-fidélité)).
+
 ## Le menu X
 
 Touche `X` :

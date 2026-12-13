@@ -82,12 +82,12 @@ Appuyez sur `X` :
 <CardGrid>
 
 <LinkCard title="Progression" description="Niveaux, XP globale, arbres de compétences." href="/guides/progression/" />
-<LinkCard title="Argent et affaires" description="Immobilier, station-service, boulangerie, société de transport." href="/guides/money/" />
+<LinkCard title="Argent et affaires" description="Immobilier, station-service, boulangerie, société de transport, casino." href="/guides/money/" />
 <LinkCard title="Véhicules" description="Concessionnaire, garage, carburant, entretien." href="/guides/vehicles/" />
 <LinkCard title="Interface" description="Menu X, HUD (/hud_edit), inventaire." href="/guides/interface/" />
 
 </CardGrid>
 
-Besoin d'une pause ? Seule la **Zone de Repos** (icône sur la carte) rapporte quelque chose quand vous êtes AFK : des points à dépenser à la Boutique Fidélité.
+Besoin d'une pause ? Seule la **Zone de Repos** (icône sur la carte), l'appartement en haut de l'Eclipse Towers, rapporte quelque chose quand vous êtes AFK : des points à dépenser à la Boutique Fidélité.
 
 Toutes les commandes et touches sont sur la page [Commandes](/commands/). Une question : [FAQ](/faq/) ou ticket sur le [Discord](https://discord.gg/NdWQ3XfFEn).

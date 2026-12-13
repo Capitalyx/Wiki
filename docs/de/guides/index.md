@@ -82,12 +82,12 @@ Drück `X`:
 <CardGrid>
 
 <LinkCard title="Fortschritt" description="Level, globale XP, Fähigkeitsbäume." href="/de/guides/progression/" />
-<LinkCard title="Geld und Geschäfte" description="Immobilien, Tankstelle, Bäckerei, Spedition." href="/de/guides/money/" />
+<LinkCard title="Geld und Geschäfte" description="Immobilien, Tankstelle, Bäckerei, Spedition, Casino." href="/de/guides/money/" />
 <LinkCard title="Fahrzeuge" description="Autohaus, Garage, Kraftstoff, Unterhalt." href="/de/guides/vehicles/" />
 <LinkCard title="Oberfläche" description="X-Menü, HUD (/hud_edit), Inventar." href="/de/guides/interface/" />
 
 </CardGrid>
 
-Brauchst du eine Pause? Nur die **Ruhezone** (Symbol auf der Karte) bringt etwas, wenn du AFK bist: Punkte für den Treueshop.
+Brauchst du eine Pause? Nur die **Ruhezone** (Symbol auf der Karte), das Apartment oben in den Eclipse Towers, bringt etwas, wenn du AFK bist: Punkte für den Treueshop.
 
 Alle Befehle und Tasten findest du auf der Seite [Befehle](/de/commands/). Eine Frage? [FAQ](/de/faq/) oder ein Ticket auf dem [Discord](https://discord.gg/NdWQ3XfFEn).

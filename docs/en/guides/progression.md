@@ -137,7 +137,7 @@ Rewards range from $2,000 + 50 AFK points (first tier) to $1,000,000 + 3,000 AFK
 
 ## Leaderboards
 
-**Leaderboards** tab of the menu: the top 10 of each board and your own rank. Updated every 5 minutes.
+**Leaderboards** tab of the menu: the top 10 of each board and your own rank. Updated every 5 minutes. Only players are ranked: staff accounts do not appear, neither in game nor on Discord.
 
 - **Weekly earnings**: money earned since Monday.
 - **Fortune**: money owned.

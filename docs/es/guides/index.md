@@ -82,12 +82,12 @@ Pulsa `X`:
 <CardGrid>
 
 <LinkCard title="Progresión" description="Niveles, XP global, árboles de habilidades." href="/es/guides/progression/" />
-<LinkCard title="Dinero y negocios" description="Inmuebles, gasolinera, panadería, empresa de transportes." href="/es/guides/money/" />
+<LinkCard title="Dinero y negocios" description="Inmuebles, gasolinera, panadería, empresa de transportes, casino." href="/es/guides/money/" />
 <LinkCard title="Vehículos" description="Concesionario, garaje, combustible, mantenimiento." href="/es/guides/vehicles/" />
 <LinkCard title="Interfaz" description="Menú X, HUD (/hud_edit), inventario." href="/es/guides/interface/" />
 
 </CardGrid>
 
-¿Necesitas un descanso? Solo la **Zona de Descanso** (icono en el mapa) da algo cuando estás AFK: puntos para gastar en la Tienda de Fidelidad.
+¿Necesitas un descanso? Solo la **Zona de Descanso** (icono en el mapa), el apartamento en lo alto de las Eclipse Towers, da algo cuando estás AFK: puntos para gastar en la Tienda de Fidelidad.
 
 Todos los comandos y teclas están en la página de [Comandos](/es/commands/). ¿Una pregunta? [FAQ](/es/faq/) o un ticket en el [Discord](https://discord.gg/NdWQ3XfFEn).

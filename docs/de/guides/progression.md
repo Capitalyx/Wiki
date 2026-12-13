@@ -137,7 +137,7 @@ Die Belohnungen reichen von 2.000 $ + 50 AFK-Punkten (erste Stufe) bis 1.000.000
 
 ## Ranglisten
 
-Tab **Ranglisten** im Menü: die Top 10 jeder Rangliste und deine eigene Position. Alle 5 Minuten aktualisiert.
+Tab **Ranglisten** im Menü: die Top 10 jeder Rangliste und deine eigene Position. Alle 5 Minuten aktualisiert. Nur Spieler werden gewertet: Staff-Konten erscheinen nicht, weder im Spiel noch auf Discord.
 
 - **Wochenverdienst**: seit Montag verdientes Geld.
 - **Vermögen**: Geld im Besitz.

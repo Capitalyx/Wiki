@@ -39,6 +39,8 @@ The layout is saved on your PC.
 
 While working a job, the **Current mission** panel shows the current objective, a detail and a progress bar (stops, parcels, liters…). It updates by itself at each step. `/stopJob` ends your duty and clears the panel.
 
+In the **Rest Zone**, when it is free, the same panel shows your loyalty points, the time counted today and when your rest bonus is ready (see [Money](/en/guides/money/#rest-zone-and-loyalty-shop)).
+
 ## The X menu
 
 `X` key:

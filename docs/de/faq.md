@@ -11,7 +11,7 @@ Du brauchst GTA V und FiveM. Suche in der FiveM-Serverliste nach „Capitalyx“
 ### Muss ich mich bewerben, um zu spielen?
 Während der geschlossenen Beta ja. Der Zugang läuft über dein Discord-Konto:
 
-1. Bewirb dich auf [panel.capitalyx.fr](https://panel.capitalyx.fr).
+1. Bewirb dich auf [panel.capitalyx.fr](https://panel.capitalyx.fr) (auf Deutsch, Englisch, Französisch oder Spanisch).
 2. Verknüpfe Discord einmalig mit FiveM: verbinde dich mit geöffnetem Discord auf demselben PC, **oder** gib den Code vom Verbindungsbildschirm auf [panel.capitalyx.fr/lier](https://panel.capitalyx.fr/lier) ein (mit Discord angemeldet). Danach muss Discord nicht mehr geöffnet sein.
 3. Verbinde dich neu, sobald deine Bewerbung angenommen wurde.
 
@@ -21,7 +21,9 @@ Wenn deine Bewerbung noch nicht angenommen wurde oder kein Discord verknüpft is
 Nein. Es gibt weder Charaktererstellung noch Roleplay: Dein FiveM-Konto trägt deinen Fortschritt (Geld, Level, Fahrzeuge). Dein Outfit änderst du mit `/clothes`.
 
 ### Wie ändere ich die Sprache?
-Gib `/setLang fr`, `/setLang en`, `/setLang es` oder `/setLang de` ein.
+Im Spiel gibst du `/setLang fr`, `/setLang en`, `/setLang es` oder `/setLang de` ein.
+
+Die Website [panel.capitalyx.fr](https://panel.capitalyx.fr) (Profil, Bewerbung, Kontoverknüpfung, Feedback) gibt es ebenfalls auf Deutsch, Englisch, Französisch und Spanisch: Wähle die Sprache über das Flaggen-Menü oben auf der Seite. Standardmäßig öffnet sie sich in deiner Spielsprache oder der deines Browsers, sonst auf Englisch, und merkt sich deine Wahl.
 
 ## Gameplay
 
@@ -51,7 +53,7 @@ Ja, sie starten von selbst, während du spielst:
 - **Verlorene Fracht** und **Geldtransporter**: Ein Punkt erscheint auf der Karte, wer zuerst ankommt, bekommt die Belohnung.
 
 ### Darf ich AFK bleiben?
-Nur in der **Ruhezone** (Symbol auf der Karte). Die Zeit in der Zone bringt Punkte, die du im **Treueshop** ausgibst (XP-Bonus, Lohnbonus, kostenlose Reparatur, Rabatt). Die pro Tag gezählte Zeit ist begrenzt. Anderswo AFK zu sein bringt nichts.
+Nur in der **Ruhezone**: das ganze Apartment oben in den Eclipse Towers, erreichbar über den Teleporter auf der Straße (Symbol auf der Karte). Die Sitzung startet von selbst, sobald du zu Fuß dort bist, und endet, wenn du wieder hinuntergehst; drinnen ist jeder im Passivmodus. Die Zeit im Apartment bringt Punkte, die du im **Treueshop** ausgibst (XP-Bonus, Lohnbonus, kostenlose Reparatur, Rabatt), den du mit `E` überall im Apartment öffnest. Die pro Tag gezählte Zeit ist begrenzt. Anderswo AFK zu sein bringt nichts.
 
 ## Technik
 

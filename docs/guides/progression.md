@@ -137,7 +137,7 @@ Les récompenses vont de 2 000 $ + 50 points AFK (premier palier) à 1 000 000 $
 
 ## Classements
 
-Onglet **Classements** du menu : le top 10 de chaque classement et votre position. Mis à jour toutes les 5 minutes.
+Onglet **Classements** du menu : le top 10 de chaque classement et votre position. Mis à jour toutes les 5 minutes. Seuls les joueurs sont classés : les comptes du staff n'apparaissent pas, ni en jeu ni sur Discord.
 
 - **Gains de la semaine** : argent gagné depuis lundi.
 - **Fortune** : argent possédé.

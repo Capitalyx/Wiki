@@ -11,7 +11,7 @@ Il vous faut GTA V et FiveM. Recherchez « Capitalyx » dans la liste des serveu
 ### Faut-il une candidature pour jouer ?
 Pendant la bêta fermée, oui. L'accès se fait par votre compte Discord :
 
-1. Postulez sur [panel.capitalyx.fr](https://panel.capitalyx.fr).
+1. Postulez sur [panel.capitalyx.fr](https://panel.capitalyx.fr) (en français, anglais, espagnol ou allemand).
 2. Liez Discord à FiveM, une seule fois : connectez-vous avec Discord ouvert sur le même PC, **ou** entrez le code affiché à l'écran de connexion sur [panel.capitalyx.fr/lier](https://panel.capitalyx.fr/lier) (connecté avec Discord). Ensuite, Discord n'a plus besoin d'être ouvert.
 3. Reconnectez-vous une fois votre candidature acceptée.
 
@@ -21,7 +21,9 @@ Si votre candidature n'est pas encore acceptée ou si aucun Discord n'est lié, 
 Non. Il n'y a ni création de personnage ni roleplay : votre compte FiveM porte votre progression (argent, niveaux, véhicules). Vous pouvez changer de tenue avec `/clothes`.
 
 ### Comment changer la langue ?
-Tapez `/setLang fr`, `/setLang en`, `/setLang es` ou `/setLang de`.
+En jeu, tapez `/setLang fr`, `/setLang en`, `/setLang es` ou `/setLang de`.
+
+Le site [panel.capitalyx.fr](https://panel.capitalyx.fr) (profil, candidature, liaison du compte, retours) existe aussi en français, anglais, espagnol et allemand : choisissez la langue avec le menu à drapeaux en haut de la page. Par défaut, il s'ouvre dans la langue du jeu ou de votre navigateur, sinon en anglais, et retient votre choix.
 
 ## Gameplay
 
@@ -51,7 +53,7 @@ Oui, ils se déclenchent tout seuls pendant que vous jouez :
 - **Cargaison perdue** et **Fourgon blindé** : un point apparaît sur la carte, le premier arrivé récupère la récompense.
 
 ### Peut-on rester AFK ?
-Seulement à la **Zone de Repos** (icône sur la carte). Le temps passé dans la zone donne des points, à dépenser à la **Boutique Fidélité** (bonus d'XP, bonus de paie, réparation gratuite, réduction). Le temps compté par jour est plafonné. Rester AFK ailleurs ne rapporte rien.
+Seulement à la **Zone de Repos** : tout l'appartement en haut de l'Eclipse Towers, accessible par le téléport dans la rue (icône sur la carte). La session démarre toute seule dès que vous y êtes à pied et s'arrête quand vous redescendez ; tout le monde y est en mode passif. Le temps passé dans l'appartement donne des points, à dépenser à la **Boutique Fidélité** (bonus d'XP, bonus de paie, réparation gratuite, réduction), ouverte avec `E` n'importe où dans l'appartement. Le temps compté par jour est plafonné. Rester AFK ailleurs ne rapporte rien.
 
 ## Technique
 

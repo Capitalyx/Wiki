@@ -39,6 +39,8 @@ Das Layout wird auf deinem PC gespeichert.
 
 Während eines Berufs zeigt das Feld **Aktuelle Mission** das aktuelle Ziel, ein Detail und einen Fortschrittsbalken (Haltestellen, Pakete, Liter…). Es aktualisiert sich bei jedem Schritt von selbst. `/stopJob` beendet den Dienst und leert das Feld.
 
+In der **Ruhezone** zeigt dasselbe Feld, wenn es frei ist, deine Treuepunkte, die heute gezählte Zeit und wann dein Ruhebonus bereit ist (siehe [Geld](/de/guides/money/#ruhezone-und-treueshop)).
+
 ## Das X-Menü
 
 Taste `X`:

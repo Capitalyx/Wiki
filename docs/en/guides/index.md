@@ -82,12 +82,12 @@ Press `X`:
 <CardGrid>
 
 <LinkCard title="Progression" description="Levels, global XP, skill trees." href="/en/guides/progression/" />
-<LinkCard title="Money and businesses" description="Real estate, gas station, bakery, trucking company." href="/en/guides/money/" />
+<LinkCard title="Money and businesses" description="Real estate, gas station, bakery, trucking company, casino." href="/en/guides/money/" />
 <LinkCard title="Vehicles" description="Dealership, garage, fuel, upkeep." href="/en/guides/vehicles/" />
 <LinkCard title="Interface" description="X menu, HUD (/hud_edit), inventory." href="/en/guides/interface/" />
 
 </CardGrid>
 
-Need a break? Only the **Rest Zone** (icon on the map) gives you anything while AFK: points to spend at the Loyalty Shop.
+Need a break? Only the **Rest Zone** (icon on the map), the apartment at the top of the Eclipse Towers, gives you anything while AFK: points to spend at the Loyalty Shop.
 
 All commands and keys are on the [Commands](/en/commands/) page. A question: [FAQ](/en/faq/) or a ticket on the [Discord](https://discord.gg/NdWQ3XfFEn).

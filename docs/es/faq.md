@@ -11,7 +11,7 @@ Necesitas GTA V y FiveM. Busca «Capitalyx» en la lista de servidores de FiveM.
 ### ¿Hace falta una solicitud para jugar?
 Durante la beta cerrada, sí. El acceso se concede con tu cuenta de Discord:
 
-1. Envía tu solicitud en [panel.capitalyx.fr](https://panel.capitalyx.fr).
+1. Envía tu solicitud en [panel.capitalyx.fr](https://panel.capitalyx.fr) (en español, inglés, francés o alemán).
 2. Vincula Discord a FiveM, una sola vez: conéctate con Discord abierto en el mismo PC, **o** introduce el código que aparece en la pantalla de conexión en [panel.capitalyx.fr/lier](https://panel.capitalyx.fr/lier) (con la sesión de Discord iniciada). Después, Discord ya no tiene que estar abierto.
 3. Vuelve a conectarte cuando tu solicitud sea aceptada.
 
@@ -21,7 +21,9 @@ Si tu solicitud aún no ha sido aceptada o no hay ningún Discord vinculado, el 
 No. No hay creación de personaje ni roleplay: tu cuenta de FiveM guarda tu progresión (dinero, niveles, vehículos). Puedes cambiar de ropa con `/clothes`.
 
 ### ¿Cómo cambio el idioma?
-Escribe `/setLang fr`, `/setLang en`, `/setLang es` o `/setLang de`.
+En el juego, escribe `/setLang fr`, `/setLang en`, `/setLang es` o `/setLang de`.
+
+La web [panel.capitalyx.fr](https://panel.capitalyx.fr) (perfil, solicitud, vinculación de la cuenta, comentarios) también está en español, inglés, francés y alemán: elige el idioma con el menú de banderas de arriba de la página. Por defecto se abre en el idioma del juego o de tu navegador, si no en inglés, y recuerda tu elección.
 
 ## Jugabilidad
 
@@ -51,7 +53,7 @@ Sí, se activan solos mientras juegas:
 - **Cargamento perdido** y **Furgón blindado**: aparece un punto en el mapa y el primero en llegar se lleva la recompensa.
 
 ### ¿Se puede estar AFK?
-Solo en la **Zona de Descanso** (icono en el mapa). El tiempo pasado en la zona da puntos para gastar en la **Tienda de Fidelidad** (bonificación de XP, bonificación de paga, reparación gratuita, descuento). El tiempo contado por día tiene un límite. Estar AFK en otro lugar no da nada.
+Solo en la **Zona de Descanso**: todo el apartamento en lo alto de las Eclipse Towers, al que se llega con el teletransporte de la calle (icono en el mapa). La sesión empieza sola en cuanto estás allí a pie y termina cuando bajas; dentro, todo el mundo está en modo pasivo. El tiempo pasado en el apartamento da puntos para gastar en la **Tienda de Fidelidad** (bonificación de XP, bonificación de paga, reparación gratuita, descuento), que se abre con `E` en cualquier parte del apartamento. El tiempo contado por día tiene un límite. Estar AFK en otro lugar no da nada.
 
 ## Técnico
 

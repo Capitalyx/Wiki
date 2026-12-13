@@ -1,6 +1,6 @@
 ---
 title: Money
-description: Earning money (jobs, real estate, gas station, bakery, trucking company) and what costs money
+description: Earning money (jobs, real estate, gas station, bakery, trucking company), what costs money, rest zone and casino
 ---
 
 ## Earning money
@@ -106,13 +106,19 @@ Upkeep is charged at your first login of the day, or at midnight if you are onli
 
 ## Rest zone and loyalty shop
 
-The **Rest Zone** (icon on the map) lets you earn **loyalty points** (also called AFK points) by staying in the zone.
+The **Rest Zone** is the whole apartment at the top of the Eclipse Towers. The "Rest Zone" blip marks the teleport in the street: press `E` to go up, then `E` at the arrival point, inside the apartment, to go back down.
+
+- Your session starts on its own as soon as you are **on foot** anywhere in the apartment, and ends when you go back down.
+- Inside the apartment, everyone is in **passive mode**: no collisions, no fighting, no damage.
+- The HUD mission panel (when no job is using it) shows your loyalty points, the time counted today and when your rest bonus is ready.
+
+Time spent in the apartment earns **loyalty points** (also called AFK points):
 
 - **<JobValue job="afk" path="config.pointsPerMinute" /> points per minute** during the first hour of the day, then <JobValue job="afk" path="config.diminishing.1" format="pct" />%, <JobValue job="afk" path="config.diminishing.2" format="pct" />% and <JobValue job="afk" path="config.diminishing.3" format="pct" />% of that rate in the following hours.
 - **<JobValue job="afk" path="config.dailyCap" format="hours" /> hours** maximum per day, so 1,440 points at most.
-- **Rest bonus**: after at least <JobValue job="afk" path="config.reposMinTime" format="minutes" /> minutes in the zone, when you leave you get **+<JobValue job="afk" path="config.reposXpMult" format="percentOf1" />% XP and +<JobValue job="afk" path="config.reposSalaryMult" format="percentOf1" />% pay for <JobValue job="afk" path="config.reposBonusDuration" format="minutes" /> minutes**.
+- **Rest bonus**: after at least <JobValue job="afk" path="config.reposMinTime" format="minutes" /> minutes in the apartment, when you go back down you get **+<JobValue job="afk" path="config.reposXpMult" format="percentOf1" />% XP and +<JobValue job="afk" path="config.reposSalaryMult" format="percentOf1" />% pay for <JobValue job="afk" path="config.reposBonusDuration" format="minutes" /> minutes**.
 
-Challenges, achievements and the community goal also give points. Spend them at the **Loyalty Shop**, in the zone (`E` key):
+Challenges, achievements and the community goal also give points. Spend them at the **Loyalty Shop**, with the `E` key **anywhere in the apartment**:
 
 | Item | Price | Effect |
 |------|-------|--------|
@@ -120,3 +126,25 @@ Challenges, achievements and the community goal also give points. Spend them at 
 | Salary Multiplier | <JobValue job="afk" path="shop.1.cost" /> pts | +<JobValue job="afk" path="shop.1.multiplier" format="percentOf1" />% money on all jobs for <JobValue job="afk" path="shop.1.duration" format="minutes" /> min |
 | Free Repair | <JobValue job="afk" path="shop.2.cost" /> pts | your next repair at the repair shop is free |
 | Purchase Discount | <JobValue job="afk" path="shop.3.cost" /> pts | −<JobValue job="afk" path="shop.3.multiplier" format="reduction" />% on repairs for <JobValue job="afk" path="shop.3.duration" format="hours" /> h |
+
+## Casino
+
+<Aside type="caution" title="In testing">
+
+The casino is in testing: the spots inside are not in their final places yet.
+
+</Aside>
+
+The **Casino** ("Casino" blip) is a pastime, not a job: on average, its games lose money. You only play with in-game money.
+
+- **Chips**: bought at the **Cashier** ($1 = 1 chip), up to 100,000 chips per day. Cash them back whenever you like, at no cost (1 chip = $1). Chips cannot be given to another player.
+- **Win cap**: once you reach $50,000 of net winnings in a day, bets are refused until the next day.
+- **One spot, one game**: with `E`, each spot only opens its own game. The cashier at the cashier, the slot machine you sit at, the roulette or blackjack table you play at, the wheel in front of the wheel.
+- **Sound**: chips, reels, the ball, cards, the wheel and wins all have sound effects. The speaker button on the game screen mutes them.
+
+| Game | Bets | Rules |
+|------|------|-------|
+| Slot machines | 100 to 5,000 chips | 3 reels, only the best combination pays; jackpot: three diamonds, ×250 the bet |
+| Roulette | 100 to 10,000 chips per bet, 5 bets per spin at most | European roulette, single zero |
+| Blackjack | 500 to 10,000 chips per hand | against the dealer, 6 decks; the dealer stands on 17; blackjack pays 3:2; double down on your first 2 cards; no split, no insurance |
+| Daily wheel | free, once per day | 2,500 to 25,000 chips, a +20% job XP boost for 30 min, or nothing |

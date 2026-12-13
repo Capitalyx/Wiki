@@ -1,6 +1,6 @@
 ---
 title: Geld
-description: Geld verdienen (Berufe, Immobilien, Tankstelle, Bäckerei, Transportunternehmen) und was Geld kostet
+description: Geld verdienen (Berufe, Immobilien, Tankstelle, Bäckerei, Transportunternehmen), was Geld kostet, Ruhezone und Casino
 ---
 
 ## Geld verdienen
@@ -106,13 +106,19 @@ Der Unterhalt wird bei deiner ersten Verbindung des Tages abgebucht, oder um Mit
 
 ## Ruhezone und Treueshop
 
-In der **Ruhezone** (Symbol auf der Karte) sammelst du **Treuepunkte** (auch AFK-Punkte genannt), solange du in der Zone bleibst.
+Die **Ruhezone** ist das ganze Apartment oben in den Eclipse Towers. Der Blip „Ruhezone“ markiert den Teleporter auf der Straße: Drücke `E`, um hochzufahren, und `E` am Ankunftspunkt im Apartment, um wieder hinunterzukommen.
+
+- Deine Sitzung startet von selbst, sobald du **zu Fuß** irgendwo im Apartment bist, und endet, wenn du wieder hinuntergehst.
+- Im Apartment ist jeder im **Passivmodus**: keine Kollisionen, keine Kämpfe, kein Schaden.
+- Das Missionsfeld des HUD (wenn kein Beruf es belegt) zeigt deine Treuepunkte, die heute gezählte Zeit und wann dein Ruhebonus bereit ist.
+
+Die Zeit im Apartment bringt **Treuepunkte** (auch AFK-Punkte genannt):
 
 - **<JobValue job="afk" path="config.pointsPerMinute" /> Punkte pro Minute** in der ersten Stunde des Tages, danach <JobValue job="afk" path="config.diminishing.1" format="pct" /> %, <JobValue job="afk" path="config.diminishing.2" format="pct" /> % und <JobValue job="afk" path="config.diminishing.3" format="pct" /> % dieses Tempos in den folgenden Stunden.
 - Höchstens **<JobValue job="afk" path="config.dailyCap" format="hours" /> Stunden** pro Tag, also maximal 1.440 Punkte.
-- **Ruhebonus**: Nach mindestens <JobValue job="afk" path="config.reposMinTime" format="minutes" /> Minuten in der Zone bekommst du beim Verlassen **+<JobValue job="afk" path="config.reposXpMult" format="percentOf1" /> % XP und +<JobValue job="afk" path="config.reposSalaryMult" format="percentOf1" /> % Lohn für <JobValue job="afk" path="config.reposBonusDuration" format="minutes" /> Minuten**.
+- **Ruhebonus**: Nach mindestens <JobValue job="afk" path="config.reposMinTime" format="minutes" /> Minuten im Apartment bekommst du beim Hinuntergehen **+<JobValue job="afk" path="config.reposXpMult" format="percentOf1" /> % XP und +<JobValue job="afk" path="config.reposSalaryMult" format="percentOf1" /> % Lohn für <JobValue job="afk" path="config.reposBonusDuration" format="minutes" /> Minuten**.
 
-Herausforderungen, Erfolge und das Gemeinschaftsziel bringen ebenfalls Punkte. Ausgegeben werden sie im **Treueshop** in der Zone (Taste `E`):
+Herausforderungen, Erfolge und das Gemeinschaftsziel bringen ebenfalls Punkte. Ausgegeben werden sie im **Treueshop**, mit der Taste `E` **überall im Apartment**:
 
 | Artikel | Preis | Wirkung |
 |---------|-------|---------|
@@ -120,3 +126,25 @@ Herausforderungen, Erfolge und das Gemeinschaftsziel bringen ebenfalls Punkte. A
 | Gehaltsmultiplikator | <JobValue job="afk" path="shop.1.cost" /> Pkt. | +<JobValue job="afk" path="shop.1.multiplier" format="percentOf1" /> % Geld in allen Berufen für <JobValue job="afk" path="shop.1.duration" format="minutes" /> min |
 | Kostenlose Reparatur | <JobValue job="afk" path="shop.2.cost" /> Pkt. | deine nächste Reparatur in der Werkstatt ist kostenlos |
 | Kaufrabatt | <JobValue job="afk" path="shop.3.cost" /> Pkt. | −<JobValue job="afk" path="shop.3.multiplier" format="reduction" /> % auf Reparaturen für <JobValue job="afk" path="shop.3.duration" format="hours" /> h |
+
+## Casino
+
+<Aside type="caution" title="Im Test">
+
+Das Casino ist im Test: Die Spielplätze im Inneren sind noch nicht an ihrer endgültigen Stelle.
+
+</Aside>
+
+Das **Casino** (Blip „Casino“) ist ein Zeitvertreib, kein Beruf: Im Schnitt verlierst du bei seinen Spielen Geld. Gespielt wird nur mit Spielgeld.
+
+- **Chips**: an der **Kasse** gekauft (1 $ = 1 Chip), bis zu 100.000 Chips pro Tag. Du tauschst sie jederzeit ohne Gebühr zurück (1 Chip = 1 $). Chips können keinem anderen Spieler gegeben werden.
+- **Gewinnlimit**: Sobald du an einem Tag 50.000 $ Nettogewinn erreichst, werden Einsätze bis zum nächsten Tag abgelehnt.
+- **Ein Platz, ein Spiel**: Mit `E` öffnet jeder Platz nur sein eigenes Spiel. Die Kasse an der Kasse, der Spielautomat, an dem du sitzt, der Roulette- oder Blackjack-Tisch, an dem du spielst, das Rad vor dem Rad.
+- **Ton**: Chips, Walzen, Kugel, Karten, Rad und Gewinne haben Soundeffekte. Der Lautsprecher-Knopf im Spielbildschirm schaltet sie stumm.
+
+| Spiel | Einsätze | Regeln |
+|-------|----------|--------|
+| Spielautomaten | 100 bis 5.000 Chips | 3 Walzen, nur die beste Kombination zahlt; Jackpot: drei Diamanten, ×250 des Einsatzes |
+| Roulette | 100 bis 10.000 Chips pro Wette, höchstens 5 Wetten pro Runde | europäisches Roulette, eine Null |
+| Blackjack | 500 bis 10.000 Chips pro Hand | gegen den Croupier, 6 Decks; der Croupier bleibt bei 17 stehen; Blackjack zahlt 3:2; Verdoppeln auf die ersten 2 Karten; kein Splitten, keine Versicherung |
+| Glücksrad des Tages | kostenlos, einmal pro Tag | 2.500 bis 25.000 Chips, ein Berufs-XP-Boost von +20 % für 30 Min. oder nichts |

@@ -39,6 +39,8 @@ La disposición se guarda en tu PC.
 
 Durante un trabajo, el panel **Misión en curso** muestra el objetivo actual, un detalle y una barra de progreso (paradas, paquetes, litros…). Se actualiza solo en cada paso. `/stopJob` termina el servicio y vacía el panel.
 
+En la **Zona de Descanso**, si está libre, el mismo panel muestra tus puntos de fidelidad, el tiempo contado hoy y cuándo está lista tu bonificación de descanso (ver [Dinero](/es/guides/money/#zona-de-descanso-y-tienda-de-fidelidad)).
+
 ## El menú X
 
 Tecla `X`:

@@ -1,6 +1,6 @@
 ---
 title: Dinero
-description: Ganar dinero (trabajos, inmuebles, gasolinera, panadería, empresa de transporte) y lo que cuesta dinero
+description: Ganar dinero (trabajos, inmuebles, gasolinera, panadería, empresa de transporte), lo que cuesta dinero, zona de descanso y casino
 ---
 
 ## Ganar dinero
@@ -106,13 +106,19 @@ El mantenimiento se cobra en tu primera conexión del día, o a medianoche si es
 
 ## Zona de descanso y tienda de fidelidad
 
-La **Zona de Descanso** (icono en el mapa) permite ganar **puntos de fidelidad** (también llamados puntos AFK) quedándote en la zona.
+La **Zona de Descanso** es todo el apartamento en lo alto de las Eclipse Towers. El blip «Zona de Descanso» marca el teletransporte en la calle: pulsa `E` para subir y luego `E` en el punto de llegada, dentro del apartamento, para bajar.
+
+- La sesión empieza sola en cuanto estás **a pie** en cualquier parte del apartamento y termina cuando bajas.
+- Dentro del apartamento, todo el mundo está en **modo pasivo**: sin colisiones, sin combate, sin daño.
+- El panel de misión del HUD (cuando ningún trabajo lo usa) muestra tus puntos de fidelidad, el tiempo contado hoy y cuándo está lista tu bonificación de descanso.
+
+El tiempo pasado en el apartamento da **puntos de fidelidad** (también llamados puntos AFK):
 
 - **<JobValue job="afk" path="config.pointsPerMinute" /> puntos por minuto** durante la primera hora del día, luego el <JobValue job="afk" path="config.diminishing.1" format="pct" /> %, <JobValue job="afk" path="config.diminishing.2" format="pct" /> % y <JobValue job="afk" path="config.diminishing.3" format="pct" /> % de ese ritmo en las horas siguientes.
 - **<JobValue job="afk" path="config.dailyCap" format="hours" /> horas** como máximo al día, es decir 1 440 puntos como mucho.
-- **Bonificación de descanso**: tras al menos <JobValue job="afk" path="config.reposMinTime" format="minutes" /> minutos en la zona, al salir recibes **+<JobValue job="afk" path="config.reposXpMult" format="percentOf1" /> % de XP y +<JobValue job="afk" path="config.reposSalaryMult" format="percentOf1" /> % de paga durante <JobValue job="afk" path="config.reposBonusDuration" format="minutes" /> minutos**.
+- **Bonificación de descanso**: tras al menos <JobValue job="afk" path="config.reposMinTime" format="minutes" /> minutos en el apartamento, al bajar recibes **+<JobValue job="afk" path="config.reposXpMult" format="percentOf1" /> % de XP y +<JobValue job="afk" path="config.reposSalaryMult" format="percentOf1" /> % de paga durante <JobValue job="afk" path="config.reposBonusDuration" format="minutes" /> minutos**.
 
-Los desafíos, los logros y el objetivo común también dan puntos. Se gastan en la **Tienda de Fidelidad**, en la zona (tecla `E`):
+Los desafíos, los logros y el objetivo común también dan puntos. Se gastan en la **Tienda de Fidelidad**, con la tecla `E` **en cualquier parte del apartamento**:
 
 | Artículo | Precio | Efecto |
 |----------|--------|--------|
@@ -120,3 +126,25 @@ Los desafíos, los logros y el objetivo común también dan puntos. Se gastan en
 | Multiplicador Salario | <JobValue job="afk" path="shop.1.cost" /> pts | +<JobValue job="afk" path="shop.1.multiplier" format="percentOf1" /> % de dinero en todos los trabajos durante <JobValue job="afk" path="shop.1.duration" format="minutes" /> min |
 | Reparacion Gratuita | <JobValue job="afk" path="shop.2.cost" /> pts | la próxima reparación en el taller es gratis |
 | Descuento Compras | <JobValue job="afk" path="shop.3.cost" /> pts | −<JobValue job="afk" path="shop.3.multiplier" format="reduction" /> % en las reparaciones durante <JobValue job="afk" path="shop.3.duration" format="hours" /> h |
+
+## Casino
+
+<Aside type="caution" title="En pruebas">
+
+El casino está en pruebas: los puestos del interior todavía no están en su sitio definitivo.
+
+</Aside>
+
+El **Casino** (blip «Casino») es un pasatiempo, no un trabajo: de media, sus juegos hacen perder dinero. Solo se juega con el dinero del juego.
+
+- **Fichas**: se compran en la **Caja** (1 $ = 1 ficha), hasta 100 000 fichas al día. Las cambias cuando quieras, sin comisión (1 ficha = 1 $). Las fichas no se pueden dar a otro jugador.
+- **Límite de ganancia**: al llegar a 50 000 $ de ganancia neta en el día, las apuestas se rechazan hasta el día siguiente.
+- **Un puesto, un juego**: con `E`, cada puesto solo abre su juego. La caja en la caja, la tragaperras en la que estás sentado, la mesa de ruleta o de blackjack en la que juegas, la rueda delante de la rueda.
+- **Sonido**: fichas, rodillos, bola, cartas, rueda y premios tienen sus efectos de sonido. El botón del altavoz de la pantalla de juego los silencia.
+
+| Juego | Apuestas | Reglas |
+|-------|----------|--------|
+| Tragaperras | 100 a 5 000 fichas | 3 rodillos, solo paga la mejor combinación; premio gordo: tres diamantes, ×250 la apuesta |
+| Ruleta | 100 a 10 000 fichas por apuesta, 5 apuestas por tirada como máximo | ruleta europea, un solo cero |
+| Blackjack | 500 a 10 000 fichas por mano | contra el crupier, 6 barajas; el crupier se planta en 17; el blackjack paga 3:2; doblar con las 2 primeras cartas; sin separar ni seguro |
+| Ruleta del día | gratis, una vez al día | 2 500 a 25 000 fichas, un aumento de XP de trabajos del +20 % durante 30 min, o nada |

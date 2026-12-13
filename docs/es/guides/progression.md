@@ -137,7 +137,7 @@ Las recompensas van de 2 000 $ + 50 puntos AFK (primer nivel) a 1 000 000 $ + 3 
 
 ## Clasificaciones
 
-Pestaña **Clasificaciones** del menú: el top 10 de cada clasificación y tu posición. Se actualiza cada 5 minutos.
+Pestaña **Clasificaciones** del menú: el top 10 de cada clasificación y tu posición. Se actualiza cada 5 minutos. Solo se clasifica a los jugadores: las cuentas del staff no aparecen, ni en el juego ni en Discord.
 
 - **Ganancias semanales**: dinero ganado desde el lunes.
 - **Fortuna**: dinero que tienes.

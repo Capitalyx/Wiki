@@ -1,6 +1,6 @@
 ---
 title: Argent
-description: Gagner de l'argent (métiers, immobilier, station-service, boulangerie, société de transport) et ce qui en coûte
+description: Gagner de l'argent (métiers, immobilier, station-service, boulangerie, société de transport), ce qui en coûte, zone de repos et casino
 ---
 
 ## Gagner de l'argent
@@ -106,13 +106,19 @@ L'entretien est prélevé à votre première connexion du jour, ou à minuit si 
 
 ## Zone de repos et boutique fidélité
 
-La **Zone de Repos** (icône sur la carte) permet de gagner des **points de fidélité** (aussi appelés points AFK) en restant dans la zone.
+La **Zone de Repos** est tout l'appartement en haut de l'Eclipse Towers. Le blip « Zone de Repos » marque le téléport dans la rue : appuyez sur `E` pour monter, puis sur `E` au point d'arrivée, dans l'appartement, pour redescendre.
+
+- La session démarre toute seule dès que vous êtes **à pied** dans l'appartement, n'importe où, et se termine quand vous redescendez.
+- Dans l'appartement, tout le monde est en **mode passif** : pas de collisions, pas de combat, aucun dégât.
+- Le panneau de mission du HUD (quand aucun métier ne l'occupe) affiche vos points de fidélité, le temps compté aujourd'hui et quand votre bonus repos est prêt.
+
+Le temps passé dans l'appartement rapporte des **points de fidélité** (aussi appelés points AFK) :
 
 - **<JobValue job="afk" path="config.pointsPerMinute" /> points par minute** la première heure de la journée, puis <JobValue job="afk" path="config.diminishing.1" format="pct" /> %, <JobValue job="afk" path="config.diminishing.2" format="pct" /> % et <JobValue job="afk" path="config.diminishing.3" format="pct" /> % de ce rythme les heures suivantes.
 - **<JobValue job="afk" path="config.dailyCap" format="hours" /> heures** maximum par jour, soit 1 440 points au plus.
-- **Bonus repos** : après au moins <JobValue job="afk" path="config.reposMinTime" format="minutes" /> minutes dans la zone, en sortant vous recevez **+<JobValue job="afk" path="config.reposXpMult" format="percentOf1" /> % d'XP et +<JobValue job="afk" path="config.reposSalaryMult" format="percentOf1" /> % de paie pendant <JobValue job="afk" path="config.reposBonusDuration" format="minutes" /> minutes**.
+- **Bonus repos** : après au moins <JobValue job="afk" path="config.reposMinTime" format="minutes" /> minutes dans l'appartement, en redescendant vous recevez **+<JobValue job="afk" path="config.reposXpMult" format="percentOf1" /> % d'XP et +<JobValue job="afk" path="config.reposSalaryMult" format="percentOf1" /> % de paie pendant <JobValue job="afk" path="config.reposBonusDuration" format="minutes" /> minutes**.
 
-Les défis, les succès et l'objectif commun donnent aussi des points. Ils se dépensent à la **Boutique Fidélité**, dans la zone (touche `E`) :
+Les défis, les succès et l'objectif commun donnent aussi des points. Ils se dépensent à la **Boutique Fidélité**, avec la touche `E` **n'importe où dans l'appartement** :
 
 | Article | Prix | Effet |
 |---------|------|-------|
@@ -120,3 +126,25 @@ Les défis, les succès et l'objectif commun donnent aussi des points. Ils se d�
 | Multiplicateur Salaire | <JobValue job="afk" path="shop.1.cost" /> pts | +<JobValue job="afk" path="shop.1.multiplier" format="percentOf1" /> % d'argent sur tous les métiers pendant <JobValue job="afk" path="shop.1.duration" format="minutes" /> min |
 | Réparation Gratuite | <JobValue job="afk" path="shop.2.cost" /> pts | la prochaine réparation à l'atelier est gratuite |
 | Réduction Achats | <JobValue job="afk" path="shop.3.cost" /> pts | −<JobValue job="afk" path="shop.3.multiplier" format="reduction" /> % sur les réparations pendant <JobValue job="afk" path="shop.3.duration" format="hours" /> h |
+
+## Casino
+
+<Aside type="caution" title="En test">
+
+Le casino est en test : les postes à l'intérieur ne sont pas encore à leur place définitive.
+
+</Aside>
+
+Le **Casino** (blip « Casino ») est un loisir, pas un métier : en moyenne, ses jeux font perdre de l'argent. On y joue uniquement avec l'argent du jeu.
+
+- **Jetons** : achetés au **Guichet** (1 $ = 1 jeton), jusqu'à 100 000 jetons par jour. Vous les revendez quand vous voulez, sans frais (1 jeton = 1 $). Les jetons ne se donnent pas à un autre joueur.
+- **Plafond de gain** : une fois 50 000 $ de gain net atteints dans la journée, les mises sont refusées jusqu'au lendemain.
+- **Un poste, un jeu** : avec `E`, chaque poste n'ouvre que son jeu. Le guichet au guichet, la machine à sous où vous êtes assis, la table de roulette ou de blackjack où vous jouez, la roue devant la roue.
+- **Son** : jetons, rouleaux, bille, cartes, roue et gains ont leurs bruitages. Le bouton haut-parleur de l'écran de jeu les coupe.
+
+| Jeu | Mises | Règles |
+|-----|-------|--------|
+| Machines à sous | 100 à 5 000 jetons | 3 rouleaux, seule la meilleure combinaison paie ; gros lot : trois diamants, ×250 la mise |
+| Roulette | 100 à 10 000 jetons par pari, 5 paris par tour au plus | roulette européenne, un seul zéro |
+| Blackjack | 500 à 10 000 jetons par main | contre le croupier, 6 jeux ; le croupier reste à 17 ; blackjack payé 3:2 ; doubler sur les 2 premières cartes ; ni partage ni assurance |
+| Roue du jour | gratuite, une fois par jour | 2 500 à 25 000 jetons, un boost d'XP des métiers de +20 % pendant 30 min, ou rien |
